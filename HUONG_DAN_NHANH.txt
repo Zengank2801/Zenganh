@@ -1,0 +1,23 @@
+HƯỚNG DẪN CHẠY LOCAL & ĐẨY LÊN HOST ONLINE — APP YEP 2027 (FATP-PE-EMD)
+===========================================================================
+
+CÁCH A — CHẠY NGAY TRÊN MÁY TÍNH (KHÔNG CẦN TÀI KHOẢN):
+  1. Nhấp đúp file:  CHAY_APP_YEP.bat
+  2. Đợi 5–8 giây đến khi dưới mã QR hiện nhãn xanh [Link 4G / Wi-Fi Sẵn Sàng].
+  3. Lấy điện thoại (4G hoặc Wi-Fi) quét mã QR là vào chơi ngay!
+
+CÁCH B — ĐẨY LÊN HOST RENDER MIỄN PHÍ (CÓ LINK CỐ ĐỊNH 24/24, KHÔNG CẦN NODE.JS):
+  Thư mục này đã cấu hình sẵn đầy đủ (requirements.txt, Procfile, render.yaml).
+  1. Tạo 1 repository mới trên GitHub (ví dụ: yep-2027).
+  2. Mở Terminal tại thư mục YEP_2027_FATP_PE_EMD và chạy:
+       git init
+       git add .
+       git commit -m "YEP 2027 FATP-PE-EMD"
+       git branch -M main
+       git remote add origin <link-github-cua-ban>
+       git push -u origin main
+  3. Vào https://render.com (đăng nhập bằng GitHub) -> New + -> Web Service -> chọn repo vừa tạo.
+  4. Bấm Deploy (miễn phí). Sau ~2 phút bạn sẽ có link cố định dạng:
+       https://yep-2027-xxxx.onrender.com
+  5. Mẹo sân khấu: Mở sẵn link đó trước tiệc 5 phút để host thức dậy, và bấm biểu tượng [⚙]
+     nếu muốn chọn file Video/MP3 trực tiếp từ ổ cứng laptop cho mượt 100%!

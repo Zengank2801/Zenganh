@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YEP 2027 · Fukang Technology · FATP-PE-EMD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red-dark: #2a0404;
+      --red-mid: #6b0f0f;
+      --gold-light: #fef9c3;
+      --gold-1: #fde047;
+      --gold-2: #f59e0b;
+      --gold-3: #b45309;
+      --glass: rgba(24, 4, 4, 0.78);
+      --border-gold: rgba(253, 224, 71, 0.45);
+    }
+    * { box-sizing: border-box; user-select: none; }
+    html, body {
+      margin: 0; padding: 0; width: 100vw; height: 100vh; overflow: hidden;
+      font-family: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+      background: #1a0202;
+      color: #fffbeb;
+    }
+
+    #bgParticles { position: fixed; inset: 0; pointer-events: none; z-index: 3; }
+    #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 90; }
+
+    .stage-container { position: relative; width: 100%; height: 100%; z-index: 5; }
+    .scene {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      transform: scale(1.012);
+    }
+    .scene.active { opacity: 1; pointer-events: auto; transform: scale(1); }
+
+    /* Branded Gala Background Layer */
+    .gala-bg {
+      position: absolute; inset: 0; z-index: 0; overflow: hidden;
+      background: radial-gradient(ellipse at 50% 35%, #8b1111 0%, #450606 58%, #1c0202 100%);
+    }
+    .gala-bg-img {
+      width: 100%; height: 100%; object-fit: cover;
+      transform: scale(1.02);
+      filter: brightness(0.26) saturate(1.15) blur(3px);
+    }
+    .gala-spotlight {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(253, 224, 71, 0.16), transparent 55%),
+        radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.14), transparent 55%);
+    }
+
+    /* Gold Corner Ornaments Frame */
+    .gala-frame {
+      position: relative; z-index: 5;
+      background: linear-gradient(165deg, rgba(42, 6, 6, 0.86), rgba(20, 3, 3, 0.90));
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(253, 224, 71, 0.12);
+    }
+    .corner {
+      position: absolute; width: 22px; height: 22px; pointer-events: none;
+      border-color: #fde047; border-style: solid;
+    }
+    .c-tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; border-top-left-radius: 6px; }
+    .c-tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; border-top-right-radius: 6px; }
+    .c-bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; border-bottom-left-radius: 6px; }
+    .c-br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; border-bottom-right-radius: 6px; }
+
+    .gold-text {
+      background: linear-gradient(135deg, #fef9c3 0%, #fde047 45%, #f59e0b 85%, #fef08a 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 14px rgba(0, 0, 0, 0.65));
+    }
+    .serif-title { font-family: "Playfair Display", Georgia, serif; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 18px; border-radius: 999px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-1); font-size: 12px; font-weight: 800;
+      letter-spacing: 1.8px; text-transform: uppercase;
+    }
+    .btn {
+      padding: 11px 22px; border-radius: 12px;
+      border: 1px solid rgba(253, 224, 71, 0.38);
+      background: rgba(95, 14, 14, 0.85); color: #fffbeb;
+      font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+      transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn:hover { filter: brightness(1.16); }
+    .btn:active { transform: scale(0.96); }
+    .btn-gold {
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 55%, #d97706 100%);
+      color: #3b0707; border-color: #fef9c3; font-weight: 800;
+      box-shadow: 0 8px 26px rgba(245, 158, 11, 0.45);
+    }
+    .btn-danger {
+      background: linear-gradient(135deg, #ef4444, #991b1b);
+      border-color: #fecaca; font-weight: 800;
+    }
+    .btn-green {
+      background: linear-gradient(135deg, #10b981, #065f46);
+      border-color: #a7f3d0; font-weight: 800;
+    }
+
+    /* ================= SCENE 0: RACE LOBBY (UNOBSTRUCTED GOAT LEFT + QR RIGHT) ================= */
+    #raceVideoWrap { position: absolute; inset: 0; background: #000; overflow: hidden; }
+    #raceVideo {
+      width: 100%; height: 100%; object-fit: cover;
+      object-position: 34% center;
+    }
+    .lobby-scrim {
+      position: absolute; inset: 0; z-index: 4; pointer-events: none;
+      background: linear-gradient(90deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.05) 48%, rgba(28,3,3,0.72) 72%, rgba(24,2,2,0.92) 100%);
+    }
+    .lobby-brand-top {
+      position: absolute; top: 24px; left: 32px; z-index: 12;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .gear-btn {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: rgba(15, 3, 3, 0.55); border: 1px solid rgba(253, 224, 71, 0.25);
+      color: #fde68a; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; opacity: 0.45; transition: opacity 0.2s ease;
+    }
+    .gear-btn:hover { opacity: 1; }
+    .gear-drawer {
+      position: absolute; top: 68px; left: 32px; z-index: 30;
+      width: 280px; padding: 14px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+
+    .lobby-right-panel {
+      position: absolute; right: 34px; top: 50%; transform: translateY(-50%);
+      z-index: 12; width: 390px; padding: 26px 26px 22px;
+      text-align: center;
+    }
+    .qr-box {
+      background: #fffbeb; padding: 14px; border-radius: 18px;
+      border: 3px solid #f59e0b; margin: 14px auto 12px;
+      width: 256px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+    .qr-box img { width: 222px; height: 222px; display: block; margin: 0 auto; }
+    .tunnel-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      margin-top: 8px;
+    }
+    .tunnel-ready { background: #dcfce7; color: #166534; }
+    .tunnel-wait { background: #fef3c7; color: #92400e; }
+    .tunnel-lan { background: #fee2e2; color: #991b1b; }
+
+    .lobby-stat-strip {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(0, 0, 0, 0.42); border: 1px solid rgba(253, 224, 71, 0.25);
+      border-radius: 14px; padding: 10px 16px; margin-bottom: 14px;
+    }
+
+    /* Live Race HUD */
+    #raceHud {
+      position: absolute; top: 20px; right: 24px; z-index: 15;
+      width: 315px; padding: 16px 18px;
+    }
+    .hud-total {
+      display: flex; justify-content: space-between; align-items: baseline;
+      border-bottom: 1px solid rgba(253,224,71,0.28); padding-bottom: 8px; margin-bottom: 10px;
+    }
+    .hud-num {
+      font-size: 32px; font-weight: 900; color: #fde047;
+      text-shadow: 0 0 16px rgba(245,158,11,0.65);
+    }
+    .lb-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 10px; border-radius: 10px; margin-bottom: 5px;
+      background: rgba(255,255,255,0.06); font-size: 13.5px; font-weight: 700;
+    }
+    .lb-row:first-child {
+      background: linear-gradient(90deg, rgba(245,158,11,0.48), rgba(220,38,38,0.35));
+      border: 1px solid rgba(254,240,138,0.55);
+    }
+    .race-bottom-bar {
+      position: absolute; left: 24px; right: 24px; bottom: 18px; z-index: 15;
+      display: flex; align-items: center; gap: 14px;
+      background: rgba(20,4,4,0.72); padding: 10px 18px; border-radius: 999px;
+      border: 1px solid rgba(253,224,71,0.32); backdrop-filter: blur(10px);
+    }
+    .progress-track { flex: 1; height: 9px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f59e0b, #fef08a); transition: width 0.25s linear; }
+    #countdownOverlay {
+      position: absolute; inset: 0; z-index: 18;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none;
+    }
+    .cd-num {
+      font-size: 140px; font-weight: 900; color: #fef08a;
+      text-shadow: 0 0 45px rgba(245,158,11,0.95), 0 8px 25px rgba(0,0,0,0.85);
+      animation: pulsePop 0.9s ease infinite;
+    }
+    @keyframes pulsePop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+    /* Podium */
+    #racePodium {
+      position: relative; z-index: 20;
+      width: min(820px, 90vw); padding: 30px 36px; text-align: center;
+    }
+    .podium-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 20px; border-radius: 14px; margin-bottom: 9px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(253,224,71,0.28);
+      font-size: 18px; font-weight: 700;
+    }
+    .podium-item.top1 {
+      background: linear-gradient(90deg, rgba(245,158,11,0.55), rgba(185,28,28,0.65));
+      border: 2px solid #fef08a; font-size: 22px; font-weight: 900;
+      box-shadow: 0 8px 28px rgba(245,158,11,0.35);
+    }
+
+    /* ================= SCENE 1: OFFICIAL BANNER ================= */
+    .official-banner-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; transform: scale(1.018); z-index: 1;
+    }
+
+    /* ================= SCENE 3: SPEAKERS SPOTLIGHT ================= */
+    .speaker-layout {
+      position: relative; z-index: 5; width: min(1040px, 90vw); padding: 44px 52px;
+      display: grid; grid-template-columns: 240px 1fr; gap: 40px; align-items: center;
+    }
+    .speaker-crest {
+      width: 220px; height: 220px; border-radius: 50%; margin: 0 auto;
+      background: radial-gradient(circle, rgba(245,158,11,0.28), rgba(69,10,10,0.85));
+      border: 2px solid #fde047;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; box-shadow: 0 0 45px rgba(245,158,11,0.28);
+    }
+    .speaker-crest::before {
+      content: ""; position: absolute; inset: -12px; border-radius: 50%;
+      border: 1.5px dashed rgba(253, 224, 71, 0.5);
+      animation: spinSlow 24s linear infinite;
+    }
+    @keyframes spinSlow { 100% { transform: rotate(360deg); } }
+
+    /* ================= SCENE 4: WORD GAME ================= */
+    .tiles-wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 11px; margin: 28px 0; }
+    .letter-tile {
+      width: 66px; height: 78px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 34px; font-weight: 900;
+      background: linear-gradient(180deg, rgba(69,10,10,0.9), rgba(24,3,3,0.95));
+      border: 2px solid rgba(253, 224, 71, 0.5);
+      color: rgba(253, 224, 71, 0.35);
+      box-shadow: inset 0 -4px 0 rgba(0,0,0,0.45);
+      transition: transform 0.45s ease, background 0.45s ease, color 0.45s ease;
+    }
+    .letter-tile.revealed {
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
+      color: #450a0a; border-color: #fffbeb;
+      transform: rotateY(360deg) scale(1.04);
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.45);
+    }
+    .letter-space { width: 26px; }
+
+    /* ================= SCENE 6: GUESS SONG ================= */
+    .vinyl {
+      width: 196px; height: 196px; border-radius: 50%;
+      background:
+        radial-gradient(circle, #fef08a 0%, #f59e0b 16%, #18181b 18%, #27272a 28%, #09090b 30%, #1f2937 52%, #09090b 54%, #18181b 82%, #f59e0b 100%);
+      border: 3px solid #fde047;
+      box-shadow: 0 0 42px rgba(245, 158, 11, 0.4);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .vinyl.spinning { animation: spinSlow 3.4s linear infinite; }
+    .eq-bars { display: flex; align-items: flex-end; gap: 6px; height: 48px; margin: 16px 0; }
+    .eq-bar {
+      width: 7px; height: 8px; border-radius: 4px;
+      background: linear-gradient(to top, #f59e0b, #fef08a);
+    }
+    .eq-bars.playing .eq-bar { animation: eqBounce 0.6s ease-in-out infinite alternate; }
+    .eq-bars.playing .eq-bar:nth-child(2n) { animation-delay: 0.16s; }
+    .eq-bars.playing .eq-bar:nth-child(3n) { animation-delay: 0.32s; }
+    @keyframes eqBounce { 0% { height: 8px; } 100% { height: 46px; } }
+
+    /* ================= SCENE 8: PASS MIC OVER VIDEO ================= */
+    .video-bg-layer { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+    .video-bg-layer video { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.42) saturate(1.15); }
+    .pass-mic-alert {
+      padding: 16px 32px; border-radius: 14px; font-size: 24px; font-weight: 900;
+      background: linear-gradient(90deg, #dc2626, #991b1b);
+      border: 2px solid #fef08a; color: #fff;
+      animation: pulsePop 0.65s ease infinite; margin-top: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ================= LUCKY DRAW ================= */
+    .lucky-stage {
+      position: relative; z-index: 5; width: min(940px, 88vw);
+      padding: 50px 46px; text-align: center;
+    }
+    .lucky-halo {
+      width: 112px; height: 112px; border-radius: 50%; margin: 0 auto 16px;
+      background: radial-gradient(circle, rgba(253,224,71,0.3), rgba(127,29,29,0.7));
+      border: 2px solid #fde047;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 40px rgba(245,158,11,0.45);
+    }
+
+    /* ================= AUTO-HIDE DOCK ================= */
+    .dock-hotspot { position: fixed; left: 0; right: 0; bottom: 0; height: 44px; z-index: 95; }
+    .bottom-dock {
+      position: fixed; left: 50%; bottom: 14px; z-index: 98;
+      transform: translate(-50%, 140%); transition: transform 0.25s ease;
+      display: flex; align-items: center; gap: 6px; padding: 8px 12px;
+      border-radius: 16px; background: rgba(15, 3, 3, 0.94);
+      border: 1px solid rgba(253, 224, 71, 0.42); backdrop-filter: blur(12px);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.75); max-width: 96vw; overflow-x: auto;
+    }
+    .dock-hotspot:hover + .bottom-dock, .bottom-dock:hover, .bottom-dock.pinned { transform: translate(-50%, 0); }
+    .dock-btn {
+      padding: 7px 11px; border-radius: 9px; border: none;
+      background: rgba(255,255,255,0.08); color: #fde68a;
+      font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .dock-btn.active { background: linear-gradient(135deg, #fde047, #f59e0b); color: #450a0a; font-weight: 800; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <canvas id="bgParticles"></canvas>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="stage-container">
+
+    <!-- ==================== SCENE 0: ĐUA DÊ QR ==================== -->
+    <section id="scene_0" class="scene active">
+      <div id="raceVideoWrap">
+        <video id="raceVideo" preload="auto" playsinline></video>
+      </div>
+      <div id="lobbyScrim" class="lobby-scrim"></div>
+
+      <!-- Subtle top-left brand & hidden gear -->
+      <div id="lobbyTopLeft" class="lobby-brand-top">
+        <button class="gear-btn" title="Cài đặt / Test 70 người" onclick="toggleGear()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.82 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.69 0-1.25.4-1.51 1z"/></svg>
+        </button>
+        <span class="pill" style="background: rgba(20,3,3,0.62);">FUKANG TECHNOLOGY · FATP-PE-EMD</span>
+      </div>
+
+      <!-- Hidden Dev/Test Drawer -->
+      <div id="gearDrawer" class="gala-frame gear-drawer hidden">
+        <div style="font-size:12px; font-weight:800; color:#fde047; letter-spacing:1px;">CÔNG CỤ KỸ THUẬT / TEST</div>
+        <button class="btn btn-green" id="stageBotBtn" onclick="toggleBots()">Giả lập 70 người (Test)</button>
+        <label class="btn" style="cursor:pointer;">
+          Đổi Video Đua Dê (.mp4)
+          <input type="file" accept="video/*" style="display:none;" onchange="pickLocalVideo(event, 'raceVideo')" />
+        </label>
+        <button class="btn" onclick="window.open('/remote', '_blank')">Mở Remote MC</button>
+        <button class="btn btn-danger" onclick="resetRace()">Reset phòng chơi</button>
+      </div>
+
+      <!-- Sleek Right-Docked QR Panel (Goat on left remains 100% visible!) -->
+      <div id="raceLobby" class="gala-frame lobby-right-panel">
+        <div class="corner c-tl"></div><div class="corner c-tr"></div>
+        <div class="corner c-bl"></div><div class="corner c-br"></div>
+        <div class="pill" style="font-size:11px;">KHỞI ĐỘNG · MINIGAME TƯƠNG TÁC</div>
+        <h2 class="gold-text serif-title" style="font-size: 28px; margin: 10px 0 4px;">TIẾP SỨC LINH DÊ</h2>
+        <div style="font-size: 13px; color: #fde68a;">Quét QR, nhập tên & nhấp thật nhanh để vào Top 5!</div>
+
+        <div class="qr-box">
+          <img id="qrImg" src="/api/qr.png" alt="QR Code" />
+          <div id="tunnelBadge" class="tunnel-badge tunnel-wait">Đang kết nối link 4G...</div>
+        </div>
+
+        <div class="lobby-stat-strip">
+          <span style="font-size: 12px; font-weight: 700; color:#fde68a; letter-spacing:0.8px;">ĐÃ THAM GIA</span>
+          <span id="lobbyPlayers" style="font-size: 28px; font-weight: 900; color:#fde047;">0</span>
+        </div>
+
+        <button class="btn btn-gold" style="width:100%; font-size:16px; padding:14px;" onclick="startRaceSequence()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          BẮT ĐẦU ĐUA DÊ
+        </button>
+      </div>
+
+      <!-- Countdown Overlay (00:00 - 00:05) -->
+      <div id="countdownOverlay" class="hidden">
+        <div id="cdText" class="cd-num">5</div>
+        <div class="pill" style="font-size: 16px; margin-top: 8px;">CHUẨN BỊ NGÓN TAY · SẮP MỞ KHÓA NÚT NHẤP</div>
+      </div>
+
+      <!-- Live Glass HUD during Race -->
+      <div id="raceHud" class="gala-frame hidden" style="position:absolute; top:20px; right:24px; z-index:15; width:315px; padding:16px 18px;">
+        <div class="hud-total">
+          <span style="font-size: 12px; font-weight: 800; color: #fde68a; letter-spacing:1px;">TỔNG LƯỢT CỔ VŨ</span>
+          <span id="hudTotalTaps" class="hud-num">0</span>
+        </div>
+        <div style="font-size: 11px; font-weight: 800; color: #fef08a; margin-bottom: 6px; letter-spacing: 1px;">TOP 5 DẪN ĐẦU</div>
+        <div id="hudLeaderboard"></div>
+      </div>
+
+      <div id="raceBottomBar" class="race-bottom-bar hidden">
+        <span id="racePhaseLabel" style="font-size: 13px; font-weight: 800; color: #fef08a; white-space: nowrap;">ĐANG ĐUA · NHẤP LIÊN TỤC!</span>
+        <div class="progress-track"><div id="raceProgressFill" class="progress-fill"></div></div>
+        <span id="raceTimerText" style="font-size: 15px; font-weight: 900; color: #fff; min-width: 54px; text-align:right;">01:10</span>
+        <button class="btn btn-gold" style="padding: 6px 14px; font-size: 12px;" onclick="finishRaceEarly()">Chốt & Vinh Danh</button>
+      </div>
+
+      <!-- Podium Overlay over Frozen Banner -->
+      <div id="racePodium" class="gala-frame hidden">
+        <div class="corner c-tl"></div><div class="corner c-tr"></div>
+        <div class="corner c-bl"></div><div class="corner c-br"></div>
+        <div class="pill">KẾT QUẢ CHUNG CUỘC · VUA TỐC ĐỘ TAY</div>
+        <h1 class="gold-text serif-title" style="font-size: 38px; margin: 12px 0 6px;">VINH DANH TOP 5 XUẤT SẮC</h1>
+        <p style="margin: 0 0 18px; color: #fde68a; font-size: 15px;">
+          Tổng sức mạnh cả hội trường: <strong id="podiumTotal" style="color:#fff;">0</strong> lượt cổ vũ
+        </p>
+        <div id="podiumList"></div>
+        <div style="margin-top: 20px; display:flex; justify-content:center; gap: 12px;">
+          <button class="btn" onclick="resetRace()">Chơi lại</button>
+          <button class="btn btn-gold" onclick="goScene(1)">Tiếp tục: Banner MC Mở màn ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 1: OFFICIAL BANNER MC ==================== -->
+    <section id="scene_1" class="scene">
+      <img class="official-banner-img" src="/media/banner_yep2027.jpg" alt="Year End Party 2027" />
+    </section>
+
+    <!-- ==================== SCENE 2: VIDEO TRI ÂN ==================== -->
+    <section id="scene_2" class="scene">
+      <div class="gala-bg"><img class="gala-bg-img" src="/media/banner_yep2027.jpg" alt="" /><div class="gala-spotlight"></div></div>
+      <div style="position:relative; z-index:5; text-align:center;">
+        <div class="pill" style="margin-bottom: 10px;">KHOẢNH KHẮC ĐÁNG NHỚ · 2026</div>
+        <h2 class="gold-text serif-title" style="font-size: 36px; margin: 0 0 16px;">VIDEO TRI ÂN TẬP THỂ FATP-PE-EMD</h2>
+        <div class="gala-frame" style="width: min(1040px, 88vw); height: 64vh; padding: 12px; display:flex; align-items:center; justify-content:center;">
+          <div class="corner c-tl"></div><div class="corner c-tr"></div>
+          <div class="corner c-bl"></div><div class="corner c-br"></div>
+          <video id="tributeVideo" controls playsinline style="width:100%; height:100%; border-radius:12px; background:#000;" class="hidden"></video>
+          <div id="tributePlaceholder" style="text-align:center; padding: 24px;">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 16 12 10 15 10 9" fill="#fde047"/></svg>
+            <h3 style="margin: 12px 0 6px; color:#fef08a; font-size:20px;">Nạp Video Tri Ân Bộ Phận</h3>
+            <p style="color:#fde68a; font-size:14px; margin-bottom: 18px;">Chọn file video MP4 từ máy tính để trình chiếu toàn khung hình.</p>
+            <label class="btn btn-gold" style="cursor:pointer;">
+              Chọn File Video (.mp4)
+              <input type="file" accept="video/*" style="display:none;" onchange="pickLocalVideo(event, 'tributeVideo', 'tributePlaceholder')" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 3: PHÁT BIỂU 3 NGƯỜI ==================== -->
+    <section id="scene_3" class="scene">
+      <div class="gala-bg"><img class="gala-bg-img" src="/media/banner_yep2027.jpg" alt="" /><div class="gala-spotlight"></div></div>
+      <div class="gala-frame speaker-layout">
+        <div class="corner c-tl"></div><div class="corner c-tr"></div>
+        <div class="corner c-bl"></div><div class="corner c-br"></div>
+        <div class="speaker-crest">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="1.8"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          <div id="spOrder" class="gold-text serif-title" style="font-size: 46px; font-weight: 900; margin-top: 6px;">01</div>
+        </div>
+        <div>
+          <div class="pill" style="margin-bottom: 14px;">PHÁT BIỂU & CHIA SẺ ĐẦU XUÂN</div>
+          <h1 id="spName" class="gold-text serif-title" style="font-size: 52px; margin: 6px 0 8px;">NGUYỄN VĂN A</h1>
+          <div id="spRole" style="font-size: 22px; font-weight: 700; color: #fef08a; margin-bottom: 18px;">Trưởng Bộ Phận FATP-PE-EMD</div>
+          <div id="spTopic" style="font-size: 17px; color: #fde68a; padding: 14px 20px; background: rgba(0,0,0,0.4); border-left: 3px solid #fde047; border-radius: 10px;">
+            “Tổng kết hành trình 2026 & Định hướng 2027”
+          </div>
+          <div style="margin-top: 24px; display:flex; gap: 10px;">
+            <button class="btn" id="spBtn0" onclick="selectSpeaker(0)">Đại diện 01</button>
+            <button class="btn" id="spBtn1" onclick="selectSpeaker(1)">Đại diện 02</button>
+            <button class="btn" id="spBtn2" onclick="selectSpeaker(2)">Đại diện 03</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 4: TRÒ 1 - ĐOÁN CHỮ ==================== -->
+    <section id="scene_4" class="scene">
+      <div class="gala-bg"><img class="gala-bg-img" src="/media/banner_yep2027.jpg" alt="" /><div class="gala-spotlight"></div></div>
+      <div class="gala-frame" style="width: min(1020px, 90vw); padding: 36px 44px; text-align:center;">
+        <div class="corner c-tl"></div><div class="corner c-tr"></div>
+        <div class="corner c-bl"></div><div class="corner c-br"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px;">
+          <span class="pill">MINIGAME 01 · GIẢI MÃ TỪ KHÓA</span>
+          <span id="wordCounter" class="pill">CÂU 1 / 3</span>
+        </div>
+        <div id="wordCategory" style="font-size: 18px; font-weight: 700; color: #fde68a; letter-spacing:0.4px;">Chủ đề: ...</div>
+        <div id="wordTiles" class="tiles-wrap"></div>
+        <div id="wordHintBox" class="hidden" style="background: rgba(245,158,11,0.16); border: 1px solid #fbbf24; border-radius: 12px; padding: 12px 22px; font-size: 16px; color: #fef08a; margin-bottom: 20px;"></div>
+        <div style="display:flex; justify-content:center; gap: 12px; flex-wrap:wrap;">
+          <button class="btn" onclick="prevWord()">Câu trước</button>
+          <button class="btn" onclick="toggleWordHint()">Xem Gợi ý</button>
+          <button class="btn btn-gold" onclick="revealWord()">Mở Đáp Án</button>
+          <button class="btn" onclick="nextWord()">Câu tiếp</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 5: BỐC THƯỞNG 1 ==================== -->
+    <section id="scene_5" class="scene">
+      <div class="gala-bg"><img class="gala-bg-img" src="/media/banner_yep2027.jpg" alt="" /><div class="gala-spotlight"></div></div>
+      <div class="gala-frame lucky-stage">
+        <div class="corner c-tl"></div><div class="corner c-tr"></div>
+        <div class="corner c-bl"></div><div class="corner c-br"></div>
+        <div class="lucky-halo">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="1.8"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+        </div>
+        <div class="pill">GIAO LƯU & MAY MẮN · FUKANG 2027</div>
+        <h1 class="gold-text serif-title" style="font-size: 56px; margin: 14px 0 8px;">BỐC THƯỞNG MAY MẮN · LẦN I</h1>
+        <div style="font-size: 22px; font-weight: 800; color: #fef08a; letter-spacing: 1.5px; margin-bottom: 24px;">
+          GIẢI KHUYẾN KHÍCH & QUÀ KHỞI ĐỘNG
+        </div>
+        <div style="display:flex; justify-content:center; gap: 12px;">
+          <button class="btn" onclick="sfxDrumroll()">Nhạc Hồi Hộp</button>
+          <button class="btn btn-gold" onclick="sfxWin(); launchConfetti();">Công Bố & Pháo Hoa</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 6: TRÒ 2 - ĐOÁN BÀI HÁT ==================== -->
+    <section id="scene_6" class="scene">
+      <div class="gala-bg"><img class="gala-bg-img" src="/media/banner_yep2027.jpg" alt="" /><div class="gala-spotlight"></div></div>
+      <div class="gala-frame" style="width: min(980px, 90vw); padding: 32px 40px; text-align:center;">
+        <div class="corner c-tl"></div><div class="corner c-tr"></div>
+        <div class="corner c-bl"></div><div class="corner c-br"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px;">
+          <span class="pill">MINIGAME 02 · ĐOÁN TÊN BÀI HÁT</span>
+          <span id="songCounter" class="pill">BÀI 1 / 3</span>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div id="vinylDisc" class="vinyl">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#450a0a" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </div>
+          <div id="songEq" class="eq-bars">
+            <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+            <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+            <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+            <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+          </div>
+          <div style="min-height: 76px; display:flex; flex-direction:column; justify-content:center;">
+            <div id="songTitleDisplay" class="gold-text serif-title" style="font-size: 36px; font-weight: 900;">BÀI HÁT BÍ ẨN</div>
+            <div id="songArtistDisplay" style="font-size: 16px; color: #fde68a; margin-top: 6px;">Lắng nghe giai điệu và giơ tay giành quyền trả lời</div>
+          </div>
+          <div id="songHintBox" class="hidden" style="background: rgba(245,158,11,0.16); border: 1px solid #fbbf24; border-radius: 12px; padding: 10px 18px; margin-top: 10px; color: #fef08a;"></div>
+        </div>
+        <audio id="guessAudio"></audio>
+        <div style="display:flex; justify-content:center; gap: 10px; flex-wrap:wrap; margin-top: 20px;">
+          <button class="btn" onclick="prevSong()">Bài trước</button>
+          <button class="btn btn-green" onclick="toggleGuessSongPlay()">Phát / Dừng Nhạc</button>
+          <label class="btn" style="cursor:pointer;">
+            Chọn file MP3
+            <input type="file" accept="audio/*" style="display:none;" onchange="pickLocalAudio(event, 'guessAudio')" />
+          </label>
+          <button class="btn" onclick="toggleSongHint()">Gợi ý</button>
+          <button class="btn btn-gold" onclick="revealSong()">Hiện Tên Bài</button>
+          <button class="btn" onclick="nextSong()">Bài tiếp</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 7: BỐC THƯỞNG 2 ==================== -->
+    <section id="scene_7" class="scene">
+      <div class="gala-bg"><img class="gala-bg-img" src="/media/banner_yep2027.jpg" alt="" /><div class="gala-spotlight"></div></div>
+      <div class="gala-frame lucky-stage">
+        <div class="corner c-tl"></div><div class="corner c-tr"></div>
+        <div class="corner c-bl"></div><div class="corner c-br"></div>
+        <div class="lucky-halo">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="1.8"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        </div>
+        <div class="pill">GIAO LƯU & MAY MẮN · FUKANG 2027</div>
+        <h1 class="gold-text serif-title" style="font-size: 56px; margin: 14px 0 8px;">BỐC THƯỞNG MAY MẮN · LẦN II</h1>
+        <div style="font-size: 22px; font-weight: 800; color: #fef08a; letter-spacing: 1.5px; margin-bottom: 24px;">
+          GIẢI NHÌ & GIẢI BA MAY MẮN
+        </div>
+        <div style="display:flex; justify-content:center; gap: 12px;">
+          <button class="btn" onclick="sfxDrumroll()">Nhạc Hồi Hộp</button>
+          <button class="btn btn-gold" onclick="sfxWin(); launchConfetti();">Công Bố & Pháo Hoa</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 8: TRÒ 3 - HÁT CHUYỀN NHẠC (ĐÈ VIDEO) ==================== -->
+    <section id="scene_8" class="scene">
+      <div class="video-bg-layer">
+        <video id="passMicBgVideo" loop muted playsinline autoplay></video>
+      </div>
+      <div class="gala-frame" style="position:relative; z-index:5; width: min(940px, 90vw); padding: 34px 42px; text-align:center;">
+        <div class="corner c-tl"></div><div class="corner c-tr"></div>
+        <div class="corner c-bl"></div><div class="corner c-br"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
+          <span class="pill">MINIGAME 03 · HÁT CHUYỀN NHẠC (TRÊN NỀN VIDEO)</span>
+          <label class="btn" style="padding: 6px 14px; font-size: 12px; cursor:pointer;">
+            Đổi Video nền
+            <input type="file" accept="video/*" style="display:none;" onchange="pickLocalVideo(event, 'passMicBgVideo')" />
+          </label>
+        </div>
+        <h1 class="gold-text serif-title" style="font-size: 46px; margin: 10px 0;">HÁT CHUYỀN THEO NHẠC</h1>
+        <p style="font-size: 15.5px; color: #fde68a; margin: 0 auto 16px; max-width: 700px;">
+          Nhạc nổi lên là chuyền mic liên tay — Khi nhạc <strong style="color:#fff;">DỪNG ĐỘT NGỘT</strong>, người đang cầm mic phải hát tiếp câu nhạc đó!
+        </p>
+
+        <div id="passEq" class="eq-bars" style="justify-content:center; height: 54px;">
+          <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+          <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+          <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+          <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+        </div>
+
+        <div id="passAlert" class="pass-mic-alert hidden">
+          DỪNG NHẠC — NGƯỜI ĐANG CẦM MIC HÁT TIẾP NGAY!
+        </div>
+
+        <audio id="passAudio" loop></audio>
+        <div style="display:flex; justify-content:center; gap: 12px; flex-wrap:wrap; margin-top: 22px;">
+          <button id="passToggleBtn" class="btn btn-gold" style="font-size: 17px; padding: 14px 28px;" onclick="togglePassMic()">
+            PHÁT NHẠC CHUYỀN MIC (Space)
+          </button>
+          <label class="btn" style="cursor:pointer;">
+            Chọn file MP3
+            <input type="file" accept="audio/*" style="display:none;" onchange="pickLocalAudio(event, 'passAudio')" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 9: BỐC THƯỞNG 3 & FINALE ==================== -->
+    <section id="scene_9" class="scene">
+      <div class="gala-bg"><img class="gala-bg-img" src="/media/banner_yep2027.jpg" alt="" /><div class="gala-spotlight"></div></div>
+      <div class="gala-frame lucky-stage">
+        <div class="corner c-tl"></div><div class="corner c-tr"></div>
+        <div class="corner c-bl"></div><div class="corner c-br"></div>
+        <div class="lucky-halo">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="pill">KHOẢNH KHẮC ĐỈNH CAO · YEAR END PARTY 2027</div>
+        <h1 class="gold-text serif-title" style="font-size: 56px; margin: 14px 0 8px;">BỐC THƯỞNG ĐẶC BIỆT · LẦN III</h1>
+        <div style="font-size: 24px; font-weight: 800; color: #fef08a; letter-spacing: 1.5px; margin-bottom: 18px;">
+          GIẢI NHẤT & GIẢI ĐẶC BIỆT FATP-PE-EMD
+        </div>
+        <p style="font-size: 16px; color: #fde68a; margin: 0 0 24px;">
+          Kính chúc toàn thể thành viên Fukang Technology năm mới 2027 An Khang – Thịnh Vượng – Vạn Sự Như Ý!
+        </p>
+        <div style="display:flex; justify-content:center; gap: 12px;">
+          <button class="btn" onclick="sfxDrumroll()">Nhạc Hồi Hộp</button>
+          <button class="btn btn-gold" onclick="sfxWin(); launchConfetti();">Bùng Nổ Pháo Hoa Chúc Mừng</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Auto-hide Bottom Dock -->
+  <div class="dock-hotspot" title="Rê chuột vào mép dưới để chuyển cảnh nhanh"></div>
+  <div id="bottomDock" class="bottom-dock"></div>
+
+  <script>
+    const SCENE_LABELS = [
+      "1. Đua Dê QR",
+      "2. Banner MC",
+      "3. Video Tri ân",
+      "4. Phát biểu (3)",
+      "5. Đoán chữ",
+      "6. Bốc thưởng 1",
+      "7. Đoán bài hát",
+      "8. Bốc thưởng 2",
+      "9. Hát chuyền",
+      "10. Bốc thưởng 3"
+    ];
+
+    let CFG = {};
+    let currentScene = 0;
+    let lastCommandSeq = 0;
+    let lastQrUrl = "";
+    let raceTickTimer = null;
+    let raceLockedAtTarget = false;
+    let raceFrozenBanner = false;
+
+    const dock = document.getElementById("bottomDock");
+    SCENE_LABELS.forEach((lbl, idx) => {
+      const b = document.createElement("button");
+      b.className = "dock-btn" + (idx === 0 ? " active" : "");
+      b.textContent = lbl;
+      b.id = "dock_" + idx;
+      b.onclick = () => goScene(idx, true);
+      dock.appendChild(b);
+    });
+
+    function toggleGear() {
+      document.getElementById("gearDrawer").classList.toggle("hidden");
+    }
+
+    function goScene(idx, syncServer = true) {
+      idx = Math.max(0, Math.min(SCENE_LABELS.length - 1, idx));
+      currentScene = idx;
+      document.querySelectorAll(".scene").forEach((el, i) => el.classList.toggle("active", i === idx));
+      document.querySelectorAll(".dock-btn").forEach((el, i) => el.classList.toggle("active", i === idx));
+      if (idx !== 6) stopGuessMusic();
+      if (idx !== 8) {
+        stopPassMicAudio();
+        document.getElementById("passMicBgVideo").pause();
+      } else {
+        const bgv = document.getElementById("passMicBgVideo");
+        if (bgv.src) bgv.play().catch(() => {});
+      }
+      if (syncServer) {
+        fetch("/api/remote/command", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ scene_index: idx })
+        }).catch(() => {});
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") goScene(currentScene + 1);
+      else if (e.key === "ArrowLeft") goScene(currentScene - 1);
+      else if (e.key === "m" || e.key === "M") dock.classList.toggle("pinned");
+      else if (e.key === "f" || e.key === "F") launchConfetti();
+      else if (e.key === " ") {
+        e.preventDefault();
+        if (currentScene === 6) toggleGuessSongPlay();
+        else if (currentScene === 8) togglePassMic();
+      }
+    });
+
+    function pickLocalVideo(ev, videoId, placeholderId) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const v = document.getElementById(videoId);
+      v.src = URL.createObjectURL(file);
+      v.classList.remove("hidden");
+      if (placeholderId) document.getElementById(placeholderId).classList.add("hidden");
+      v.play().catch(() => {});
+    }
+    function pickLocalAudio(ev, audioId) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const a = document.getElementById(audioId);
+      a.src = URL.createObjectURL(file);
+      a.play().catch(() => {});
+    }
+
+    // ================= WEB AUDIO SFX =================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+    function playTone(freq, dur, type = "triangle", vol = 0.22, delay = 0) {
+      const ctx = getAudioCtx();
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+      g.gain.setValueAtTime(0.001, ctx.currentTime + delay);
+      g.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + delay + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(ctx.currentTime + delay);
+      osc.stop(ctx.currentTime + delay + dur + 0.02);
+    }
+    function sfxDrumroll() { for (let i = 0; i < 16; i++) playTone(110 + (i % 2) * 18, 0.08, "triangle", 0.18, i * 0.11); }
+    function sfxWin() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.42, "triangle", 0.24, i * 0.1)); playTone(1046.5, 0.85, "sine", 0.25, 0.42); }
+    function sfxBuzzer() { playTone(220, 0.35, "sawtooth", 0.22, 0); playTone(165, 0.45, "sawtooth", 0.22, 0.12); }
+
+    let demoBeatTimer = null;
+    function startDemoBeat(fast = false) {
+      stopDemoBeat();
+      const notes = fast ? [523, 659, 784, 659, 880, 784, 659, 587] : [440, 523, 587, 659, 587, 523, 494, 440];
+      let step = 0;
+      demoBeatTimer = setInterval(() => {
+        playTone(notes[step % notes.length], 0.22, "triangle", 0.16);
+        if (step % 2 === 0) playTone(130, 0.14, "sine", 0.22);
+        step++;
+      }, fast ? 260 : 380);
+    }
+    function stopDemoBeat() { if (demoBeatTimer) { clearInterval(demoBeatTimer); demoBeatTimer = null; } }
+
+    // ================= SCENE 0: RACE =================
+    const raceVideo = document.getElementById("raceVideo");
+    const raceLobby = document.getElementById("raceLobby");
+    const lobbyScrim = document.getElementById("lobbyScrim");
+    const lobbyTopLeft = document.getElementById("lobbyTopLeft");
+    const countdownOverlay = document.getElementById("countdownOverlay");
+    const cdText = document.getElementById("cdText");
+    const raceHud = document.getElementById("raceHud");
+    const raceBottomBar = document.getElementById("raceBottomBar");
+    const racePodium = document.getElementById("racePodium");
+
+    async function startRaceSequence() {
+      raceLockedAtTarget = false;
+      raceFrozenBanner = false;
+      document.getElementById("gearDrawer").classList.add("hidden");
+      raceLobby.classList.add("hidden");
+      lobbyScrim.classList.add("hidden");
+      lobbyTopLeft.classList.add("hidden");
+      racePodium.classList.add("hidden");
+      countdownOverlay.classList.remove("hidden");
+      raceHud.classList.remove("hidden");
+      raceBottomBar.classList.remove("hidden");
+      raceVideo.style.objectPosition = "center center";
+
+      await fetch("/api/race/status", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: "countdown" })
+      });
+
+      raceVideo.currentTime = 0;
+      raceVideo.play().catch(() => {});
+
+      const lockAt = (CFG.race && CFG.race.tapLockTimeSec) || 75;
+      const freezeAt = (CFG.race && CFG.race.freezeBannerTimeSec) || 88.6;
+
+      if (raceTickTimer) clearInterval(raceTickTimer);
+      raceTickTimer = setInterval(async () => {
+        const t = raceVideo.currentTime;
+        if (t < 5.0) {
+          const rem = Math.max(1, Math.ceil(5.0 - t));
+          if (cdText.textContent !== String(rem)) {
+            cdText.textContent = String(rem);
+            playTone(660, 0.14, "sine", 0.2);
+          }
+        } else if (!raceLockedAtTarget && t >= 5.0 && t < lockAt) {
+          if (!countdownOverlay.classList.contains("hidden")) {
+            countdownOverlay.classList.add("hidden");
+            playTone(987, 0.35, "triangle", 0.26);
+            fetch("/api/race/status", {
+              method: "POST", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ status: "running" })
+            });
+          }
+          const pct = Math.min(100, ((t - 5.0) / (lockAt - 5.0)) * 100);
+          document.getElementById("raceProgressFill").style.width = pct + "%";
+          const remSec = Math.max(0, Math.ceil(lockAt - t));
+          document.getElementById("raceTimerText").textContent = `00:${String(remSec).padStart(2, "0")}`;
+        } else if (!raceLockedAtTarget && t >= lockAt) {
+          raceLockedAtTarget = true;
+          document.getElementById("raceProgressFill").style.width = "100%";
+          document.getElementById("raceTimerText").textContent = "00:00";
+          document.getElementById("racePhaseLabel").textContent = "ĐÃ KHÓA ĐIỂM · CHỜ CÔNG BỐ TOP 5";
+          await fetch("/api/race/status", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ status: "locked" })
+          });
+        }
+        if (!raceFrozenBanner && t >= freezeAt) {
+          raceFrozenBanner = true;
+          raceVideo.pause();
+          clearInterval(raceTickTimer);
+          showPodium();
+        }
+      }, 150);
+    }
+
+    async function finishRaceEarly() {
+      raceLockedAtTarget = true;
+      raceFrozenBanner = true;
+      if (raceTickTimer) clearInterval(raceTickTimer);
+      const freezeAt = (CFG.race && CFG.race.freezeBannerTimeSec) || 88.6;
+      if (raceVideo.duration >= freezeAt) raceVideo.currentTime = freezeAt;
+      raceVideo.pause();
+      await showPodium();
+    }
+
+    async function showPodium() {
+      countdownOverlay.classList.add("hidden");
+      raceHud.classList.add("hidden");
+      raceBottomBar.classList.add("hidden");
+      const res = await fetch("/api/race/status", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: "finished" })
+      });
+      const data = await res.json();
+      renderPodium(data.state);
+      racePodium.classList.remove("hidden");
+      sfxWin();
+      launchConfetti();
+    }
+
+    function renderPodium(st) {
+      document.getElementById("podiumTotal").textContent = (st.total_taps || 0).toLocaleString("vi-VN");
+      const list = document.getElementById("podiumList");
+      const topN = (CFG.race && CFG.race.topCount) || 5;
+      const rows = (st.leaderboard || []).slice(0, topN);
+      if (!rows.length) {
+        list.innerHTML = `<div class="podium-item">Chưa có người chơi nào ghi điểm</div>`;
+        return;
+      }
+      list.innerHTML = rows.map((p, i) => `
+        <div class="podium-item ${i === 0 ? "top1" : ""}">
+          <span>Hạng ${i + 1} · ${escapeHtml(p.name)}</span>
+          <span style="color:#fef08a;">${p.taps.toLocaleString("vi-VN")} lượt</span>
+        </div>
+      `).join("");
+    }
+
+    async function resetRace() {
+      if (raceTickTimer) clearInterval(raceTickTimer);
+      raceVideo.pause();
+      raceVideo.currentTime = 0;
+      raceVideo.style.objectPosition = "34% center";
+      countdownOverlay.classList.add("hidden");
+      raceHud.classList.add("hidden");
+      raceBottomBar.classList.add("hidden");
+      racePodium.classList.add("hidden");
+      raceLobby.classList.remove("hidden");
+      lobbyScrim.classList.remove("hidden");
+      lobbyTopLeft.classList.remove("hidden");
+      await fetch("/api/race/reset", { method: "POST", body: JSON.stringify({ clear_players: false }) });
+    }
+
+    async function toggleBots() { await fetch("/api/race/bots", { method: "POST", body: "{}" }); }
+
+    // ================= SPEAKERS =================
+    function selectSpeaker(idx, sync = true) {
+      const list = CFG.speakers || [];
+      if (!list.length) return;
+      idx = (idx + list.length) % list.length;
+      const sp = list[idx];
+      document.getElementById("spOrder").textContent = sp.order || `0${idx + 1}`;
+      document.getElementById("spName").textContent = sp.name;
+      document.getElementById("spRole").textContent = sp.role;
+      document.getElementById("spTopic").textContent = `“${sp.topic}”`;
+      [0, 1, 2].forEach(i => document.getElementById("spBtn" + i).classList.toggle("btn-gold", i === idx));
+      if (sync) {
+        fetch("/api/remote/command", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ speaker_index: idx })
+        }).catch(() => {});
+      }
+    }
+
+    // ================= WORD GAME =================
+    let wordIdx = 0, wordRevealed = false, wordHintShown = false;
+    function renderWordGame() {
+      const list = CFG.wordGame || [];
+      if (!list.length) return;
+      const item = list[wordIdx % list.length];
+      document.getElementById("wordCounter").textContent = `CÂU ${wordIdx + 1} / ${list.length}`;
+      document.getElementById("wordCategory").textContent = item.category;
+      const hintBox = document.getElementById("wordHintBox");
+      hintBox.textContent = "Gợi ý: " + item.hint;
+      hintBox.classList.toggle("hidden", !wordHintShown);
+      const tiles = document.getElementById("wordTiles");
+      tiles.innerHTML = "";
+      for (const ch of item.answer) {
+        if (ch === " ") {
+          const sp = document.createElement("div"); sp.className = "letter-space"; tiles.appendChild(sp);
+        } else {
+          const tile = document.createElement("div");
+          tile.className = "letter-tile" + (wordRevealed ? " revealed" : "");
+          tile.textContent = wordRevealed ? ch : "?";
+          tiles.appendChild(tile);
+        }
+      }
+    }
+    function toggleWordHint() { wordHintShown = !wordHintShown; renderWordGame(); }
+    function revealWord() { wordRevealed = true; renderWordGame(); sfxWin(); launchConfetti(); }
+    function nextWord() { wordIdx = (wordIdx + 1) % (CFG.wordGame || [1]).length; wordRevealed = false; wordHintShown = false; renderWordGame(); }
+    function prevWord() { const n = (CFG.wordGame || [1]).length; wordIdx = (wordIdx - 1 + n) % n; wordRevealed = false; wordHintShown = false; renderWordGame(); }
+
+    // ================= GUESS SONG =================
+    let songIdx = 0, songPlaying = false, songRevealed = false, songHintShown = false;
+    const guessAudio = document.getElementById("guessAudio");
+    function renderGuessSong() {
+      const list = CFG.guessSongGame || [];
+      if (!list.length) return;
+      const item = list[songIdx % list.length];
+      document.getElementById("songCounter").textContent = `BÀI ${songIdx + 1} / ${list.length}`;
+      const hintBox = document.getElementById("songHintBox");
+      hintBox.textContent = "Gợi ý: " + item.hint;
+      hintBox.classList.toggle("hidden", !songHintShown);
+      if (songRevealed) {
+        document.getElementById("songTitleDisplay").textContent = item.title;
+        document.getElementById("songArtistDisplay").textContent = "Trình bày: " + item.artist;
+      } else {
+        document.getElementById("songTitleDisplay").textContent = "BÀI HÁT BÍ ẨN";
+        document.getElementById("songArtistDisplay").textContent = "Lắng nghe giai điệu và giơ tay giành quyền trả lời";
+      }
+      if (item.audioFile) guessAudio.src = item.audioFile;
+    }
+    function toggleGuessSongPlay() {
+      if (songPlaying) stopGuessMusic();
+      else {
+        songPlaying = true;
+        document.getElementById("vinylDisc").classList.add("spinning");
+        document.getElementById("songEq").classList.add("playing");
+        if (guessAudio.src) guessAudio.play().catch(() => startDemoBeat(false));
+        else startDemoBeat(false);
+      }
+    }
+    function stopGuessMusic() {
+      songPlaying = false;
+      document.getElementById("vinylDisc").classList.remove("spinning");
+      document.getElementById("songEq").classList.remove("playing");
+      guessAudio.pause();
+      stopDemoBeat();
+    }
+    function toggleSongHint() { songHintShown = !songHintShown; renderGuessSong(); }
+    function revealSong() { songRevealed = true; renderGuessSong(); sfxWin(); launchConfetti(); }
+    function nextSong() { stopGuessMusic(); songIdx = (songIdx + 1) % (CFG.guessSongGame || [1]).length; songRevealed = false; songHintShown = false; renderGuessSong(); }
+    function prevSong() { stopGuessMusic(); const n = (CFG.guessSongGame || [1]).length; songIdx = (songIdx - 1 + n) % n; songRevealed = false; songHintShown = false; renderGuessSong(); }
+
+    // ================= PASS MIC =================
+    let passPlaying = false;
+    const passAudio = document.getElementById("passAudio");
+    function togglePassMic() {
+      const btn = document.getElementById("passToggleBtn");
+      const eq = document.getElementById("passEq");
+      const alertBox = document.getElementById("passAlert");
+      if (!passPlaying) {
+        passPlaying = true;
+        alertBox.classList.add("hidden");
+        eq.classList.add("playing");
+        btn.textContent = "DỪNG ĐỘT NGỘT! (Space)";
+        btn.classList.remove("btn-gold");
+        btn.classList.add("btn-danger");
+        if (passAudio.src) passAudio.play().catch(() => startDemoBeat(true));
+        else startDemoBeat(true);
+      } else {
+        stopPassMicAudio();
+        sfxBuzzer();
+        alertBox.classList.remove("hidden");
+      }
+    }
+    function stopPassMicAudio() {
+      passPlaying = false;
+      document.getElementById("passEq").classList.remove("playing");
+      const btn = document.getElementById("passToggleBtn");
+      btn.textContent = "PHÁT NHẠC CHUYỀN MIC (Space)";
+      btn.classList.add("btn-gold");
+      btn.classList.remove("btn-danger");
+      passAudio.pause();
+      stopDemoBeat();
+    }
+
+    // ================= LIVE STATE & QR AUTO-UPDATE =================
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+    function applyState(st) {
+      document.getElementById("lobbyPlayers").textContent = st.player_count || 0;
+      document.getElementById("stageBotBtn").textContent = st.bots_active ? "Dừng Bot (70)" : "Giả lập 70 người (Test)";
+      document.getElementById("hudTotalTaps").textContent = (st.total_taps || 0).toLocaleString("vi-VN");
+
+      // Refresh QR image automatically when Cloudflare tunnel URL arrives!
+      if (st.play_url && st.play_url !== lastQrUrl) {
+        lastQrUrl = st.play_url;
+        document.getElementById("qrImg").src = "/api/qr.png?t=" + Date.now();
+      }
+      const badge = document.getElementById("tunnelBadge");
+      if (st.tunnel_status === "ready" || st.tunnel_status === "cloud") {
+        badge.className = "tunnel-badge tunnel-ready";
+        badge.textContent = "Link 4G / Wi-Fi Sẵn Sàng";
+      } else if (st.tunnel_status === "connecting") {
+        badge.className = "tunnel-badge tunnel-wait";
+        badge.textContent = "Đang kết nối link 4G...";
+      } else {
+        badge.className = "tunnel-badge tunnel-lan";
+        badge.textContent = `Wi-Fi nội bộ: ${st.local_ip}:${st.port}`;
+      }
+
+      const lb = document.getElementById("hudLeaderboard");
+      const top5 = (st.leaderboard || []).slice(0, 5);
+      lb.innerHTML = top5.map((p, i) => `
+        <div class="lb-row">
+          <span>${i + 1}. ${escapeHtml(p.name)}</span>
+          <span style="color:#fde047;">${p.taps.toLocaleString("vi-VN")}</span>
+        </div>
+      `).join("");
+
+      if (st.command_seq && st.command_seq !== lastCommandSeq) {
+        lastCommandSeq = st.command_seq;
+        const c = st.last_command;
+        if (c && c.cmd === "goto_scene") goScene(st.scene_index, false);
+        else if (c && c.cmd === "race_start") { goScene(0, false); startRaceSequence(); }
+        else if (c && c.cmd === "race_finish") finishRaceEarly();
+        else if (c && c.cmd === "sfx_drum") sfxDrumroll();
+        else if (c && c.cmd === "sfx_win") { sfxWin(); launchConfetti(); }
+        else if (c && c.cmd === "confetti") launchConfetti();
+        else if (c && c.cmd === "toggle_hint") {
+          if (currentScene === 4) toggleWordHint(); else if (currentScene === 6) toggleSongHint();
+        } else if (c && c.cmd === "reveal_answer") {
+          if (currentScene === 4) revealWord(); else if (currentScene === 6) revealSong();
+        } else if (c && c.cmd === "next_item") {
+          if (currentScene === 4) nextWord(); else if (currentScene === 6) nextSong();
+        } else if (c && c.cmd === "prev_item") {
+          if (currentScene === 4) prevWord(); else if (currentScene === 6) prevSong();
+        } else if (c && c.cmd === "toggle_music") {
+          if (currentScene === 6) toggleGuessSongPlay(); else if (currentScene === 8) togglePassMic();
+        } else if (c && c.cmd === "update_qr") {
+          document.getElementById("qrImg").src = "/api/qr.png?t=" + Date.now();
+        } else if (c && c.cmd === "play_video") {
+          const v = currentScene === 2 ? document.getElementById("tributeVideo") : raceVideo;
+          if (v.paused) v.play().catch(() => {}); else v.pause();
+        }
+        if (st.scene_index === 3) selectSpeaker(st.speaker_index, false);
+      }
+    }
+
+    function connectWS() {
+      const proto = location.protocol === "https:" ? "wss:" : "ws:";
+      const ws = new WebSocket(`${proto}//${location.host}/ws/stage`);
+      ws.onmessage = (ev) => {
+        const msg = JSON.parse(ev.data);
+        if (msg.type === "state") applyState(msg.data);
+      };
+      ws.onclose = () => setTimeout(connectWS, 1500);
+    }
+
+    // ================= PARTICLES & CONFETTI =================
+    function initParticles() {
+      const c = document.getElementById("bgParticles");
+      const ctx = c.getContext("2d");
+      const resize = () => { c.width = window.innerWidth; c.height = window.innerHeight; };
+      resize(); window.addEventListener("resize", resize);
+      const pts = Array.from({ length: 38 }, () => ({
+        x: Math.random() * c.width, y: Math.random() * c.height,
+        r: Math.random() * 2.2 + 0.8, vy: -(Math.random() * 0.4 + 0.15), a: Math.random() * 0.5 + 0.18
+      }));
+      (function loop() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        for (const p of pts) {
+          p.y += p.vy;
+          if (p.y < -10) { p.y = c.height + 10; p.x = Math.random() * c.width; }
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(253, 224, 71, ${p.a})`; ctx.fill();
+        }
+        requestAnimationFrame(loop);
+      })();
+    }
+
+    let confettiList = [], confettiRunning = false;
+    function launchConfetti() {
+      const c = document.getElementById("confettiCanvas");
+      c.width = window.innerWidth; c.height = window.innerHeight;
+      const cols = ["#fde047", "#f59e0b", "#ef4444", "#ffffff", "#fbbf24"];
+      for (let i = 0; i < 140; i++) {
+        confettiList.push({
+          x: Math.random() * c.width, y: -20 - Math.random() * 140,
+          vx: (Math.random() - 0.5) * 6, vy: Math.random() * 5 + 3,
+          w: Math.random() * 10 + 5, h: Math.random() * 6 + 4,
+          rot: Math.random() * 360, col: cols[i % cols.length]
+        });
+      }
+      if (!confettiRunning) {
+        confettiRunning = true;
+        const ctx = c.getContext("2d");
+        (function anim() {
+          ctx.clearRect(0, 0, c.width, c.height);
+          confettiList = confettiList.filter(p => p.y < c.height + 30);
+          for (const p of confettiList) {
+            p.x += p.vx; p.y += p.vy; p.rot += 6;
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+            ctx.fillStyle = p.col; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+          }
+          if (confettiList.length) requestAnimationFrame(anim);
+          else { ctx.clearRect(0, 0, c.width, c.height); confettiRunning = false; }
+        })();
+      }
+    }
+
+    (async function boot() {
+      initParticles();
+      const res = await fetch("/api/config");
+      CFG = await res.json();
+      if (CFG.race && CFG.race.videoFile) raceVideo.src = CFG.race.videoFile;
+      if (CFG.passMicGame && CFG.passMicGame.bgVideoFile) document.getElementById("passMicBgVideo").src = CFG.passMicGame.bgVideoFile;
+      if (CFG.tributeVideo && CFG.tributeVideo.videoFile) {
+        const tv = document.getElementById("tributeVideo");
+        tv.src = CFG.tributeVideo.videoFile; tv.classList.remove("hidden");
+        document.getElementById("tributePlaceholder").classList.add("hidden");
+      }
+      selectSpeaker(0, false);
+      renderWordGame();
+      renderGuessSong();
+      const urlSc = new URLSearchParams(location.search).get("scene");
+      if (urlSc !== null && !isNaN(Number(urlSc))) goScene(Number(urlSc), false);
+      connectWS();
+      setInterval(async () => {
+        try { const r = await fetch("/api/state"); applyState(await r.json()); } catch (_) {}
+      }, 1200);
+    })();
+  </script>
+</body>
+</html>

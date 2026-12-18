@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>YEP 2027 · Cổ Vũ Đua Dê</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #991b1b 0%, #450a0a 70%, #240404 100%);
+      color: #fffbeb;
+      touch-action: manipulation;
+    }
+    .wrap {
+      width: 100%; height: 100%; max-width: 460px; margin: 0 auto;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 14px 16px 20px;
+      position: relative;
+      min-width: 0;
+    }
+    .header {
+      text-align: center;
+      border-bottom: 1px solid rgba(253, 224, 71, 0.25);
+      padding-bottom: 10px;
+    }
+    .brand {
+      font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase;
+      color: #fde68a; font-weight: 700;
+    }
+    .title {
+      font-size: 20px; font-weight: 800; margin: 4px 0 0;
+      background: linear-gradient(90deg, #fef08a, #f59e0b, #fef08a);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      border-radius: 20px;
+      padding: 22px 18px;
+      backdrop-filter: blur(8px);
+      text-align: center;
+      box-shadow: 0 14px 35px rgba(0,0,0,0.4);
+    }
+    input[type="text"] {
+      width: 100%; padding: 14px 16px; border-radius: 14px;
+      border: 2px solid rgba(253, 224, 71, 0.5);
+      background: rgba(0, 0, 0, 0.35); color: #fff;
+      font-size: 17px; font-weight: 600; text-align: center;
+      outline: none; user-select: text; margin: 14px 0;
+    }
+    input[type="text"]::placeholder { color: rgba(255, 251, 235, 0.5); }
+    .btn-primary {
+      width: 100%; padding: 15px; border-radius: 14px; border: none;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #450a0a; font-size: 17px; font-weight: 800;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45);
+      cursor: pointer;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+    .stats-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      margin: 10px 0;
+    }
+    .stat-box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(253, 224, 71, 0.25);
+      border-radius: 14px; padding: 10px 8px; text-align: center;
+    }
+    .stat-label { font-size: 11px; color: #fde68a; opacity: 0.85; text-transform: uppercase; }
+    .stat-val { font-size: 26px; font-weight: 900; color: #fff; margin-top: 2px; }
+    .arena {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; position: relative;
+    }
+    .tap-btn {
+      width: 235px; height: 235px; border-radius: 50%;
+      border: 6px solid #fef08a;
+      background: radial-gradient(circle at 32% 28%, #fde047, #f59e0b 45%, #dc2626 95%);
+      color: #450a0a;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 0 45px rgba(251, 191, 36, 0.55), inset 0 -8px 18px rgba(127, 29, 29, 0.45);
+      cursor: pointer;
+      transition: transform 0.05s ease, filter 0.15s ease;
+      position: relative;
+    }
+    .tap-btn:active, .tap-btn.pressed {
+      transform: scale(0.92);
+      box-shadow: 0 0 65px rgba(254, 240, 138, 0.9), inset 0 4px 12px rgba(127,29,29,0.5);
+    }
+    .tap-btn.disabled {
+      filter: grayscale(0.75) brightness(0.7);
+      border-color: rgba(255,255,255,0.3);
+      box-shadow: none;
+    }
+    .tap-emoji { font-size: 56px; line-height: 1; }
+    .tap-text { font-size: 22px; font-weight: 900; margin-top: 8px; letter-spacing: 0.5px; }
+    .tap-sub { font-size: 12px; font-weight: 700; opacity: 0.85; margin-top: 4px; }
+    .status-pill {
+      padding: 8px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 700;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      color: #fef08a;
+      margin-bottom: 14px;
+    }
+    .float-plus {
+      position: fixed; pointer-events: none;
+      font-size: 24px; font-weight: 900; color: #fef08a;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+      animation: floatUp 0.65s ease-out forwards;
+      z-index: 99;
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -75px) scale(1.35); }
+    }
+    .hidden { display: none !important; }
+    .footer-note { text-align: center; font-size: 12px; color: rgba(254, 243, 199, 0.7); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="brand">FUKANG TECHNOLOGY · FATP-PE-EMD</div>
+      <div class="title">YEAR END PARTY 2027</div>
+    </div>
+
+    <!-- Join screen -->
+    <div id="joinScreen" class="arena">
+      <div class="card" style="width: 100%;">
+        <div style="font-size: 44px;">🐐✨</div>
+        <h2 style="margin: 8px 0 4px; font-size: 20px; color: #fef08a;">CỔ VŨ LINH DÊ VỀ ĐÍCH</h2>
+        <p style="margin: 0; font-size: 13px; color: #fde68a;">Nhập tên của bạn để đua Top "Vua Tốc Độ Tay"!</p>
+        <input id="nameInput" type="text" maxlength="28" placeholder="VD: Minh Anh - PE" />
+        <button id="joinBtn" class="btn-primary">THAM GIA NGAY</button>
+        <div id="joinErr" style="color: #fca5a5; font-size: 13px; margin-top: 8px;"></div>
+      </div>
+    </div>
+
+    <!-- Play screen -->
+    <div id="playScreen" class="hidden" style="flex: 1; display: flex; flex-direction: column;">
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-label">Lượt nhấp của bạn</div>
+          <div id="myTaps" class="stat-val">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Xếp hạng hiện tại</div>
+          <div id="myRank" class="stat-val">—</div>
+        </div>
+      </div>
+
+      <div class="arena">
+        <div id="statusPill" class="status-pill">⏳ Chờ MC bấm Bắt đầu...</div>
+        <button id="tapBtn" class="tap-btn disabled">
+          <span class="tap-emoji">🐐</span>
+          <span id="tapLabel" class="tap-text">CHỜ LỆNH</span>
+          <span id="tapSub" class="tap-sub">Sẵn sàng ngón tay nhé!</span>
+        </button>
+      </div>
+
+      <div class="footer-note">
+        Người chơi: <strong id="playerNameDisplay" style="color:#fef08a;"></strong> ·
+        Tổng hội trường: <strong id="hallTotal">0</strong>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pidKey = "yep2027_pid";
+    const nameKey = "yep2027_name";
+    let pid = localStorage.getItem(pidKey);
+    if (!pid) {
+      pid = "u_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      localStorage.setItem(pidKey, pid);
+    }
+
+    let joined = false;
+    let raceStatus = "waiting";
+    let localDisplayTaps = 0;
+    let pendingBatch = 0;
+    let lastTapTs = 0;
+
+    const joinScreen = document.getElementById("joinScreen");
+    const playScreen = document.getElementById("playScreen");
+    const nameInput = document.getElementById("nameInput");
+    const joinBtn = document.getElementById("joinBtn");
+    const joinErr = document.getElementById("joinErr");
+    const tapBtn = document.getElementById("tapBtn");
+    const tapLabel = document.getElementById("tapLabel");
+    const tapSub = document.getElementById("tapSub");
+    const statusPill = document.getElementById("statusPill");
+    const myTapsEl = document.getElementById("myTaps");
+    const myRankEl = document.getElementById("myRank");
+    const hallTotalEl = document.getElementById("hallTotal");
+    const playerNameEl = document.getElementById("playerNameDisplay");
+
+    const savedName = localStorage.getItem(nameKey);
+    if (savedName) nameInput.value = savedName;
+
+    async function doJoin(name) {
+      const res = await fetch("/api/join", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: pid, name })
+      });
+      const data = await res.json();
+      if (!data.ok) {
+        joinErr.textContent = data.error || "Không thể tham gia";
+        return;
+      }
+      localStorage.setItem(nameKey, name);
+      joined = true;
+      localDisplayTaps = data.player.taps || 0;
+      playerNameEl.textContent = data.player.name;
+      myTapsEl.textContent = localDisplayTaps;
+      joinScreen.classList.add("hidden");
+      playScreen.classList.remove("hidden");
+      updateStatusUI(data.race_status);
+    }
+
+    joinBtn.addEventListener("click", () => {
+      const nm = nameInput.value.trim();
+      if (!nm) { joinErr.textContent = "Vui lòng nhập tên của bạn!"; return; }
+      doJoin(nm);
+    });
+
+    function updateStatusUI(st) {
+      raceStatus = st;
+      if (st === "waiting") {
+        tapBtn.classList.add("disabled");
+        statusPill.textContent = "⏳ Chờ MC bấm Bắt đầu...";
+        tapLabel.textContent = "CHỜ LỆNH";
+        tapSub.textContent = "Sẵn sàng ngón tay nhé!";
+      } else if (st === "countdown") {
+        tapBtn.classList.add("disabled");
+        statusPill.textContent = "🔥 CHUẨN BỊ... 3 - 2 - 1!";
+        tapLabel.textContent = "CHUẨN BỊ";
+        tapSub.textContent = "Đợi mở khóa nút bấm!";
+      } else if (st === "running") {
+        tapBtn.classList.remove("disabled");
+        statusPill.textContent = "⚡ ĐANG ĐUA! NHẤP LIÊN TỤC!";
+        tapLabel.textContent = "NHẤP NGAY!";
+        tapSub.textContent = "Cổ vũ Linh Dê hết tốc lực!";
+      } else if (st === "locked" || st === "finished") {
+        tapBtn.classList.add("disabled");
+        statusPill.textContent = "🏁 ĐÃ KHÓA ĐIỂM! XEM KẾT QUẢ TRÊN MÀN HÌNH";
+        tapLabel.textContent = "HOÀN TẤT";
+        tapSub.textContent = "Chờ công bố Top Vinh Danh!";
+      }
+    }
+
+    function spawnFloat(x, y) {
+      const el = document.createElement("div");
+      el.className = "float-plus";
+      el.textContent = "+1";
+      el.style.left = (x || window.innerWidth / 2) + "px";
+      el.style.top = (y || window.innerHeight / 2) + "px";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 650);
+    }
+
+    tapBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      if (!joined || raceStatus !== "running") return;
+      const now = performance.now();
+      if (now - lastTapTs < 45) return; // basic anti-autoclick (~22 taps/sec max)
+      lastTapTs = now;
+      localDisplayTaps += 1;
+      pendingBatch += 1;
+      myTapsEl.textContent = localDisplayTaps;
+      tapBtn.classList.add("pressed");
+      setTimeout(() => tapBtn.classList.remove("pressed"), 70);
+      spawnFloat(e.clientX, e.clientY);
+      if (navigator.vibrate) navigator.vibrate(8);
+    });
+
+    // Send batched taps every 450ms
+    setInterval(async () => {
+      if (!joined || pendingBatch <= 0) return;
+      const toSend = pendingBatch;
+      pendingBatch = 0;
+      try {
+        const res = await fetch("/api/tap", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: pid, add: toSend })
+        });
+        if (res.status === 404) {
+          // server restarted: re-join cleanly
+          const nm = localStorage.getItem(nameKey);
+          if (nm) await doJoin(nm);
+        }
+      } catch (_) {
+        pendingBatch += toSend;
+      }
+    }, 450);
+
+    // Poll state every 900ms
+    setInterval(async () => {
+      if (!joined) return;
+      try {
+        const res = await fetch(`/api/state?pid=${encodeURIComponent(pid)}`);
+        const s = await res.json();
+        updateStatusUI(s.race_status);
+        hallTotalEl.textContent = (s.total_taps || 0).toLocaleString("vi-VN");
+        if (s.me) {
+          myRankEl.textContent = s.me.rank ? `#${s.me.rank}` : "—";
+          if (s.me.taps > localDisplayTaps) {
+            localDisplayTaps = s.me.taps;
+            myTapsEl.textContent = localDisplayTaps;
+          }
+        }
+      } catch (_) {}
+    }, 900);
+  </script>
+</body>
+</html>

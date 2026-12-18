@@ -1,0 +1,90 @@
+{
+  "eventTitle": "YEAR END PARTY 2027",
+  "eventSubtitle": "TIỆC TẤT NIÊN · FATP-PE-EMD",
+  "company": "Fukang Technology · Foxconn Bắc Ninh",
+  "eventDate": "Bắc Ninh, ngày 03 tháng 01 năm 2027",
+  "race": {
+    "videoFile": "/media/opening_goat.mp4",
+    "tapLockTimeSec": 75,
+    "freezeBannerTimeSec": 88.6,
+    "topCount": 5,
+    "maxTapsPerSec": 20
+  },
+  "tributeVideo": {
+    "videoFile": "",
+    "title": "VIDEO TRI ÂN TẬP THỂ FATP-PE-EMD",
+    "subtitle": "Nhìn lại hành trình 2026 rực rỡ cùng những khoảnh khắc đáng nhớ"
+  },
+  "speakers": [
+    {
+      "order": "01",
+      "name": "NGUYỄN VĂN A",
+      "role": "Trưởng Bộ Phận FATP-PE-EMD",
+      "topic": "Tổng kết hành trình 2026 & Định hướng 2027"
+    },
+    {
+      "order": "02",
+      "name": "TRẦN THỊ B",
+      "role": "Đại diện Kỹ sư / Tổ trưởng",
+      "topic": "Chia sẻ kỷ niệm & Lời cảm ơn đồng đội"
+    },
+    {
+      "order": "03",
+      "name": "LÊ VĂN C",
+      "role": "Đại diện Thành viên xuất sắc",
+      "topic": "Cảm xúc cuối năm & Chúc mừng năm mới"
+    }
+  ],
+  "wordGame": [
+    {
+      "category": "Chủ đề: Công việc & Đội nhóm",
+      "hint": "Từ khóa 2 chữ (9 chữ cái) — Tinh thần làm việc không thể thiếu của FATP-PE-EMD",
+      "answer": "ĐOÀN KẾT"
+    },
+    {
+      "category": "Chủ đề: Đuổi hình bắt chữ",
+      "hint": "Từ khóa 3 chữ — Điều ai cũng mong chờ nhất cuối năm (liên quan đến tài chính!)",
+      "answer": "THƯỞNG TẾT TO"
+    },
+    {
+      "category": "Chủ đề: Mục tiêu năm mới",
+      "hint": "Từ khóa 2 chữ — Khẩu hiệu bứt phá của bộ phận trong năm 2027",
+      "answer": "BỨT PHÁ"
+    }
+  ],
+  "guessSongGame": [
+    {
+      "title": "TẾT ĐONG ĐẦY",
+      "artist": "KHOA x Kay Trần x Nguyễn Khoa",
+      "hint": "Bài hát Tết cực sôi động: 'Tết năm nay ấm no hơn nhiều...'",
+      "audioFile": ""
+    },
+    {
+      "title": "MỘT NĂM MỚI BÌNH AN",
+      "artist": "Sơn Tùng M-TP",
+      "hint": "Giai điệu nhẹ nhàng quen thuộc mỗi dịp xuân về",
+      "audioFile": ""
+    },
+    {
+      "title": "CHUYỆN CŨ BỎ QUA",
+      "artist": "Bích Phương",
+      "hint": "Câu hát viral dịp tất niên: 'Chuyện cũ mình bỏ qua hết đi!'",
+      "audioFile": ""
+    }
+  ],
+  "passMicGame": {
+    "title": "HÁT CHUYỀN NHẠC · SÔI ĐỘNG SÂN KHẤU",
+    "rule": "Nhạc chạy thì chuyền mic/gấu bông — Nhạc DỪNG ĐỘT NGỘT ở ai, người đó hát tiếp hoặc nhận thử thách!",
+    "bgVideoFile": "/media/opening_goat.mp4",
+    "tracks": [
+      { "name": "Lượt 1 · Nhạc Remix Khuấy Động", "audioFile": "" },
+      { "name": "Lượt 2 · Liên Khúc Xuân Sôi Động", "audioFile": "" },
+      { "name": "Lượt 3 · Điệp Khúc Bùng Nổ", "audioFile": "" }
+    ]
+  },
+  "luckyDraws": [
+    { "round": 1, "title": "BỐC THƯỞNG MAY MẮN · LẦN 1", "prize": "GIẢI KHUYẾN KHÍCH & QUÀ KHỞI ĐỘNG" },
+    { "round": 2, "title": "BỐC THƯỞNG MAY MẮN · LẦN 2", "prize": "GIẢI NHÌ & GIẢI BA MAY MẮN" },
+    { "round": 3, "title": "BỐC THƯỞNG ĐẶC BIỆT · LẦN 3", "prize": "GIẢI NHẤT & GIẢI ĐẶC BIỆT" }
+  ]
+}

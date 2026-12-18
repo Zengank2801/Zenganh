@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MC Remote · YEP 2027 FATP-PE-EMD</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 14px;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #180808; color: #fffbeb;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; }
+    h1 { font-size: 18px; margin: 0 0 10px; color: #fde047; text-align: center; }
+    .box {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(253,224,71,0.28);
+      border-radius: 14px; padding: 12px; margin-bottom: 12px;
+    }
+    .box-title { font-size: 12px; font-weight: 800; color: #fde68a; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.6px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    button {
+      padding: 11px 10px; border-radius: 10px; border: 1px solid rgba(253,224,71,0.3);
+      background: rgba(127,29,29,0.65); color: #fffbeb;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    button:active { transform: scale(0.97); }
+    button.active {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #450a0a; border-color: #fef08a;
+    }
+    button.gold { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #450a0a; }
+    button.green { background: #047857; border-color: #34d399; }
+    button.danger { background: #b91c1c; border-color: #fca5a5; }
+    .stats { display: flex; justify-content: space-between; font-size: 13px; color: #fde68a; }
+    input[type="text"] {
+      width: 100%; padding: 9px 10px; border-radius: 8px;
+      border: 1px solid rgba(253,224,71,0.4);
+      background: rgba(0,0,0,0.4); color: #fff; font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>🎛️ MC REMOTE · YEP 2027 FATP-PE-EMD</h1>
+
+    <div class="box">
+      <div class="stats">
+        <span>Cảnh hiện tại: <strong id="curSceneName" style="color:#fff;">—</strong></span>
+        <span>Người chơi: <strong id="pCount">0</strong> · Taps: <strong id="tTaps">0</strong></span>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-title">1. Chuyển nhanh kịch bản (10 cảnh)</div>
+      <div id="sceneBtns" class="grid-2"></div>
+    </div>
+
+    <div class="box">
+      <div class="box-title">2. Điều khiển Game Đua Dê QR</div>
+      <div class="grid-2">
+        <button class="gold" onclick="cmd('race_start')">🚀 Bắt đầu Đua Dê</button>
+        <button class="green" onclick="toggleBots()" id="botBtn">⚡ Giả lập 70 người</button>
+        <button onclick="cmd('race_finish')">🏆 Hiện Bục Vinh Danh</button>
+        <button class="danger" onclick="resetRace()">↺ Reset Đua Dê</button>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-title">3. Điều khiển Game & Tiết mục đang mở</div>
+      <div class="grid-3" style="margin-bottom:8px;">
+        <button onclick="setSpeaker(0)">👤 Phát biểu 1</button>
+        <button onclick="setSpeaker(1)">👤 Phát biểu 2</button>
+        <button onclick="setSpeaker(2)">👤 Phát biểu 3</button>
+      </div>
+      <div class="grid-2" style="margin-bottom:8px;">
+        <button onclick="cmd('toggle_hint')">💡 Bật/Tắt Gợi ý</button>
+        <button class="gold" onclick="cmd('reveal_answer')">✅ Hiện Đáp án</button>
+        <button onclick="cmd('prev_item')">⬅ Câu / Bài trước</button>
+        <button onclick="cmd('next_item')">➡ Câu / Bài tiếp</button>
+      </div>
+      <div class="grid-2">
+        <button class="danger" onclick="cmd('toggle_music')">⏯ Phát / Dừng Nhạc!</button>
+        <button class="green" onclick="cmd('play_video')">🎬 Phát / Dừng Video</button>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-title">4. Hiệu ứng sân khấu & Bốc thưởng</div>
+      <div class="grid-3">
+        <button onclick="cmd('sfx_drum')">🥁 Nhạc Hồi hộp</button>
+        <button class="gold" onclick="cmd('sfx_win')">🎉 Nhạc Trúng giải</button>
+        <button class="green" onclick="cmd('confetti')">✨ Bắn Pháo hoa</button>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-title">5. Link Public (Nếu dùng Cloudflare Tunnel cho 4G)</div>
+      <div style="display:flex; gap:8px;">
+        <input id="pubUrl" type="text" placeholder="Dán link https://....trycloudflare.com (để trống = LAN)" />
+        <button onclick="savePublicUrl()" style="white-space:nowrap;">Cập nhật QR</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCENES = [
+      "1. Khởi động Đua Dê",
+      "2. Banner MC Mở màn",
+      "3. Video Tri ân",
+      "4. Phát biểu (3 người)",
+      "5. Trò 1: Đoán chữ",
+      "6. Bốc thưởng Lần 1",
+      "7. Trò 2: Đoán bài hát",
+      "8. Bốc thưởng Lần 2",
+      "9. Trò 3: Hát chuyền nhạc",
+      "10. Bốc thưởng Lần 3"
+    ];
+
+    const sceneBtns = document.getElementById("sceneBtns");
+    SCENES.forEach((label, idx) => {
+      const b = document.createElement("button");
+      b.textContent = label;
+      b.id = "sc_" + idx;
+      b.onclick = () => sendRemote({ cmd: "goto_scene", scene_index: idx });
+      sceneBtns.appendChild(b);
+    });
+
+    async function sendRemote(body) {
+      await fetch("/api/remote/command", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      refresh();
+    }
+    function cmd(name) { sendRemote({ cmd: name }); }
+    function setSpeaker(i) { sendRemote({ cmd: "goto_scene", scene_index: 3, speaker_index: i }); }
+    async function toggleBots() {
+      await fetch("/api/race/bots", { method: "POST", body: "{}" });
+      refresh();
+    }
+    async function resetRace() {
+      await fetch("/api/race/reset", { method: "POST", body: JSON.stringify({ clear_players: false }) });
+      refresh();
+    }
+    function savePublicUrl() {
+      sendRemote({ cmd: "update_qr", public_url: document.getElementById("pubUrl").value.trim() });
+    }
+
+    async function refresh() {
+      try {
+        const res = await fetch("/api/state");
+        const s = await res.json();
+        document.getElementById("curSceneName").textContent = SCENES[s.scene_index] || "—";
+        document.getElementById("pCount").textContent = s.player_count;
+        document.getElementById("tTaps").textContent = (s.total_taps || 0).toLocaleString("vi-VN");
+        SCENES.forEach((_, idx) => {
+          document.getElementById("sc_" + idx).classList.toggle("active", idx === s.scene_index);
+        });
+        document.getElementById("botBtn").textContent = s.bots_active ? "⏹ Dừng Bot (70)" : "⚡ Giả lập 70 người";
+      } catch (_) {}
+    }
+    refresh();
+    setInterval(refresh, 1000);
+  </script>
+</body>
+</html>
