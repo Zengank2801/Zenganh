@@ -54,6 +54,7 @@ class GameState:
         else:
             self.tunnel_status = "lan_only"
         self.race_status = "waiting"  # waiting | countdown | running | locked | finished
+        self.round_id = 1
         self.players: dict[str, dict] = {}
         self.total_taps = 0
         self.scene_index = 0
@@ -85,6 +86,7 @@ class GameState:
         top_n = load_config().get("race", {}).get("topCount", 5)
         return {
             "race_status": self.race_status,
+            "round_id": self.round_id,
             "player_count": len(self.players),
             "total_taps": self.total_taps,
             "leaderboard": [
@@ -280,6 +282,7 @@ class RaceActionHandler(tornado.web.RequestHandler):
                 STATE.race_status = status
         elif self.action == "reset":
             STATE.race_status = "waiting"
+            STATE.round_id += 1
             STATE.bots_active = False
             STATE.total_taps = 0
             if data.get("clear_players", False):
@@ -392,16 +395,26 @@ def start_cloudflare_tunnel(port: int):
         )
         atexit.register(lambda: _CF_PROC.terminate() if _CF_PROC and _CF_PROC.poll() is None else None)
         url_re = re.compile(r"https://([a-zA-Z0-9-]+)\.trycloudflare\.com")
+        pending_pub = ""
+        pending_host = ""
         got_url = False
         for line in _CF_PROC.stdout:
             m = url_re.search(line)
             if m:
                 sub = m.group(1).lower()
-                if sub in ("api", "www", "update"):
-                    continue
-                pub = m.group(0)
-                time.sleep(2.5)  # allow Cloudflare edge DNS to settle before showing QR
-                STATE.public_url = pub
+                if sub not in ("api", "www", "update"):
+                    pending_pub = m.group(0)
+                    pending_host = f"{sub}.trycloudflare.com"
+            if pending_pub and not got_url and "Registered tunnel connection" in line:
+                # Wait until DNS actually resolves before showing the QR code
+                for _ in range(20):
+                    try:
+                        socket.getaddrinfo(pending_host, 443)
+                        break
+                    except socket.gaierror:
+                        time.sleep(0.5)
+                time.sleep(1.5)
+                STATE.public_url = pending_pub
                 STATE.tunnel_status = "ready"
                 got_url = True
                 print(f"  [4G READY] Link quet QR cho 70 dien thoai: {STATE.play_url()}")

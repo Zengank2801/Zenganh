@@ -86,5 +86,91 @@
     { "round": 1, "title": "BỐC THƯỞNG MAY MẮN · LẦN 1", "prize": "GIẢI KHUYẾN KHÍCH & QUÀ KHỞI ĐỘNG" },
     { "round": 2, "title": "BỐC THƯỞNG MAY MẮN · LẦN 2", "prize": "GIẢI NHÌ & GIẢI BA MAY MẮN" },
     { "round": 3, "title": "BỐC THƯỞNG ĐẶC BIỆT · LẦN 3", "prize": "GIẢI NHẤT & GIẢI ĐẶC BIỆT" }
+  ],
+  "fortunes": [
+    {
+      "code": "QUẺ SỐ 01 · ĐẠI CÁT",
+      "title": "THẦN TÀI GÕ CỬA CẢ NĂM",
+      "tag": "Tài Lộc Rủng Rỉnh",
+      "message": "Chúc {name} năm 2027 tiền vào như nước sông Hồng, tiền ra nhỏ giọt như cà phê phin! Lương thưởng tăng vèo vèo còn nhanh hơn tốc độ nhấp tay vừa nãy, đi làm luôn gặp đồng nghiệp dễ thương, sếp nhìn là muốn tăng lương chứ không nỡ giao thêm việc!",
+      "lucky": "Màu hợp vía: Đỏ – Vàng Gold · Số may mắn: 68"
+    },
+    {
+      "code": "QUẺ SỐ 02 · THƯỢNG THƯỢNG",
+      "title": "LINE CHẠY MƯỢT, KHÔNG LỖI VẶT",
+      "tag": "Sự Nghiệp Hanh Thông",
+      "message": "Chúc {name} sang năm mới làm đâu thắng đó, bấm máy nào chạy êm máy nấy, tuyệt đối không bao giờ gặp cảnh 'hỏng đúng lúc 4h55 chiều thứ Sáu'! Cả năm nhẹ nhàng đạt KPI xuất sắc, về đúng giờ đi ăn lẩu mà ví vẫn dày cộp!",
+      "lucky": "Màu hợp vía: Vàng Ánh Kim · Số may mắn: 88"
+    },
+    {
+      "code": "QUẺ SỐ 03 · NHƯ Ý",
+      "title": "VÍA NHẸ NHÀNG, BỚT TĂNG CA",
+      "tag": "Cân Bằng Cuộc Sống",
+      "message": "Chúc {name} năm 2027 tạm biệt những đêm thức khuya canh báo cáo, chào đón những buổi tối thảnh thơi đi trà sữa dạo phố! Nghe đồn năm nay {name} có số 'làm ít hưởng nhiều', sáng ngủ dậy thấy tinh thần phơi phới, tối ngủ ngon không mơ thấy deadline!",
+      "lucky": "Màu hợp vía: Xanh Ngọc · Số may mắn: 27"
+    },
+    {
+      "code": "QUẺ SỐ 04 · TẤN TÀI",
+      "title": "TRÚNG THƯỞNG LIỀN TAY",
+      "tag": "Bàn Tay Vàng",
+      "message": "Quẻ báo {name} năm nay sở hữu 'bàn tay hái ra lộc' cực kỳ đáng gờm! Không chỉ nhấp tay sung sức mà lát nữa bốc thăm cuối tiệc dễ ẵm quà to lắm nha. Chúc {name} năm 2027 mua gì cũng được giảm giá, đầu tư gì cũng sinh lời!",
+      "lucky": "Màu hợp vía: Đỏ Son · Số may mắn: 79"
+    },
+    {
+      "code": "QUẺ SỐ 05 · ĐÀO HOA",
+      "title": "TÌNH DUYÊN NỞ RỘ",
+      "tag": "Hạnh Phúc Ngập Tràn",
+      "message": "Chúc {name} năm 2027 nếu đang 'lẻ bóng' thì ra Tết có người rước đi ăn ốc ngay lập tức, còn nếu đã có đôi thì tình cảm ngọt ngào hơn trà sữa full topping — bớt giận dỗi vu vơ, chỉ giữ lại yêu thương và những chuyến du lịch để đời!",
+      "lucky": "Màu hợp vía: Hồng Đào · Số may mắn: 14"
+    },
+    {
+      "code": "QUẺ SỐ 06 · BÌNH AN",
+      "title": "SỨC KHỎE VÔ ĐỊCH, ĂN NGON NGỦ KỸ",
+      "tag": "An Khang Thịnh Vượng",
+      "message": "Quẻ nhắc nhẹ {name}: kiếm tiền giỏi rồi nhưng nhớ uống đủ nước và đừng bỏ bữa trưa nha! Chúc {name} cả năm 2027 da dẻ hồng hào, lưng không mỏi, cổ không đau, ăn bao nhiêu cũng vào đúng chỗ đẹp chứ không vào vòng hai!",
+      "lucky": "Màu hợp vía: Cam San Hô · Số may mắn: 39"
+    },
+    {
+      "code": "QUẺ SỐ 07 · PHÚ QUÝ",
+      "title": "CƠ HỘI THĂNG TIẾN RỘNG MỞ",
+      "tag": "Bứt Phá 2027",
+      "message": "Chúc {name} năm 2027 bước lên một nấc thang mới rực rỡ hơn ở Fukang Technology! Ý tưởng vừa nêu ra đã được duyệt cái rụp, làm việc với ai cũng ăn ý như tri kỷ, cuối năm tổng kết nhìn lại chỉ thấy toàn thành tích đáng tự hào!",
+      "lucky": "Màu hợp vía: Vàng Chanh · Số may mắn: 99"
+    },
+    {
+      "code": "QUẺ SỐ 08 · HOAN HỈ",
+      "title": "CƯỜI TƯƠI MỖI NGÀY, PHIỀN LO BAY BIẾN",
+      "tag": "Năng Lượng Tích Cực",
+      "message": "Nhìn cách {name} nhấp điện thoại vừa rồi là biết năm 2027 nhiệt huyết cỡ nào rồi! Chúc {name} luôn giữ mãi nụ cười tươi roi rói, gặp chuyện khó có quý nhân đỡ ngay, ra đường gặp toàn đèn xanh, về nhà gặp toàn niềm vui!",
+      "lucky": "Màu hợp vía: Đỏ Rực · Số may mắn: 55"
+    },
+    {
+      "code": "QUẺ SỐ 09 · CÁT TƯỜNG",
+      "title": "CHUYẾN XE MAY MẮN ĐÓN TẬN CỬA",
+      "tag": "May Mắn Bất Ngờ",
+      "message": "Năm 2027 của {name} chuẩn bị đón hàng loạt bất ngờ siêu dễ thương: từ những ly trà sữa đồng nghiệp mời bất chợt đến khoản thưởng nóng cuối quý! Chúc {name} đi đâu cũng được thương, làm gì cũng suôn sẻ gấp bội năm cũ!",
+      "lucky": "Màu hợp vía: Tím Pastel · Số may mắn: 18"
+    },
+    {
+      "code": "QUẺ SỐ 10 · ĐẮC LỘC",
+      "title": "LƯƠNG THƯỞNG NỞ HOA, ĐỔI XE ĐỔI NHÀ",
+      "tag": "Giàu Sang Phú Quý",
+      "message": "Quẻ này linh lắm nè {name} ơi! Chúc {name} năm 2027 tài khoản ting-ting liên tục không kịp đọc tin nhắn, sổ tiết kiệm nhảy số đều tăm tắp, thích món gì chốt đơn món đó mà chẳng cần đợi đến ngày sale 12/12!",
+      "lucky": "Màu hợp vía: Vàng Đồng · Số may mắn: 86"
+    },
+    {
+      "code": "QUẺ SỐ 11 · THÔNG THÁI",
+      "title": "TRÍ TUỆ SÁNG SUỐT, GIẢI BÀI TOÁN KHÓ",
+      "tag": "Bản Lĩnh Chuyên Gia",
+      "message": "Chúc {name} năm 2027 đầu óc lúc nào cũng minh mẫn như mới uống hai ly cà phê sữa đá! Gặp ca khó mấy cũng xử lý gọn ơ trong một nốt nhạc, làm chỗ dựa vững chắc cho cả team FATP-PE-EMD và luôn được mọi người nể phục!",
+      "lucky": "Màu hợp vía: Xanh Dương · Số may mắn: 11"
+    },
+    {
+      "code": "QUẺ SỐ 12 · VIÊN MÃN",
+      "title": "GIA ĐÌNH HẠNH PHÚC, VẠN SỰ AN LÒNG",
+      "tag": "Sum Vầy Ấm Áp",
+      "message": "Chúc {name} và gia đình một năm 2027 thật nhiều tiếng cười, cha mẹ mạnh khỏe, người thân bình an! Công việc dù bận rộn đến đâu thì về đến nhà vẫn luôn ngập tràn ấm áp, cuối tuần có thật nhiều bữa cơm ngon và kỷ niệm đẹp!",
+      "lucky": "Màu hợp vía: Đỏ Đô · Số may mắn: 20"
+    }
   ]
 }
