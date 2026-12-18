@@ -55,6 +55,7 @@ class GameState:
             self.tunnel_status = "lan_only"
         self.race_status = "waiting"  # waiting | countdown | running | locked | finished
         self.round_id = 1
+        self.heart_count = 0
         self.players: dict[str, dict] = {}
         self.total_taps = 0
         self.scene_index = 0
@@ -87,6 +88,7 @@ class GameState:
         return {
             "race_status": self.race_status,
             "round_id": self.round_id,
+            "heart_count": self.heart_count,
             "player_count": len(self.players),
             "total_taps": self.total_taps,
             "leaderboard": [
@@ -270,6 +272,12 @@ def bot_worker():
     STATE.broadcast_nowait()
 
 
+class HeartHandler(tornado.web.RequestHandler):
+    def post(self):
+        STATE.heart_count += 1
+        self.write({"ok": True, "heart_count": STATE.heart_count})
+
+
 class RaceActionHandler(tornado.web.RequestHandler):
     def initialize(self, action: str):
         self.action = action
@@ -365,6 +373,7 @@ def make_app():
         (r"/api/qr.png", QrHandler),
         (r"/api/join", JoinHandler),
         (r"/api/tap", TapHandler),
+        (r"/api/heart", HeartHandler),
         (r"/api/race/status", RaceActionHandler, {"action": "status"}),
         (r"/api/race/reset", RaceActionHandler, {"action": "reset"}),
         (r"/api/race/bots", RaceActionHandler, {"action": "bots"}),

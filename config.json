@@ -93,6 +93,7 @@
       "title": "THẦN TÀI GÕ CỬA CẢ NĂM",
       "tag": "Tài Lộc Rủng Rỉnh",
       "message": "Chúc {name} năm 2027 tiền vào như nước sông Hồng, tiền ra nhỏ giọt như cà phê phin! Lương thưởng tăng vèo vèo còn nhanh hơn tốc độ nhấp tay vừa nãy, đi làm luôn gặp đồng nghiệp dễ thương, sếp nhìn là muốn tăng lương chứ không nỡ giao thêm việc!",
+      "action": "Chỉ thị vui: Quay sang chạm cốc hoặc đập tay với người ngồi bên phải 1 cái để nhân đôi tài lộc!",
       "lucky": "Màu hợp vía: Đỏ – Vàng Gold · Số may mắn: 68"
     },
     {
@@ -100,6 +101,7 @@
       "title": "LINE CHẠY MƯỢT, KHÔNG LỖI VẶT",
       "tag": "Sự Nghiệp Hanh Thông",
       "message": "Chúc {name} sang năm mới làm đâu thắng đó, bấm máy nào chạy êm máy nấy, tuyệt đối không bao giờ gặp cảnh 'hỏng đúng lúc 4h55 chiều thứ Sáu'! Cả năm nhẹ nhàng đạt KPI xuất sắc, về đúng giờ đi ăn lẩu mà ví vẫn dày cộp!",
+      "action": "Chỉ thị vui: Cười thật tươi một cái giữ vía máy chạy êm suốt cả năm 2027 nha!",
       "lucky": "Màu hợp vía: Vàng Ánh Kim · Số may mắn: 88"
     },
     {
@@ -107,6 +109,7 @@
       "title": "VÍA NHẸ NHÀNG, BỚT TĂNG CA",
       "tag": "Cân Bằng Cuộc Sống",
       "message": "Chúc {name} năm 2027 tạm biệt những đêm thức khuya canh báo cáo, chào đón những buổi tối thảnh thơi đi trà sữa dạo phố! Nghe đồn năm nay {name} có số 'làm ít hưởng nhiều', sáng ngủ dậy thấy tinh thần phơi phới, tối ngủ ngon không mơ thấy deadline!",
+      "action": "Chỉ thị vui: Việc cần kiêng tối nay là ai rủ 'nốt 5 phút nữa thôi' thì né gấp nhé!",
       "lucky": "Màu hợp vía: Xanh Ngọc · Số may mắn: 27"
     },
     {
@@ -114,6 +117,7 @@
       "title": "TRÚNG THƯỞNG LIỀN TAY",
       "tag": "Bàn Tay Vàng",
       "message": "Quẻ báo {name} năm nay sở hữu 'bàn tay hái ra lộc' cực kỳ đáng gờm! Không chỉ nhấp tay sung sức mà lát nữa bốc thăm cuối tiệc dễ ẵm quà to lắm nha. Chúc {name} năm 2027 mua gì cũng được giảm giá, đầu tư gì cũng sinh lời!",
+      "action": "Chỉ thị vui: Ngồi thẳng lưng giữ thần thái, lát bốc thăm nhớ giơ tay thật cao!",
       "lucky": "Màu hợp vía: Đỏ Son · Số may mắn: 79"
     },
     {
@@ -121,6 +125,7 @@
       "title": "TÌNH DUYÊN NỞ RỘ",
       "tag": "Hạnh Phúc Ngập Tràn",
       "message": "Chúc {name} năm 2027 nếu đang 'lẻ bóng' thì ra Tết có người rước đi ăn ốc ngay lập tức, còn nếu đã có đôi thì tình cảm ngọt ngào hơn trà sữa full topping — bớt giận dỗi vu vơ, chỉ giữ lại yêu thương và những chuyến du lịch để đời!",
+      "action": "Chỉ thị vui: Nháy mắt với một người cùng bàn — biết đâu duyên tới từ bàn tiệc này!",
       "lucky": "Màu hợp vía: Hồng Đào · Số may mắn: 14"
     },
     {
@@ -128,6 +133,7 @@
       "title": "SỨC KHỎE VÔ ĐỊCH, ĂN NGON NGỦ KỸ",
       "tag": "An Khang Thịnh Vượng",
       "message": "Quẻ nhắc nhẹ {name}: kiếm tiền giỏi rồi nhưng nhớ uống đủ nước và đừng bỏ bữa trưa nha! Chúc {name} cả năm 2027 da dẻ hồng hào, lưng không mỏi, cổ không đau, ăn bao nhiêu cũng vào đúng chỗ đẹp chứ không vào vòng hai!",
+      "action": "Chỉ thị vui: Đêm nay được phép ăn hết mình, chuyện giảm cân để mùng 10 tính sau!",
       "lucky": "Màu hợp vía: Cam San Hô · Số may mắn: 39"
     },
     {
@@ -135,6 +141,7 @@
       "title": "CƠ HỘI THĂNG TIẾN RỘNG MỞ",
       "tag": "Bứt Phá 2027",
       "message": "Chúc {name} năm 2027 bước lên một nấc thang mới rực rỡ hơn ở Fukang Technology! Ý tưởng vừa nêu ra đã được duyệt cái rụp, làm việc với ai cũng ăn ý như tri kỷ, cuối năm tổng kết nhìn lại chỉ thấy toàn thành tích đáng tự hào!",
+      "action": "Chỉ thị vui: Chúc mừng trước! Lát nhớ selfie một tấm với đồng đội cùng bàn nhé!",
       "lucky": "Màu hợp vía: Vàng Chanh · Số may mắn: 99"
     },
     {
@@ -142,6 +149,7 @@
       "title": "CƯỜI TƯƠI MỖI NGÀY, PHIỀN LO BAY BIẾN",
       "tag": "Năng Lượng Tích Cực",
       "message": "Nhìn cách {name} nhấp điện thoại vừa rồi là biết năm 2027 nhiệt huyết cỡ nào rồi! Chúc {name} luôn giữ mãi nụ cười tươi roi rói, gặp chuyện khó có quý nhân đỡ ngay, ra đường gặp toàn đèn xanh, về nhà gặp toàn niềm vui!",
+      "action": "Chỉ thị vui: Nói 'Chúc mừng năm mới!' thật to với người ngồi đối diện bạn!",
       "lucky": "Màu hợp vía: Đỏ Rực · Số may mắn: 55"
     },
     {
@@ -149,6 +157,7 @@
       "title": "CHUYẾN XE MAY MẮN ĐÓN TẬN CỬA",
       "tag": "May Mắn Bất Ngờ",
       "message": "Năm 2027 của {name} chuẩn bị đón hàng loạt bất ngờ siêu dễ thương: từ những ly trà sữa đồng nghiệp mời bất chợt đến khoản thưởng nóng cuối quý! Chúc {name} đi đâu cũng được thương, làm gì cũng suôn sẻ gấp bội năm cũ!",
+      "action": "Chỉ thị vui: Ai đọc được quẻ này của {name} nhớ mời một ly trà sữa đầu tuần sau nha!",
       "lucky": "Màu hợp vía: Tím Pastel · Số may mắn: 18"
     },
     {
@@ -156,6 +165,7 @@
       "title": "LƯƠNG THƯỞNG NỞ HOA, ĐỔI XE ĐỔI NHÀ",
       "tag": "Giàu Sang Phú Quý",
       "message": "Quẻ này linh lắm nè {name} ơi! Chúc {name} năm 2027 tài khoản ting-ting liên tục không kịp đọc tin nhắn, sổ tiết kiệm nhảy số đều tăm tắp, thích món gì chốt đơn món đó mà chẳng cần đợi đến ngày sale 12/12!",
+      "action": "Chỉ thị vui: Bấm nút Lưu Thiệp Quẻ về máy làm hình nền hút tài lộc cả tuần luôn!",
       "lucky": "Màu hợp vía: Vàng Đồng · Số may mắn: 86"
     },
     {
@@ -163,6 +173,7 @@
       "title": "TRÍ TUỆ SÁNG SUỐT, GIẢI BÀI TOÁN KHÓ",
       "tag": "Bản Lĩnh Chuyên Gia",
       "message": "Chúc {name} năm 2027 đầu óc lúc nào cũng minh mẫn như mới uống hai ly cà phê sữa đá! Gặp ca khó mấy cũng xử lý gọn ơ trong một nốt nhạc, làm chỗ dựa vững chắc cho cả team FATP-PE-EMD và luôn được mọi người nể phục!",
+      "action": "Chỉ thị vui: Hôm nay cho phép não nghỉ phép hoàn toàn, chỉ việc vui hết mình thôi!",
       "lucky": "Màu hợp vía: Xanh Dương · Số may mắn: 11"
     },
     {
@@ -170,7 +181,30 @@
       "title": "GIA ĐÌNH HẠNH PHÚC, VẠN SỰ AN LÒNG",
       "tag": "Sum Vầy Ấm Áp",
       "message": "Chúc {name} và gia đình một năm 2027 thật nhiều tiếng cười, cha mẹ mạnh khỏe, người thân bình an! Công việc dù bận rộn đến đâu thì về đến nhà vẫn luôn ngập tràn ấm áp, cuối tuần có thật nhiều bữa cơm ngon và kỷ niệm đẹp!",
+      "action": "Chỉ thị vui: Lướt xuống dưới ngắm lại ảnh đại gia đình FATP-PE-EMD và thả tim nhé!",
       "lucky": "Màu hợp vía: Đỏ Đô · Số may mắn: 20"
+    }
+  ],
+  "memories": [
+    {
+      "image": "/media/mem_1.jpg",
+      "title": "Sum Vầy Dưới Tán Hoa Đào",
+      "caption": "Những buổi liên hoan ấm áp tiếng cười của anh chị em Fukang Technology."
+    },
+    {
+      "image": "/media/mem_2.jpg",
+      "title": "Đồng Đội Gắn Kết Một Nhà",
+      "caption": "Giơ ngón tay cái tự tin — cùng nhau vượt mọi thử thách và deadline!"
+    },
+    {
+      "image": "/media/mem_3.jpg",
+      "title": "Chung Vui Khoảnh Khắc Hạnh Phúc",
+      "caption": "Không chỉ là đồng nghiệp, chúng ta còn là người một nhà trong mọi ngày vui."
+    },
+    {
+      "image": "/media/mem_4.jpg",
+      "title": "Đại Gia Đình FATP-PE-EMD",
+      "caption": "Một tập thể đoàn kết, bứt phá và cùng nhau viết tiếp hành trình rực rỡ 2027!"
     }
   ]
 }

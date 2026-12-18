@@ -3,48 +3,63 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>YEP 2027 · Cổ Vũ Đua Dê & Gieo Quẻ Đầu Năm</title>
+  <title>YEP 2027 · Cổ Vũ & Gieo Quẻ Đầu Năm</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
       margin: 0; padding: 0; width: 100%; min-height: 100dvh;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #991b1b 0%, #450a0a 65%, #220303 100%);
+      background: radial-gradient(circle at top, #991b1b 0%, #450a0a 58%, #1c0202 100%);
       color: #fffbeb;
       touch-action: manipulation;
       overflow-x: hidden;
+      scroll-behavior: smooth;
     }
     #fxPetals, #fxConfetti {
       position: fixed; inset: 0; width: 100%; height: 100%;
       pointer-events: none; z-index: 1;
     }
-    #fxConfetti { z-index: 95; }
+    #fxConfetti { z-index: 98; }
+
+    /* Swaying Top Lanterns */
+    .lantern {
+      position: fixed; top: -6px; z-index: 6; pointer-events: none;
+      width: 44px; transform-origin: top center;
+      animation: lanternSway 3.4s ease-in-out infinite;
+    }
+    .lantern-l { left: 8px; }
+    .lantern-r { right: 8px; animation-delay: 1.4s; }
+    @keyframes lanternSway {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
 
     .wrap {
       width: 100%; min-height: 100dvh; max-width: 460px; margin: 0 auto;
       display: flex; flex-direction: column; justify-content: space-between;
-      padding: 14px 16px 20px; position: relative; z-index: 5; min-width: 0;
+      padding: 14px 16px 26px; position: relative; z-index: 5; min-width: 0;
     }
     .header {
       text-align: center;
       border-bottom: 1px solid rgba(253, 224, 71, 0.28);
-      padding-bottom: 10px;
+      padding: 2px 34px 10px;
     }
     .brand {
-      font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase;
+      font-size: 10.5px; letter-spacing: 1.6px; text-transform: uppercase;
       color: #fde68a; font-weight: 700;
     }
     .title {
-      font-size: 20px; font-weight: 900; margin: 4px 0 0;
+      font-size: 20px; font-weight: 900; margin: 3px 0 0;
       background: linear-gradient(90deg, #fef9c3, #fde047, #f59e0b, #fef08a);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
+
     .card {
-      background: rgba(24, 4, 4, 0.72);
-      border: 1px solid rgba(253, 224, 71, 0.42);
-      border-radius: 20px; padding: 22px 18px;
+      background: rgba(24, 4, 4, 0.78);
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      border-radius: 20px; padding: 20px 16px;
       backdrop-filter: blur(10px); text-align: center;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
       position: relative;
     }
     .corner {
@@ -75,17 +90,16 @@
 
     .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
     .stat-box {
-      background: rgba(0, 0, 0, 0.32);
+      background: rgba(0, 0, 0, 0.34);
       border: 1px solid rgba(253, 224, 71, 0.25);
-      border-radius: 14px; padding: 10px 8px; text-align: center;
+      border-radius: 14px; padding: 9px 8px; text-align: center;
     }
-    .stat-label { font-size: 11px; color: #fde68a; opacity: 0.85; text-transform: uppercase; }
-    .stat-val { font-size: 25px; font-weight: 900; color: #fff; margin-top: 2px; }
+    .stat-label { font-size: 10.5px; color: #fde68a; opacity: 0.85; text-transform: uppercase; }
+    .stat-val { font-size: 24px; font-weight: 900; color: #fff; margin-top: 2px; }
 
     .arena {
       flex: 1; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; position: relative;
-      padding: 10px 0;
+      align-items: center; justify-content: center; position: relative; padding: 8px 0;
     }
     .tap-btn {
       width: 225px; height: 225px; border-radius: 50%;
@@ -96,130 +110,351 @@
       box-shadow: 0 0 45px rgba(251, 191, 36, 0.55), inset 0 -8px 18px rgba(127, 29, 29, 0.45);
       cursor: pointer; transition: transform 0.05s ease, filter 0.15s ease;
     }
-    .tap-btn:active, .tap-btn.pressed {
-      transform: scale(0.92);
-      box-shadow: 0 0 65px rgba(254, 240, 138, 0.9), inset 0 4px 12px rgba(127,29,29,0.5);
-    }
-    .tap-btn.disabled {
-      filter: grayscale(0.75) brightness(0.7);
-      border-color: rgba(255,255,255,0.3); box-shadow: none;
-    }
-    .tap-text { font-size: 22px; font-weight: 900; margin-top: 8px; }
+    .tap-btn:active, .tap-btn.pressed { transform: scale(0.92); box-shadow: 0 0 65px rgba(254, 240, 138, 0.9); }
+    .tap-btn.disabled { filter: grayscale(0.75) brightness(0.7); border-color: rgba(255,255,255,0.3); box-shadow: none; }
+    .tap-text { font-size: 22px; font-weight: 900; margin-top: 6px; }
     .tap-sub { font-size: 12px; font-weight: 700; opacity: 0.85; margin-top: 4px; }
 
     .status-pill {
       padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
-      background: rgba(0, 0, 0, 0.38);
-      border: 1px solid rgba(253, 224, 71, 0.38);
+      background: rgba(0, 0, 0, 0.38); border: 1px solid rgba(253, 224, 71, 0.38);
       color: #fef08a; margin-bottom: 14px; text-align: center;
     }
-
     .float-plus {
-      position: fixed; pointer-events: none;
-      font-size: 24px; font-weight: 900; color: #fef08a;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
-      animation: floatUp 0.65s ease-out forwards; z-index: 99;
+      position: fixed; pointer-events: none; font-size: 24px; font-weight: 900; color: #fef08a;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6); animation: floatUp 0.65s ease-out forwards; z-index: 99;
     }
     @keyframes floatUp {
       0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
       100% { opacity: 0; transform: translate(-50%, -75px) scale(1.35); }
     }
 
-    /* ================= FORTUNE PICKING (4 LÁ QUẺ) ================= */
+    /* ================= PICK 1 OF 4 QUẺ CARDS ================= */
     .fortune-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-      width: 100%; margin-top: 14px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; margin-top: 14px;
     }
     .que-card {
       background: linear-gradient(160deg, #b91c1c 0%, #7f1d1d 55%, #450a0a 100%);
-      border: 2px solid #fde047;
-      border-radius: 18px; padding: 18px 10px;
+      border: 2px solid #fde047; border-radius: 18px; padding: 12px 10px 14px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       cursor: pointer; position: relative; overflow: hidden;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 18px rgba(245, 158, 11, 0.25);
-      animation: queFloat 2.6s ease-in-out infinite;
-      transition: transform 0.18s ease;
+      animation: queFloat 2.8s ease-in-out infinite;
     }
-    .que-card:nth-child(2) { animation-delay: 0.4s; }
-    .que-card:nth-child(3) { animation-delay: 0.8s; }
-    .que-card:nth-child(4) { animation-delay: 1.2s; }
+    .que-card:nth-child(2) { animation-delay: 0.45s; }
+    .que-card:nth-child(3) { animation-delay: 0.9s; }
+    .que-card:nth-child(4) { animation-delay: 1.35s; }
     .que-card:active { transform: scale(0.93) rotate(-2deg); }
     .que-card::after {
-      content: ""; position: absolute; top: -50%; left: -60%; width: 55%; height: 200%;
+      content: ""; position: absolute; top: -50%; left: -70%; width: 55%; height: 200%;
       background: linear-gradient(90deg, transparent, rgba(254, 249, 195, 0.28), transparent);
-      transform: rotate(25deg); animation: shimmer 3.2s infinite;
+      transform: rotate(25deg); animation: shimmer 3.3s infinite;
     }
     @keyframes queFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-    @keyframes shimmer { 0% { left: -70%; } 60%, 100% { left: 135%; } }
+    @keyframes shimmer { 0% { left: -70%; } 60%, 100% { left: 140%; } }
 
-    .que-seal {
-      width: 54px; height: 54px; border-radius: 50%;
-      background: radial-gradient(circle, #fef08a, #f59e0b);
-      color: #450a0a; font-size: 20px; font-weight: 900;
-      display: flex; align-items: center; justify-content: center;
-      border: 2px solid #fffbeb; box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-      margin-bottom: 10px;
+    .que-chibi-mini {
+      width: 78px; height: 88px; object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.45));
+      margin-bottom: 4px;
     }
-    .que-title { font-size: 14px; font-weight: 900; color: #fef08a; letter-spacing: 0.5px; }
-    .que-sub { font-size: 11px; color: #fde68a; opacity: 0.9; margin-top: 3px; }
+    .que-title { font-size: 14.5px; font-weight: 900; color: #fef08a; letter-spacing: 0.5px; }
+    .que-sub { font-size: 11px; color: #fde68a; opacity: 0.9; margin-top: 2px; }
 
-    /* ================= FORTUNE RESULT SCROLL ================= */
+    /* ================= FORTUNE RESULT CARD ================= */
     .fortune-scroll {
       width: 100%;
-      background: linear-gradient(175deg, rgba(127, 29, 29, 0.92), rgba(42, 4, 4, 0.96));
-      border: 2px solid #fde047;
-      border-radius: 22px; padding: 22px 18px;
-      text-align: center; position: relative;
-      box-shadow: 0 0 45px rgba(245, 158, 11, 0.38), 0 18px 42px rgba(0, 0, 0, 0.65);
-      animation: flipReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      background: linear-gradient(175deg, rgba(127, 29, 29, 0.94), rgba(35, 3, 3, 0.97));
+      border: 2px solid #fde047; border-radius: 24px; padding: 18px 16px 20px;
+      text-align: center; position: relative; overflow: hidden;
+      box-shadow: 0 0 48px rgba(245, 158, 11, 0.42), 0 18px 42px rgba(0, 0, 0, 0.7);
+      animation: flipReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes flipReveal {
-      0% { opacity: 0; transform: perspective(800px) rotateY(90deg) scale(0.85); }
-      100% { opacity: 1; transform: perspective(800px) rotateY(0deg) scale(1); }
+      0% { opacity: 0; transform: perspective(900px) rotateY(90deg) scale(0.84); }
+      100% { opacity: 1; transform: perspective(900px) rotateY(0deg) scale(1); }
     }
+
+    /* Sunburst behind chibi */
+    .chibi-hero-wrap {
+      position: relative; width: 158px; height: 158px; margin: 2px auto 6px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .sunburst {
+      position: absolute; inset: -18px; border-radius: 50%;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(253, 224, 71, 0.22) 0deg 12deg,
+        transparent 12deg 24deg
+      );
+      -webkit-mask-image: radial-gradient(circle, black 35%, transparent 72%);
+      mask-image: radial-gradient(circle, black 35%, transparent 72%);
+      animation: spinSlow 16s linear infinite;
+    }
+    @keyframes spinSlow { 100% { transform: rotate(360deg); } }
+    .chibi-hero {
+      position: relative; z-index: 2; width: 146px; height: 146px; object-fit: contain;
+      filter: drop-shadow(0 10px 16px rgba(0,0,0,0.55));
+      animation: chibiBounce 2.4s ease-in-out infinite;
+    }
+    @keyframes chibiBounce {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+
+    /* Red Seal Stamp */
+    .red-stamp {
+      position: absolute; top: 20px; right: 18px; z-index: 10;
+      border: 2px solid #f87171; color: #fecaca;
+      background: rgba(153, 27, 27, 0.85);
+      font-size: 9.5px; font-weight: 900; letter-spacing: 0.8px;
+      padding: 4px 8px; border-radius: 6px; transform: rotate(10deg);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.45);
+    }
+
     .seal-badge {
-      display: inline-block; padding: 5px 14px; border-radius: 999px;
-      background: rgba(245, 158, 11, 0.2); border: 1px solid #fde047;
-      color: #fef08a; font-size: 11px; font-weight: 800; letter-spacing: 1.2px;
+      display: inline-block; padding: 4px 13px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.22); border: 1px solid #fde047;
+      color: #fef08a; font-size: 11px; font-weight: 800; letter-spacing: 1px;
     }
     .fortune-heading {
-      font-size: 21px; font-weight: 900; margin: 10px 0 6px;
+      font-size: 20px; font-weight: 900; margin: 8px 0 6px;
       background: linear-gradient(135deg, #fef9c3, #fde047, #f59e0b);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .fortune-tag {
-      display: inline-block; font-size: 12px; font-weight: 800;
+      display: inline-block; font-size: 11.5px; font-weight: 800;
       color: #450a0a; background: #fde047; padding: 3px 12px;
-      border-radius: 999px; margin-bottom: 14px;
+      border-radius: 999px; margin-bottom: 12px;
     }
     .fortune-body {
-      font-size: 15px; line-height: 1.62; color: #fffbeb;
-      text-align: left; background: rgba(0, 0, 0, 0.32);
+      font-size: 14.5px; line-height: 1.62; color: #fffbeb;
+      text-align: left; background: rgba(0, 0, 0, 0.34);
       border: 1px solid rgba(253, 224, 71, 0.28);
-      border-radius: 16px; padding: 14px 15px;
-      user-select: text;
+      border-radius: 16px; padding: 13px 14px;
+      user-select: text; min-height: 115px; position: relative;
+    }
+    .typing-cursor {
+      display: inline-block; width: 2px; height: 15px; background: #fde047;
+      vertical-align: middle; margin-left: 2px; animation: blink 0.65s infinite;
+    }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .skip-type-btn {
+      display: inline-block; margin-top: 8px; padding: 4px 10px;
+      border-radius: 999px; border: 1px solid rgba(253,224,71,0.4);
+      background: rgba(255,255,255,0.08); color: #fde68a;
+      font-size: 11px; font-weight: 700; cursor: pointer;
     }
     .player-hl {
       color: #fde047; font-weight: 900;
-      text-decoration: underline; text-decoration-color: rgba(253, 224, 71, 0.5);
+      text-shadow: 0 0 10px rgba(245,158,11,0.65);
+      text-decoration: underline; text-decoration-color: rgba(253,224,71,0.55);
+    }
+    .action-box {
+      margin-top: 10px; padding: 9px 12px; border-radius: 12px;
+      background: linear-gradient(90deg, rgba(220,38,38,0.28), rgba(245,158,11,0.2));
+      border: 1px solid rgba(253,224,71,0.45);
+      font-size: 13px; font-weight: 700; color: #fef9c3; text-align: left;
     }
     .lucky-strip {
-      margin-top: 12px; padding: 8px 12px; border-radius: 12px;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px dashed rgba(253, 224, 71, 0.45);
-      font-size: 12px; font-weight: 700; color: #fef08a;
+      margin-top: 9px; padding: 7px 10px; border-radius: 10px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px dashed rgba(253, 224, 71, 0.42);
+      font-size: 11.5px; font-weight: 700; color: #fef08a;
     }
-    .score-chip {
-      margin-top: 12px; font-size: 12.5px; color: #fde68a; font-weight: 700;
+    .score-chip { margin-top: 10px; font-size: 12px; color: #fde68a; font-weight: 700; }
+    .save-card-btn {
+      margin-top: 12px; width: 100%; padding: 11px 14px; border-radius: 12px;
+      border: 1px solid #fef08a;
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #450a0a; font-size: 14px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 4px 16px rgba(245,158,11,0.38);
+    }
+    .save-card-btn:active { transform: scale(0.97); }
+
+    /* ================= DAZZLING MEMORY GALLERY (3-IN-1) ================= */
+    .scroll-cue {
+      margin: 18px 0 12px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      color: #fde047; font-size: 13px; font-weight: 800; letter-spacing: 0.4px;
+    }
+    .scroll-arrow {
+      font-size: 20px; animation: bobDown 1.4s ease-in-out infinite;
+    }
+    @keyframes bobDown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+    .gallery-section {
+      width: 100%; margin-top: 6px; padding-bottom: 18px;
+    }
+    .gallery-header {
+      text-align: center; margin-bottom: 14px;
+    }
+    .gallery-title {
+      font-size: 20px; font-weight: 900; margin: 6px 0 4px;
+      background: linear-gradient(135deg, #fef9c3, #fde047, #f59e0b);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    /* Part A: 3D Coverflow Carousel */
+    .carousel-wrap {
+      position: relative; width: 100%; height: 228px;
+      perspective: 1000px; overflow: hidden; margin: 10px 0 18px;
+      touch-action: pan-y;
+    }
+    .carousel-glow {
+      position: absolute; inset: 12px 30px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(253,224,71,0.35), transparent 70%);
+      filter: blur(18px); pointer-events: none;
+    }
+    .car-slide {
+      position: absolute; left: 50%; top: 10px;
+      width: 82%; height: 196px;
+      border-radius: 16px; overflow: hidden;
+      border: 2px solid rgba(253, 224, 71, 0.7);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.55s ease;
+      cursor: pointer; background: #1a0202;
+    }
+    .car-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .car-slide.active::after {
+      content: ""; position: absolute; top: 0; left: -80%; width: 55%; height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255,255,255,0.35), transparent);
+      animation: shimmer 3.5s infinite;
+    }
+    .car-caption-bar {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 18px 12px 8px;
+      background: linear-gradient(to top, rgba(20,2,2,0.92), transparent);
+      font-size: 12px; font-weight: 800; color: #fef08a; text-align: center;
+    }
+    .car-nav {
+      display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 18px;
+    }
+    .car-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid rgba(253,224,71,0.5);
+      background: rgba(127,29,29,0.75); color: #fef08a;
+      font-size: 16px; font-weight: 900; cursor: pointer;
+    }
+    .car-dot {
+      width: 8px; height: 8px; border-radius: 999px;
+      background: rgba(253,224,71,0.3); transition: width 0.25s ease, background 0.25s ease;
+    }
+    .car-dot.active { width: 22px; background: #fde047; }
+
+    /* Part B: Polaroid Golden Scrapbook */
+    .polaroid-stack { display: flex; flex-direction: column; gap: 20px; margin-top: 8px; }
+    .polaroid {
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      color: #450a0a; border-radius: 12px; padding: 10px 10px 14px;
+      border: 2px solid #f59e0b;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.58), 0 0 22px rgba(245, 158, 11, 0.22);
+      position: relative; overflow: hidden; cursor: pointer;
+      opacity: 0; transform: translateY(28px) scale(0.95);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22,1,0.36,1);
+    }
+    .polaroid.visible.tilt-l { opacity: 1; transform: translateY(0) rotate(-1.6deg) scale(1); }
+    .polaroid.visible.tilt-r { opacity: 1; transform: translateY(0) rotate(1.6deg) scale(1); }
+    .polaroid:active { transform: scale(0.97) !important; }
+    .polaroid-pin {
+      position: absolute; top: 5px; left: 50%; transform: translateX(-50%);
+      width: 14px; height: 14px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fef08a, #b91c1c);
+      border: 1.5px solid #fde047; box-shadow: 0 2px 5px rgba(0,0,0,0.45); z-index: 3;
+    }
+    .polaroid-img-wrap {
+      position: relative; width: 100%; border-radius: 8px; overflow: hidden;
+      border: 1px solid rgba(180, 83, 9, 0.35);
+    }
+    .polaroid-img-wrap img { width: 100%; display: block; object-fit: cover; }
+    .polaroid-zoom-hint {
+      position: absolute; right: 7px; bottom: 7px;
+      background: rgba(20, 4, 4, 0.72); color: #fef08a;
+      font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      border: 1px solid rgba(253,224,71,0.4);
+    }
+    .polaroid-title {
+      font-size: 14.5px; font-weight: 900; color: #7f1d1d; margin-top: 10px; text-align: center;
+    }
+    .polaroid-cap {
+      font-size: 12.5px; color: #78350f; margin-top: 3px; text-align: center; line-height: 1.4;
+    }
+
+    /* Part C: Heart Button + Tribute Finale */
+    .heart-box {
+      margin-top: 24px; padding: 20px 16px; border-radius: 20px;
+      background: linear-gradient(165deg, rgba(153,27,27,0.85), rgba(35,3,3,0.92));
+      border: 1.5px solid #fde047; text-align: center;
+      box-shadow: 0 0 36px rgba(245,158,11,0.28);
+    }
+    .heart-btn {
+      padding: 14px 26px; border-radius: 999px; border: 2px solid #fef08a;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff; font-size: 16px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 8px 25px rgba(239,68,68,0.5);
+      display: inline-flex; align-items: center; gap: 8px;
+      animation: pulseHeart 1.8s ease-in-out infinite;
+    }
+    .heart-btn:active { transform: scale(0.92); }
+    @keyframes pulseHeart { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+    .floating-heart {
+      position: fixed; pointer-events: none; z-index: 99;
+      font-size: 24px; animation: heartFly 1.6s ease-out forwards;
+    }
+    @keyframes heartFly {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
+      100% { opacity: 0; transform: translate(var(--dx, 0px), -220px) scale(1.5) rotate(var(--rot, 15deg)); }
+    }
+
+    /* Fullscreen Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 120;
+      background: rgba(10, 2, 2, 0.94); backdrop-filter: blur(8px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 18px;
+    }
+    .lightbox img {
+      max-width: 100%; max-height: 75vh; border-radius: 14px;
+      border: 2px solid #fde047; box-shadow: 0 0 40px rgba(245,158,11,0.35);
+    }
+    .lightbox-cap {
+      margin-top: 12px; text-align: center; font-size: 14px; color: #fef08a; font-weight: 700;
+    }
+    .lightbox-close {
+      margin-top: 16px; padding: 10px 24px; border-radius: 999px;
+      border: 1px solid #fde047; background: #7f1d1d; color: #fff;
+      font-size: 14px; font-weight: 800; cursor: pointer;
     }
 
     .hidden { display: none !important; }
-    .footer-note { text-align: center; font-size: 12px; color: rgba(254, 243, 199, 0.72); margin-top: 8px; }
+    .footer-note { text-align: center; font-size: 12px; color: rgba(254, 243, 199, 0.72); margin-top: 10px; }
   </style>
 </head>
 <body>
   <canvas id="fxPetals"></canvas>
   <canvas id="fxConfetti"></canvas>
+
+  <!-- Swaying Lanterns SVG -->
+  <svg class="lantern lantern-l" viewBox="0 0 64 90">
+    <line x1="32" y1="0" x2="32" y2="16" stroke="#fde047" stroke-width="2.5"/>
+    <rect x="22" y="14" width="20" height="6" rx="2" fill="#f59e0b"/>
+    <ellipse cx="32" cy="40" rx="22" ry="22" fill="#dc2626" stroke="#fde047" stroke-width="2"/>
+    <ellipse cx="32" cy="40" rx="11" ry="22" fill="none" stroke="#fbbf24" stroke-width="1.3"/>
+    <rect x="22" y="60" width="20" height="5" rx="2" fill="#f59e0b"/>
+    <line x1="27" y1="65" x2="25" y2="86" stroke="#fde047" stroke-width="2"/>
+    <line x1="32" y1="65" x2="32" y2="88" stroke="#ef4444" stroke-width="2.5"/>
+    <line x1="37" y1="65" x2="39" y2="86" stroke="#fde047" stroke-width="2"/>
+  </svg>
+  <svg class="lantern lantern-r" viewBox="0 0 64 90">
+    <line x1="32" y1="0" x2="32" y2="16" stroke="#fde047" stroke-width="2.5"/>
+    <rect x="22" y="14" width="20" height="6" rx="2" fill="#f59e0b"/>
+    <ellipse cx="32" cy="40" rx="22" ry="22" fill="#dc2626" stroke="#fde047" stroke-width="2"/>
+    <ellipse cx="32" cy="40" rx="11" ry="22" fill="none" stroke="#fbbf24" stroke-width="1.3"/>
+    <rect x="22" y="60" width="20" height="5" rx="2" fill="#f59e0b"/>
+    <line x1="27" y1="65" x2="25" y2="86" stroke="#fde047" stroke-width="2"/>
+    <line x1="32" y1="65" x2="32" y2="88" stroke="#ef4444" stroke-width="2.5"/>
+    <line x1="37" y1="65" x2="39" y2="86" stroke="#fde047" stroke-width="2"/>
+  </svg>
 
   <div class="wrap">
     <div class="header">
@@ -232,9 +467,9 @@
       <div class="card" style="width: 100%;">
         <div class="corner c-tl"></div><div class="corner c-tr"></div>
         <div class="corner c-bl"></div><div class="corner c-br"></div>
-        <div style="font-size: 40px;">🐐✨</div>
-        <h2 style="margin: 8px 0 4px; font-size: 19px; color: #fef08a;">CỔ VŨ LINH DÊ VỀ ĐÍCH</h2>
-        <p style="margin: 0; font-size: 13px; color: #fde68a;">Nhập tên của bạn để đua Top tốc độ tay & hái quẻ lộc đầu năm!</p>
+        <img src="/media/chibi_0.png" alt="Linh Dê" style="width:110px; height:110px; object-fit:contain; filter:drop-shadow(0 6px 14px rgba(0,0,0,0.5));" />
+        <h2 style="margin: 6px 0 4px; font-size: 19px; color: #fef08a;">CỔ VŨ LINH DÊ VỀ ĐÍCH</h2>
+        <p style="margin: 0; font-size: 13px; color: #fde68a;">Nhập tên của bạn để đua Top tốc độ tay, hái quẻ đầu năm & xem Album kỷ niệm!</p>
         <input id="nameInput" type="text" maxlength="28" placeholder="VD: Minh Anh - PE" />
         <button id="joinBtn" class="btn-primary">THAM GIA NGAY</button>
         <div id="joinErr" style="color: #fca5a5; font-size: 13px; margin-top: 8px;"></div>
@@ -258,7 +493,7 @@
       <div id="tapArena" class="arena">
         <div id="statusPill" class="status-pill">⏳ Chờ MC bấm Bắt đầu...</div>
         <button id="tapBtn" class="tap-btn disabled">
-          <span style="font-size: 52px; line-height: 1;">🐐</span>
+          <img src="/media/chibi_1.png" alt="" style="width:82px; height:82px; object-fit:contain; pointer-events:none;" />
           <span id="tapLabel" class="tap-text">CHỜ LỆNH</span>
           <span id="tapSub" class="tap-sub">Sẵn sàng ngón tay nhé!</span>
         </button>
@@ -272,26 +507,26 @@
           <div class="seal-badge">HÁI LỘC ĐẦU XUÂN 2027</div>
           <h2 style="margin: 10px 0 4px; font-size: 19px; color: #fef08a;">CHỌN 1 QUẺ MAY MẮN</h2>
           <p style="margin: 0; font-size: 13px; color: #fde68a;">
-            Chạm vào một lá quẻ bên dưới để xem thông điệp năm mới dành riêng cho <strong id="pickUserName" style="color:#fff;">bạn</strong>!
+            Chạm vào một bé Linh Dê bên dưới để mở thông điệp năm mới dành riêng cho <strong id="pickUserName" style="color:#fff;">bạn</strong>!
           </p>
           <div class="fortune-grid">
             <div class="que-card" onclick="openFortune(0)">
-              <div class="que-seal">福</div>
+              <img class="que-chibi-mini" src="/media/chibi_0.png" alt="Phúc" />
               <div class="que-title">QUẺ PHÚC</div>
               <div class="que-sub">Chạm mở lộc</div>
             </div>
             <div class="que-card" onclick="openFortune(1)">
-              <div class="que-seal">祿</div>
+              <img class="que-chibi-mini" src="/media/chibi_1.png" alt="Lộc" />
               <div class="que-title">QUẺ LỘC</div>
               <div class="que-sub">Chạm mở lộc</div>
             </div>
             <div class="que-card" onclick="openFortune(2)">
-              <div class="que-seal">壽</div>
+              <img class="que-chibi-mini" src="/media/chibi_2.png" alt="Thọ" />
               <div class="que-title">QUẺ THỌ</div>
               <div class="que-sub">Chạm mở lộc</div>
             </div>
             <div class="que-card" onclick="openFortune(3)">
-              <div class="que-seal">安</div>
+              <img class="que-chibi-mini" src="/media/chibi_3.png" alt="An" />
               <div class="que-title">QUẺ AN</div>
               <div class="que-sub">Chạm mở lộc</div>
             </div>
@@ -299,17 +534,74 @@
         </div>
       </div>
 
-      <!-- 2C. Drawn Fortune Result -->
-      <div id="resultFortuneArena" class="arena hidden">
+      <!-- 2C. Drawn Fortune Result + Dazzling 3-in-1 Memory Gallery -->
+      <div id="resultFortuneArena" class="hidden" style="width:100%;">
         <div class="fortune-scroll">
           <div class="corner c-tl"></div><div class="corner c-tr"></div>
           <div class="corner c-bl"></div><div class="corner c-br"></div>
+          <div class="red-stamp">ĐẠI CÁT<br/>2027</div>
+
+          <div class="chibi-hero-wrap">
+            <div class="sunburst"></div>
+            <img id="fChibiImg" class="chibi-hero" src="/media/chibi_0.png" alt="Linh Dê" />
+          </div>
+
           <div id="fCode" class="seal-badge">QUẺ ĐẠI CÁT</div>
           <div id="fTitle" class="fortune-heading">THẦN TÀI GÕ CỬA</div>
           <div id="fTag" class="fortune-tag">Tài Lộc</div>
-          <div id="fMessage" class="fortune-body"></div>
-          <div id="fLucky" class="lucky-strip"></div>
+
+          <div class="fortune-body">
+            <span id="fMessage"></span><span id="fCursor" class="typing-cursor"></span>
+            <div style="text-align:right;">
+              <button id="skipTypeBtn" class="skip-type-btn" onclick="finishTypewriter()">Hiện hết ngay ⏩</button>
+            </div>
+          </div>
+
+          <div id="fAction" class="action-box hidden"></div>
+          <div id="fLucky" class="lucky-strip hidden"></div>
           <div id="fScoreChip" class="score-chip"></div>
+
+          <button class="save-card-btn" onclick="downloadFortuneCard()">📥 Lưu Thiệp Quẻ Về Máy</button>
+        </div>
+
+        <!-- Scroll Cue -->
+        <div class="scroll-cue">
+          <span>Lướt xuống mở Album Kỷ Niệm FATP-PE-EMD 2026</span>
+          <span class="scroll-arrow">⬇</span>
+        </div>
+
+        <!-- 3-IN-1 MEMORY GALLERY -->
+        <div class="gallery-section">
+          <div class="gallery-header">
+            <div class="seal-badge">KÝ ỨC RỰC RỠ · FUKANG TECHNOLOGY</div>
+            <div class="gallery-title">ALBUM GIA ĐÌNH FATP-PE-EMD</div>
+            <div style="font-size:12.5px; color:#fde68a;">Vuốt ngang hoặc chạm vào từng ảnh kỷ niệm để phóng to</div>
+          </div>
+
+          <!-- 1. 3D Coverflow Carousel -->
+          <div id="carouselWrap" class="carousel-wrap">
+            <div class="carousel-glow"></div>
+          </div>
+          <div class="car-nav">
+            <button class="car-btn" onclick="moveCarousel(-1)">‹</button>
+            <div id="carDots" style="display:flex; gap:6px; align-items:center;"></div>
+            <button class="car-btn" onclick="moveCarousel(1)">›</button>
+          </div>
+
+          <!-- 2. Golden Polaroid Scrapbook -->
+          <div id="polaroidStack" class="polaroid-stack"></div>
+
+          <!-- 3. Heart Storm + Closing Tribute -->
+          <div class="heart-box">
+            <div style="font-size: 15px; font-weight: 800; color: #fef08a; margin-bottom: 10px;">
+              GỬI TRÁI TIM ĐẾN ĐẠI GIA ĐÌNH FATP-PE-EMD
+            </div>
+            <button class="heart-btn" onclick="sendHeart(event)">
+              <span>❤️ THẢ TIM KỶ NIỆM</span>
+              <span id="heartCountBadge" style="background:rgba(0,0,0,0.3); padding:2px 9px; border-radius:999px; font-size:13px;">0</span>
+            </button>
+            <p id="tributeClosing" style="margin: 14px 0 0; font-size: 13.5px; line-height: 1.55; color: #fde68a;"></p>
+          </div>
         </div>
       </div>
 
@@ -320,6 +612,13 @@
     </div>
   </div>
 
+  <!-- Fullscreen Lightbox -->
+  <div id="lightbox" class="lightbox hidden" onclick="closeLightbox()">
+    <img id="lbImg" src="" alt="" />
+    <div id="lbCap" class="lightbox-cap"></div>
+    <button class="lightbox-close" onclick="closeLightbox()">Đóng ảnh ✕</button>
+  </div>
+
   <script>
     const FALLBACK_FORTUNES = [
       {
@@ -327,20 +626,20 @@
         title: "THẦN TÀI GÕ CỬA CẢ NĂM",
         tag: "Tài Lộc Rủng Rỉnh",
         message: "Chúc {name} năm 2027 tiền vào như nước sông Hồng, tiền ra nhỏ giọt như cà phê phin! Lương thưởng tăng vèo vèo còn nhanh hơn tốc độ nhấp tay vừa nãy, đi làm luôn gặp đồng nghiệp dễ thương, sếp nhìn là muốn tăng lương chứ không nỡ giao thêm việc!",
+        action: "Chỉ thị vui: Quay sang chạm cốc hoặc đập tay với người ngồi bên phải 1 cái để nhân đôi tài lộc!",
         lucky: "Màu hợp vía: Đỏ – Vàng Gold · Số may mắn: 68"
-      },
-      {
-        code: "QUẺ SỐ 02 · THƯỢNG THƯỢNG",
-        title: "LINE CHẠY MƯỢT, KHÔNG LỖI VẶT",
-        tag: "Sự Nghiệp Hanh Thông",
-        message: "Chúc {name} sang năm mới làm đâu thắng đó, bấm máy nào chạy êm máy nấy, tuyệt đối không bao giờ gặp cảnh 'hỏng đúng lúc 4h55 chiều thứ Sáu'! Cả năm nhẹ nhàng đạt KPI xuất sắc, về đúng giờ đi ăn lẩu mà ví vẫn dày cộp!",
-        lucky: "Màu hợp vía: Vàng Ánh Kim · Số may mắn: 88"
       }
+    ];
+    const FALLBACK_MEMORIES = [
+      { image: "/media/mem_1.jpg", title: "Sum Vầy Dưới Tán Hoa Đào", caption: "Những buổi liên hoan ấm áp tiếng cười của anh chị em Fukang Technology." },
+      { image: "/media/mem_2.jpg", title: "Đồng Đội Gắn Kết Một Nhà", caption: "Giơ ngón tay cái tự tin — cùng nhau vượt mọi thử thách và deadline!" },
+      { image: "/media/mem_3.jpg", title: "Chung Vui Khoảnh Khắc Hạnh Phúc", caption: "Không chỉ là đồng nghiệp, chúng ta còn là người một nhà trong mọi ngày vui." },
+      { image: "/media/mem_4.jpg", title: "Đại Gia Đình FATP-PE-EMD", caption: "Một tập thể đoàn kết, bứt phá và cùng nhau viết tiếp hành trình rực rỡ 2027!" }
     ];
 
     const pidKey = "yep2027_pid";
     const nameKey = "yep2027_name";
-    const fortuneKey = "yep2027_fortune_drawn";
+    const fortuneKey = "yep2027_fortune_v2";
     let pid = localStorage.getItem(pidKey);
     if (!pid) {
       pid = "u_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
@@ -348,6 +647,7 @@
     }
 
     let fortunes = FALLBACK_FORTUNES;
+    let memories = FALLBACK_MEMORIES;
     let joined = false;
     let previewMode = false;
     let playerName = "";
@@ -357,6 +657,9 @@
     let myRank = null;
     let pendingBatch = 0;
     let lastTapTs = 0;
+    let activeFortune = null;
+    let activeChibiIdx = 0;
+    let galleryBuilt = false;
 
     const joinScreen = document.getElementById("joinScreen");
     const playScreen = document.getElementById("playScreen");
@@ -378,9 +681,9 @@
     const savedName = localStorage.getItem(nameKey);
     if (savedName) nameInput.value = savedName;
 
-    // Load fortunes from config.json
     fetch("/api/config").then(r => r.json()).then(cfg => {
       if (cfg && Array.isArray(cfg.fortunes) && cfg.fortunes.length) fortunes = cfg.fortunes;
+      if (cfg && Array.isArray(cfg.memories) && cfg.memories.length) memories = cfg.memories;
       const pv = new URLSearchParams(location.search).get("preview");
       if (pv === "pick" || pv === "result") {
         previewMode = true;
@@ -396,7 +699,7 @@
         joinScreen.classList.add("hidden");
         playScreen.classList.remove("hidden");
         if (pv === "pick") updateStatusUI("locked");
-        else showFortuneResult(fortunes[0]);
+        else { showFortuneResult(fortunes[0], 0, true); }
       }
     }).catch(() => {});
 
@@ -406,8 +709,7 @@
 
     async function doJoin(name) {
       const res = await fetch("/api/join", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+        method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id: pid, name })
       });
       const data = await res.json();
@@ -435,37 +737,341 @@
         const raw = localStorage.getItem(fortuneKey);
         if (!raw) return null;
         const obj = JSON.parse(raw);
-        if (obj.roundId === currentRoundId && obj.fortune) return obj.fortune;
+        if (obj.roundId === currentRoundId && obj.fortune) return obj;
       } catch (_) {}
       return null;
     }
 
-    function showFortuneResult(f) {
+    // ================= TYPEWRITER WITH NAME HIGHLIGHTING =================
+    let typeTimer = null;
+    let fullSegments = [];
+    let typeTotalLen = 0;
+    let typePos = 0;
+
+    function prepareSegments(template, name) {
+      const parts = template.split("{name}");
+      const segs = [];
+      parts.forEach((txt, i) => {
+        if (txt) segs.push({ text: txt, hl: false });
+        if (i < parts.length - 1) segs.push({ text: name, hl: true });
+      });
+      return segs;
+    }
+
+    function renderTypedCount(count) {
+      let rem = count;
+      let html = "";
+      for (const seg of fullSegments) {
+        if (rem <= 0) break;
+        const take = seg.text.slice(0, rem);
+        rem -= take.length;
+        html += seg.hl ? `<span class="player-hl">${escapeHtml(take)}</span>` : escapeHtml(take);
+      }
+      document.getElementById("fMessage").innerHTML = html;
+    }
+
+    function finishTypewriter() {
+      if (typeTimer) { clearInterval(typeTimer); typeTimer = null; }
+      renderTypedCount(typeTotalLen);
+      document.getElementById("fCursor").classList.add("hidden");
+      document.getElementById("skipTypeBtn").classList.add("hidden");
+      document.getElementById("fAction").classList.remove("hidden");
+      document.getElementById("fLucky").classList.remove("hidden");
+    }
+
+    function startTypewriter(template) {
+      if (typeTimer) clearInterval(typeTimer);
+      fullSegments = prepareSegments(template, playerName);
+      typeTotalLen = fullSegments.reduce((s, x) => s + x.text.length, 0);
+      typePos = 0;
+      document.getElementById("fCursor").classList.remove("hidden");
+      document.getElementById("skipTypeBtn").classList.remove("hidden");
+      document.getElementById("fAction").classList.add("hidden");
+      document.getElementById("fLucky").classList.add("hidden");
+      renderTypedCount(0);
+
+      typeTimer = setInterval(() => {
+        typePos += 2;
+        renderTypedCount(typePos);
+        if (typePos >= typeTotalLen) finishTypewriter();
+      }, 34);
+    }
+
+    function showFortuneResult(f, cardIdx = 0, animateTyping = true) {
+      activeFortune = f;
+      activeChibiIdx = cardIdx % 4;
       tapArena.classList.add("hidden");
       pickFortuneArena.classList.add("hidden");
       resultFortuneArena.classList.remove("hidden");
 
+      document.getElementById("fChibiImg").src = `/media/chibi_${activeChibiIdx}.png`;
       document.getElementById("fCode").textContent = f.code || "QUẺ LỘC 2027";
       document.getElementById("fTitle").textContent = f.title || "VẠN SỰ NHƯ Ý";
       document.getElementById("fTag").textContent = f.tag || "May Mắn";
-      const safeName = `<span class="player-hl">${escapeHtml(playerName)}</span>`;
-      const msgHtml = escapeHtml(f.message || "").replace(/\{name\}/g, safeName);
-      document.getElementById("fMessage").innerHTML = msgHtml;
+      document.getElementById("fAction").innerHTML =
+        escapeHtml(f.action || "Chỉ thị vui: Chạm cốc cùng đồng đội chúc mừng năm mới!").replace(/\{name\}/g, `<strong>${escapeHtml(playerName)}</strong>`);
       document.getElementById("fLucky").textContent = f.lucky || "Màu hợp vía: Đỏ – Vàng Gold";
+
       const rankTxt = myRank ? ` · Hạng #${myRank}` : "";
       document.getElementById("fScoreChip").textContent =
         `Thành tích của bạn: ${localDisplayTaps.toLocaleString("vi-VN")} lượt nhấp${rankTxt}`;
+
+      if (animateTyping) startTypewriter(f.message || "");
+      else {
+        fullSegments = prepareSegments(f.message || "", playerName);
+        typeTotalLen = fullSegments.reduce((s, x) => s + x.text.length, 0);
+        finishTypewriter();
+      }
+      buildGalleryOnce();
     }
 
     function openFortune(cardIdx) {
-      // Pick random fortune with subtle card variation
       const idx = Math.floor(Math.random() * fortunes.length);
       const chosen = fortunes[(idx + cardIdx) % fortunes.length];
-      localStorage.setItem(fortuneKey, JSON.stringify({ roundId: currentRoundId, fortune: chosen }));
+      localStorage.setItem(fortuneKey, JSON.stringify({ roundId: currentRoundId, fortune: chosen, cardIdx }));
       playLuckyChime();
       burstConfetti();
       if (navigator.vibrate) navigator.vibrate([20, 40, 30]);
-      showFortuneResult(chosen);
+      showFortuneResult(chosen, cardIdx, true);
+    }
+
+    // ================= 3-IN-1 MEMORY GALLERY =================
+    let carIdx = 0;
+    let carAutoTimer = null;
+
+    function buildGalleryOnce() {
+      if (galleryBuilt) return;
+      galleryBuilt = true;
+
+      document.getElementById("tributeClosing").innerHTML =
+        `Cảm ơn <strong style="color:#fef08a;">${escapeHtml(playerName)}</strong> đã là một mảnh ghép tuyệt vời của đại gia đình <strong>FATP-PE-EMD</strong> trong năm 2026. Chúc năm mới 2027 rực rỡ & bứt phá!`;
+
+      // 1. Build 3D Coverflow Carousel
+      const wrap = document.getElementById("carouselWrap");
+      const dots = document.getElementById("carDots");
+      memories.forEach((m, i) => {
+        const s = document.createElement("div");
+        s.className = "car-slide";
+        s.innerHTML = `<img src="${m.image}" alt="" /><div class="car-caption-bar">${escapeHtml(m.title)}</div>`;
+        s.onclick = () => {
+          if (i === carIdx) openLightbox(m.image, `${m.title} — ${m.caption}`);
+          else { carIdx = i; updateCarousel(); }
+        };
+        wrap.appendChild(s);
+
+        const d = document.createElement("div");
+        d.className = "car-dot";
+        d.onclick = () => { carIdx = i; updateCarousel(); };
+        dots.appendChild(d);
+      });
+
+      // Touch swipe for carousel
+      let startX = 0;
+      wrap.addEventListener("touchstart", e => { startX = e.touches[0].clientX; }, { passive: true });
+      wrap.addEventListener("touchend", e => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 36) moveCarousel(dx < 0 ? 1 : -1);
+      });
+
+      updateCarousel();
+      carAutoTimer = setInterval(() => {
+        if (document.getElementById("lightbox").classList.contains("hidden")) moveCarousel(1);
+      }, 4200);
+
+      // 2. Build Golden Polaroid Stack + Scroll Reveal
+      const stack = document.getElementById("polaroidStack");
+      memories.forEach((m, i) => {
+        const card = document.createElement("div");
+        card.className = `polaroid ${i % 2 === 0 ? "tilt-l" : "tilt-r"}`;
+        card.innerHTML = `
+          <div class="polaroid-pin"></div>
+          <div class="polaroid-img-wrap">
+            <img src="${m.image}" alt="${escapeHtml(m.title)}" />
+            <span class="polaroid-zoom-hint">🔍 Chạm phóng to</span>
+          </div>
+          <div class="polaroid-title">${escapeHtml(m.title)}</div>
+          <div class="polaroid-cap">${escapeHtml(m.caption)}</div>
+        `;
+        card.onclick = () => openLightbox(m.image, `${m.title} — ${m.caption}`);
+        stack.appendChild(card);
+      });
+
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (en.isIntersecting) en.target.classList.add("visible");
+        });
+      }, { threshold: 0.16 });
+      stack.querySelectorAll(".polaroid").forEach(el => obs.observe(el));
+    }
+
+    function updateCarousel() {
+      const slides = document.querySelectorAll(".car-slide");
+      const dots = document.querySelectorAll(".car-dot");
+      const n = slides.length;
+      slides.forEach((el, i) => {
+        let diff = i - carIdx;
+        if (diff > n / 2) diff -= n;
+        if (diff < -n / 2) diff += n;
+        el.classList.toggle("active", diff === 0);
+        if (diff === 0) {
+          el.style.transform = "translateX(-50%) translateZ(0) scale(1)";
+          el.style.opacity = "1";
+          el.style.zIndex = "5";
+          el.style.filter = "brightness(1)";
+        } else if (diff === -1 || diff === 1) {
+          el.style.transform = `translateX(calc(-50% + ${diff * 62}%)) rotateY(${-diff * 22}deg) scale(0.78)`;
+          el.style.opacity = "0.62";
+          el.style.zIndex = "3";
+          el.style.filter = "brightness(0.68)";
+        } else {
+          el.style.transform = "translateX(-50%) scale(0.55)";
+          el.style.opacity = "0";
+          el.style.zIndex = "1";
+        }
+      });
+      dots.forEach((d, i) => d.classList.toggle("active", i === carIdx));
+    }
+
+    function moveCarousel(step) {
+      const n = memories.length;
+      carIdx = (carIdx + step + n) % n;
+      updateCarousel();
+    }
+
+    function openLightbox(src, cap) {
+      document.getElementById("lbImg").src = src;
+      document.getElementById("lbCap").textContent = cap;
+      document.getElementById("lightbox").classList.remove("hidden");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.add("hidden");
+    }
+
+    // 3. Heart Storm Button
+    let localHeartFallback = 0;
+    function sendHeart(ev) {
+      const rect = ev.currentTarget.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top;
+      const icons = ["❤️", "💖", "💛", "🌸", "✨"];
+      for (let i = 0; i < 12; i++) {
+        const h = document.createElement("div");
+        h.className = "floating-heart";
+        h.textContent = icons[i % icons.length];
+        h.style.left = (cx + (Math.random() - 0.5) * 90) + "px";
+        h.style.top = (cy + (Math.random() - 0.5) * 20) + "px";
+        h.style.setProperty("--dx", `${(Math.random() - 0.5) * 140}px`);
+        h.style.setProperty("--rot", `${(Math.random() - 0.5) * 40}deg`);
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1650);
+      }
+      if (navigator.vibrate) navigator.vibrate(15);
+      localHeartFallback += 1;
+      const badge = document.getElementById("heartCountBadge");
+      badge.textContent = Math.max(Number(badge.textContent) + 1, localHeartFallback);
+      fetch("/api/heart", { method: "POST" }).then(r => r.json()).then(d => {
+        if (d.heart_count) badge.textContent = d.heart_count;
+      }).catch(() => {});
+    }
+
+    // ================= EXPORT SOUVENIR FORTUNE CARD (PNG) =================
+    async function downloadFortuneCard() {
+      if (!activeFortune) return;
+      const cv = document.createElement("canvas");
+      cv.width = 1080; cv.height = 1440;
+      const ctx = cv.getContext("2d");
+
+      // Rich Crimson-Gold background
+      const grad = ctx.createLinearGradient(0, 0, 0, 1440);
+      grad.addColorStop(0, "#881313");
+      grad.addColorStop(0.55, "#450a0a");
+      grad.addColorStop(1, "#1f0303");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1440);
+
+      // Gold border frame
+      ctx.strokeStyle = "#fde047";
+      ctx.lineWidth = 8;
+      ctx.strokeRect(38, 38, 1004, 1364);
+      ctx.strokeStyle = "rgba(253,224,71,0.45)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(56, 56, 968, 1328);
+
+      // Header text
+      ctx.fillStyle = "#fde68a";
+      ctx.font = "bold 26px Segoe UI, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("FUKANG TECHNOLOGY · FATP-PE-EMD · YEP 2027", 540, 118);
+
+      // Draw Chibi Goat
+      const img = document.getElementById("fChibiImg");
+      if (img && img.complete) {
+        const iw = 310, ih = 310 * (img.naturalHeight / Math.max(1, img.naturalWidth));
+        ctx.drawImage(img, 540 - iw / 2, 150, iw, ih);
+      }
+
+      // Code + Title
+      ctx.fillStyle = "#fde047";
+      ctx.font = "bold 28px Segoe UI, sans-serif";
+      ctx.fillText(activeFortune.code || "QUẺ LỘC 2027", 540, 520);
+      ctx.font = "900 46px Segoe UI, sans-serif";
+      ctx.fillText(activeFortune.title || "VẠN SỰ NHƯ Ý", 540, 584);
+
+      // Message box
+      ctx.fillStyle = "rgba(0,0,0,0.38)";
+      ctx.fillRect(96, 635, 888, 455);
+      ctx.strokeStyle = "rgba(253,224,71,0.45)";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(96, 635, 888, 455);
+
+      const fullMsg = (activeFortune.message || "").replace(/\{name\}/g, playerName);
+      ctx.fillStyle = "#fffbeb";
+      ctx.font = "600 32px Segoe UI, sans-serif";
+      ctx.textAlign = "left";
+      wrapCanvasText(ctx, fullMsg, 140, 705, 800, 48);
+
+      // Action & Lucky & Score
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#fef08a";
+      ctx.font = "bold 26px Segoe UI, sans-serif";
+      wrapCanvasTextCenter(ctx, activeFortune.action || "", 540, 1155, 880, 38);
+
+      ctx.fillStyle = "#fde68a";
+      ctx.font = "bold 24px Segoe UI, sans-serif";
+      ctx.fillText(activeFortune.lucky || "", 540, 1265);
+      ctx.fillText(`Thành tích: ${localDisplayTaps} lượt nhấp${myRank ? ` · Hạng #${myRank}` : ""}`, 540, 1320);
+
+      const a = document.createElement("a");
+      a.download = `Que_Loc_YEP2027_${playerName.replace(/\s+/g, "_")}.png`;
+      a.href = cv.toDataURL("image/png");
+      a.click();
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxW, lineH) {
+      const words = text.split(" ");
+      let line = "";
+      for (const w of words) {
+        const test = line + w + " ";
+        if (ctx.measureText(test).width > maxW && line) {
+          ctx.fillText(line.trim(), x, y);
+          line = w + " ";
+          y += lineH;
+        } else line = test;
+      }
+      if (line) ctx.fillText(line.trim(), x, y);
+    }
+    function wrapCanvasTextCenter(ctx, text, cx, y, maxW, lineH) {
+      const words = text.split(" ");
+      let line = "";
+      for (const w of words) {
+        const test = line + w + " ";
+        if (ctx.measureText(test).width > maxW && line) {
+          ctx.fillText(line.trim(), cx, y);
+          line = w + " ";
+          y += lineH;
+        } else line = test;
+      }
+      if (line) ctx.fillText(line.trim(), cx, y);
     }
 
     function updateStatusUI(st) {
@@ -497,7 +1103,9 @@
       } else if (st === "locked" || st === "finished") {
         const drawn = getSavedFortune();
         if (drawn) {
-          showFortuneResult(drawn);
+          if (resultFortuneArena.classList.contains("hidden")) {
+            showFortuneResult(drawn.fortune, drawn.cardIdx || 0, false);
+          }
         } else {
           tapArena.classList.add("hidden");
           resultFortuneArena.classList.add("hidden");
@@ -537,17 +1145,14 @@
       pendingBatch = 0;
       try {
         const res = await fetch("/api/tap", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
+          method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ id: pid, add: toSend })
         });
         if (res.status === 404) {
           const nm = localStorage.getItem(nameKey);
           if (nm) await doJoin(nm);
         }
-      } catch (_) {
-        pendingBatch += toSend;
-      }
+      } catch (_) { pendingBatch += toSend; }
     }, 450);
 
     setInterval(async () => {
@@ -555,10 +1160,12 @@
       try {
         const res = await fetch(`/api/state?pid=${encodeURIComponent(pid)}`);
         const s = await res.json();
-        if (s.round_id && s.round_id !== currentRoundId) {
-          currentRoundId = s.round_id;
-        }
+        if (s.round_id && s.round_id !== currentRoundId) currentRoundId = s.round_id;
         hallTotalEl.textContent = (s.total_taps || 0).toLocaleString("vi-VN");
+        if (typeof s.heart_count === "number") {
+          const hb = document.getElementById("heartCountBadge");
+          if (hb) hb.textContent = Math.max(s.heart_count, localHeartFallback);
+        }
         if (s.me) {
           myRank = s.me.rank;
           myRankEl.textContent = myRank ? `#${myRank}` : "—";
@@ -571,13 +1178,11 @@
       } catch (_) {}
     }, 900);
 
-    // ================= SOUND & PRETTY EFFECTS (PETALS + CONFETTI) =================
     function playLuckyChime() {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
+          const osc = ctx.createOscillator(), g = ctx.createGain();
           osc.type = "triangle";
           osc.frequency.setValueAtTime(f, ctx.currentTime + i * 0.09);
           g.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.09);
@@ -591,39 +1196,26 @@
     }
 
     (function initPetals() {
-      const c = document.getElementById("fxPetals");
-      const ctx = c.getContext("2d");
+      const c = document.getElementById("fxPetals"), ctx = c.getContext("2d");
       const resize = () => { c.width = window.innerWidth; c.height = window.innerHeight; };
       resize(); window.addEventListener("resize", resize);
-      const items = Array.from({ length: 28 }, (_, i) => ({
-        x: Math.random() * c.width,
-        y: Math.random() * c.height,
-        r: Math.random() * 4 + 2.5,
-        vy: Math.random() * 0.9 + 0.4,
-        vx: (Math.random() - 0.5) * 0.6,
-        rot: Math.random() * Math.PI * 2,
-        isPetal: i % 2 === 0
+      const items = Array.from({ length: 30 }, (_, i) => ({
+        x: Math.random() * c.width, y: Math.random() * c.height,
+        r: Math.random() * 4 + 2.5, vy: Math.random() * 0.9 + 0.4,
+        vx: (Math.random() - 0.5) * 0.6, rot: Math.random() * Math.PI * 2, isPetal: i % 2 === 0
       }));
       (function loop() {
         ctx.clearRect(0, 0, c.width, c.height);
         for (const p of items) {
-          p.y += p.vy;
-          p.x += p.vx + Math.sin(p.y * 0.02) * 0.35;
-          p.rot += 0.02;
+          p.y += p.vy; p.x += p.vx + Math.sin(p.y * 0.02) * 0.35; p.rot += 0.02;
           if (p.y > c.height + 12) { p.y = -12; p.x = Math.random() * c.width; }
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
           if (p.isPetal) {
-            ctx.fillStyle = "rgba(251, 182, 206, 0.55)";
-            ctx.beginPath();
-            ctx.ellipse(0, 0, p.r * 1.4, p.r * 0.8, 0, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.fillStyle = "rgba(251, 182, 206, 0.58)";
+            ctx.beginPath(); ctx.ellipse(0, 0, p.r * 1.4, p.r * 0.8, 0, 0, Math.PI * 2); ctx.fill();
           } else {
-            ctx.fillStyle = "rgba(253, 224, 71, 0.65)";
-            ctx.beginPath();
-            ctx.arc(0, 0, p.r * 0.55, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.fillStyle = "rgba(253, 224, 71, 0.7)";
+            ctx.beginPath(); ctx.arc(0, 0, p.r * 0.55, 0, Math.PI * 2); ctx.fill();
           }
           ctx.restore();
         }
@@ -636,16 +1228,12 @@
       const c = document.getElementById("fxConfetti");
       c.width = window.innerWidth; c.height = window.innerHeight;
       const cols = ["#fde047", "#f59e0b", "#fda4af", "#ffffff", "#ef4444"];
-      for (let i = 0; i < 95; i++) {
+      for (let i = 0; i < 105; i++) {
         confetti.push({
-          x: c.width / 2 + (Math.random() - 0.5) * 90,
-          y: c.height * 0.42,
-          vx: (Math.random() - 0.5) * 11,
-          vy: (Math.random() - 0.85) * 12,
-          w: Math.random() * 8 + 4,
-          h: Math.random() * 5 + 3,
-          rot: Math.random() * 360,
-          col: cols[i % cols.length]
+          x: c.width / 2 + (Math.random() - 0.5) * 90, y: c.height * 0.38,
+          vx: (Math.random() - 0.5) * 11, vy: (Math.random() - 0.85) * 12,
+          w: Math.random() * 8 + 4, h: Math.random() * 5 + 3,
+          rot: Math.random() * 360, col: cols[i % cols.length]
         });
       }
       if (!confRunning) {
