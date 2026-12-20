@@ -103,29 +103,70 @@
     }
 
     .door {
-      position: absolute; top: 0; bottom: 0; width: 50.2%;
+      position: absolute; top: 0; bottom: 0; width: 50.3%;
       background:
-        repeating-linear-gradient(135deg, rgba(254, 240, 138, 0.03) 0px, rgba(254, 240, 138, 0.03) 1px, transparent 1px, transparent 22px),
-        linear-gradient(180deg, #a61b26 0%, #7d0f18 52%, #4a050b 100%);
-      box-shadow: inset 0 0 50px rgba(32, 2, 4, 0.55);
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+        linear-gradient(90deg,
+          rgba(38, 3, 6, 0.58) 0%,
+          rgba(165, 24, 36, 0.35) 11%,
+          rgba(254, 240, 138, 0.1) 18%,
+          rgba(78, 8, 13, 0.5) 29%,
+          rgba(168, 25, 37, 0.38) 44%,
+          rgba(254, 240, 138, 0.08) 54%,
+          rgba(72, 7, 12, 0.52) 68%,
+          rgba(162, 22, 34, 0.42) 82%,
+          rgba(254, 240, 138, 0.12) 91%,
+          rgba(48, 5, 9, 0.55) 100%),
+        linear-gradient(180deg, #aa1b27 0%, #7d0f18 52%, #48050a 100%);
+      box-shadow: inset 0 0 60px rgba(26, 2, 4, 0.62);
+      transition: transform 1.25s cubic-bezier(0.25, 1, 0.32, 1), opacity 0.6s ease 0.65s;
+      overflow: hidden;
       z-index: 2;
+    }
+    .door::after {
+      content: ""; position: absolute; inset: -20%;
+      background: linear-gradient(115deg, transparent 36%, rgba(254, 240, 138, 0.14) 50%, transparent 64%);
+      animation: silkSheen 5.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes silkSheen {
+      0%, 100% { transform: translateX(-28%) translateY(-4%); opacity: 0.45; }
+      50% { transform: translateX(28%) translateY(4%); opacity: 0.95; }
     }
     .door-left {
       left: 0; transform-origin: left center;
-      border-right: 1.5px solid rgba(254, 240, 138, 0.65);
+      border-right: 1.5px solid rgba(254, 240, 138, 0.72);
     }
     .door-right {
       right: 0; transform-origin: right center;
-      border-left: 1.5px solid rgba(254, 240, 138, 0.65);
+      border-left: 1.5px solid rgba(254, 240, 138, 0.72);
     }
     .door::before {
-      content: ""; position: absolute; top: 14px; bottom: 14px; left: 12px; right: 12px;
-      border: 1px solid rgba(254, 240, 138, 0.28);
-      pointer-events: none;
+      content: ""; position: absolute; top: 14px; bottom: 14px; left: 10px; right: 10px;
+      border: 1px solid rgba(254, 240, 138, 0.32);
+      pointer-events: none; z-index: 2;
     }
-    .gate-screen.opened .door-left { transform: translateX(-102%) rotateY(22deg); }
-    .gate-screen.opened .door-right { transform: translateX(102%) rotateY(-22deg); }
+    .gate-screen.opened .door-left { transform: translateX(-100%) scaleX(0.82) rotateY(18deg); }
+    .gate-screen.opened .door-right { transform: translateX(100%) scaleX(0.82) rotateY(-18deg); }
+
+    /* Silk Valance Swags Hanging Over the 2 Doors */
+    .gate-valance {
+      position: absolute; top: 0; left: 0; width: 100%; height: 96px;
+      z-index: 4; pointer-events: none;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease 0.35s;
+    }
+    .gate-screen.opened .gate-valance {
+      transform: translateY(-105%); opacity: 0;
+    }
+    .tassel-sway {
+      transform-box: fill-box; transform-origin: top center;
+      animation: tasselSwing 3.2s ease-in-out infinite;
+    }
+    .tassel-sway.delay { animation-delay: 1.4s; }
+    @keyframes tasselSwing {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
 
     /* Center Crest & Wax Seal sitting across the 2 doors */
     .gate-center {
@@ -219,20 +260,38 @@
       border-radius: 18px; pointer-events: none; z-index: 1;
     }
 
+    /* Top Draped Crimson & Gold Silk Valance Inside the Card */
+    .card-silk-valance {
+      position: absolute; top: 0; left: 0; width: 100%; height: 84px;
+      pointer-events: none; z-index: 3;
+      filter: drop-shadow(0 6px 14px rgba(102, 11, 18, 0.22));
+    }
+
     /* Hand-drawn Floral Corners */
     .floral-corner {
-      position: absolute; width: 96px; height: 96px; pointer-events: none; z-index: 2; opacity: 0.92;
+      position: absolute; width: 96px; height: 96px; pointer-events: none; z-index: 4; opacity: 0.94;
     }
-    .fc-tl { top: 6px; left: 6px; }
-    .fc-tr { top: 6px; right: 6px; transform: scaleX(-1); }
+    .fc-tl { top: 24px; left: 6px; }
+    .fc-tr { top: 24px; right: 6px; transform: scaleX(-1); }
     .fc-br { bottom: 6px; right: 6px; transform: rotate(180deg); }
 
-    .card-content { position: relative; z-index: 5; }
+    .card-content { position: relative; z-index: 5; padding-top: 34px; }
 
     /* ================= WEDDING HERO: WATERMARK 2027 + SAVE THE DATE + ARCH PHOTO ================= */
     .wedding-hero {
-      position: relative; text-align: center; padding-top: 8px;
+      position: relative; text-align: center; padding-top: 6px;
     }
+    .invite-shell .save-kicker,
+    .invite-shell .title-layered,
+    .invite-shell .date-ribbon,
+    .invite-shell .arch-wrap {
+      opacity: 0; transform: translateY(16px) scale(0.98);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .invite-shell.visible .save-kicker { opacity: 1; transform: none; transition-delay: 0.32s; }
+    .invite-shell.visible .title-layered { opacity: 1; transform: none; transition-delay: 0.48s; }
+    .invite-shell.visible .date-ribbon { opacity: 1; transform: none; transition-delay: 0.62s; }
+    .invite-shell.visible .arch-wrap { opacity: 1; transform: none; transition-delay: 0.76s; }
     .save-kicker {
       font-size: 10px; font-weight: 800; letter-spacing: 2.8px;
       color: var(--gold-foil); text-transform: uppercase;
@@ -546,8 +605,8 @@
   <canvas id="fxBlossoms"></canvas>
   <canvas id="fxConfetti"></canvas>
 
-  <!-- Continuous 53s Music Loop from User's tet.mp4 -->
-  <video id="bgMusicPlayer" src="/media/invite_music.mp4" playsinline preload="metadata" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-99px;"></video>
+  <!-- Pure MP3 53s Music Loop (Zero Video Stream, Never Triggers Video Player) -->
+  <audio id="bgMusicPlayer" src="/media/invite_music.mp3" loop preload="auto"></audio>
 
   <!-- Minimal Floating Controls -->
   <div class="top-bar">
@@ -561,10 +620,36 @@
     </div>
   </div>
 
-  <!-- Stage 1: Wedding Gate-Fold 2 Doors -->
+  <!-- Stage 1: Wedding Gate-Fold Silk Curtains / 2 Doors -->
   <section id="gateScreen" class="gate-screen">
     <div class="door door-left"></div>
     <div class="door door-right"></div>
+
+    <!-- Draped Crimson Silk Valance + Gold Tassels on Top of the Doors -->
+    <svg class="gate-valance" viewBox="0 0 480 96" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="silkSwag" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#b91c28" />
+          <stop offset="55%" stop-color="#88131d" />
+          <stop offset="100%" stop-color="#58080f" />
+        </linearGradient>
+      </defs>
+      <path d="M0,0 L480,0 L480,44 Q420,76 360,42 Q300,74 240,36 Q180,74 120,42 Q60,76 0,44 Z" fill="url(#silkSwag)" stroke="#fde047" stroke-width="1.6" />
+      <path d="M0,26 Q60,58 120,28 Q180,58 240,22 Q300,58 360,28 Q420,58 480,26" fill="none" stroke="rgba(254,240,138,0.45)" stroke-width="1.2" />
+      <!-- Swinging Golden Silk Tassels -->
+      <g class="tassel-sway" transform="translate(120,42)">
+        <circle cx="0" cy="4" r="4" fill="#fbbf24" />
+        <line x1="-2" y1="8" x2="-3" y2="28" stroke="#fde047" stroke-width="1.8" />
+        <line x1="0" y1="8" x2="0" y2="31" stroke="#f59e0b" stroke-width="2" />
+        <line x1="2" y1="8" x2="3" y2="28" stroke="#fde047" stroke-width="1.8" />
+      </g>
+      <g class="tassel-sway delay" transform="translate(360,42)">
+        <circle cx="0" cy="4" r="4" fill="#fbbf24" />
+        <line x1="-2" y1="8" x2="-3" y2="28" stroke="#fde047" stroke-width="1.8" />
+        <line x1="0" y1="8" x2="0" y2="31" stroke="#f59e0b" stroke-width="2" />
+        <line x1="2" y1="8" x2="3" y2="28" stroke="#fde047" stroke-width="1.8" />
+      </g>
+    </svg>
 
     <div id="gateCenter" class="gate-center">
       <div class="gate-eyebrow" data-i18n="envEyebrow">FUKANG TECHNOLOGY · FATP-PE-EMD</div>
@@ -589,6 +674,31 @@
   <!-- Stage 2: Wedding-Style Ivory Card -->
   <main id="inviteShell" class="invite-shell">
     <article class="paper-card">
+      <!-- Top Draped Red & Gold Silk Valance Inside the Card -->
+      <svg class="card-silk-valance" viewBox="0 0 480 84" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="cardSwag" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#9f1d28" />
+            <stop offset="65%" stop-color="#780e17" />
+            <stop offset="100%" stop-color="#5a080f" />
+          </linearGradient>
+        </defs>
+        <path d="M0,0 L480,0 L480,34 Q400,66 320,34 Q240,60 160,34 Q80,66 0,34 Z" fill="url(#cardSwag)" stroke="#e5b84b" stroke-width="1.8" />
+        <path d="M0,20 Q80,48 160,22 Q240,46 320,22 Q400,48 480,20" fill="none" stroke="rgba(254,240,138,0.45)" stroke-width="1.1" />
+        <g class="tassel-sway" transform="translate(160,34)">
+          <circle cx="0" cy="3" r="3.5" fill="#fbbf24" />
+          <line x1="-2" y1="7" x2="-3" y2="24" stroke="#f59e0b" stroke-width="1.6" />
+          <line x1="0" y1="7" x2="0" y2="27" stroke="#d97706" stroke-width="1.8" />
+          <line x1="2" y1="7" x2="3" y2="24" stroke="#f59e0b" stroke-width="1.6" />
+        </g>
+        <g class="tassel-sway delay" transform="translate(320,34)">
+          <circle cx="0" cy="3" r="3.5" fill="#fbbf24" />
+          <line x1="-2" y1="7" x2="-3" y2="24" stroke="#f59e0b" stroke-width="1.6" />
+          <line x1="0" y1="7" x2="0" y2="27" stroke="#d97706" stroke-width="1.8" />
+          <line x1="2" y1="7" x2="3" y2="24" stroke="#f59e0b" stroke-width="1.6" />
+        </g>
+      </svg>
+
       <!-- Drawn Floral Corners (Hoa Mai & Hoa Đào) -->
       <svg class="floral-corner fc-tl" viewBox="0 0 120 120" aria-hidden="true">
         <path d="M8 92 Q26 42 86 14" stroke="#b45309" stroke-width="1.8" fill="none" opacity="0.7" />
@@ -1146,49 +1256,40 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // ================= CONTINUOUS 53.0s MUSIC LOOP =================
-    const MUSIC_CUT_SEC = 53.0;
+    // ================= PURE MP3 53s SEAMLESS MUSIC LOOP (STARTS ON DOORS!) =================
     const player = document.getElementById("bgMusicPlayer");
     let isPlaying = false;
-    let musicGuard = null;
-
-    function enforceMusicLoop() {
-      if (!isPlaying) return;
-      if (player.currentTime >= MUSIC_CUT_SEC || player.ended) {
-        player.currentTime = 0;
-        if (player.paused) player.play().catch(() => {});
-      }
-    }
-
-    player.addEventListener("timeupdate", enforceMusicLoop);
-    player.addEventListener("ended", () => {
-      if (isPlaying) {
-        player.currentTime = 0;
-        player.play().catch(() => {});
-      }
-    });
+    let userPaused = false;
 
     function playMusic() {
+      if (userPaused) return;
       player.volume = 0.85;
-      if (player.currentTime >= MUSIC_CUT_SEC) player.currentTime = 0;
       const p = player.play();
       if (p && typeof p.then === "function") {
         p.then(() => {
           isPlaying = true;
           document.getElementById("musicBtn").classList.add("playing");
           document.getElementById("musicLabel").textContent = I18N[currentLang].musicOn;
-          if (!musicGuard) musicGuard = setInterval(enforceMusicLoop, 120);
         }).catch(() => {});
       }
     }
 
     function pauseMusic() {
+      userPaused = true;
       player.pause();
       isPlaying = false;
-      if (musicGuard) { clearInterval(musicGuard); musicGuard = null; }
       document.getElementById("musicBtn").classList.remove("playing");
       document.getElementById("musicLabel").textContent = I18N[currentLang].musicOff;
     }
+
+    // Attempt autoplay right on the closed silk doors; on strict mobile browsers, unlock on very first touch anywhere!
+    function unlockOnFirstTouch(e) {
+      if (e && e.target && e.target.closest("#musicBtn")) return;
+      if (!isPlaying && !userPaused) playMusic();
+    }
+    window.addEventListener("load", () => playMusic());
+    document.addEventListener("pointerdown", unlockOnFirstTouch, { passive: true });
+    document.addEventListener("touchstart", unlockOnFirstTouch, { passive: true });
 
     // ================= HOA MAI VÀNG & HOA ĐÀO HỒNG RƠI =================
     (function initHoaMaiHoaDao() {
@@ -1350,7 +1451,14 @@
 
     document.getElementById("btnVi").addEventListener("click", () => applyLanguage("vi", true));
     document.getElementById("btnCn").addEventListener("click", () => applyLanguage("zh", true));
-    document.getElementById("musicBtn").addEventListener("click", () => isPlaying ? pauseMusic() : playMusic());
+    document.getElementById("musicBtn").addEventListener("click", () => {
+      if (isPlaying) {
+        pauseMusic();
+      } else {
+        userPaused = false;
+        playMusic();
+      }
+    });
 
     document.getElementById("galPrev").addEventListener("click", (e) => {
       e.stopPropagation();
