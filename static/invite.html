@@ -1085,16 +1085,10 @@
 
         <div class="map-row">
           <a class="btn-pill primary" href="https://www.google.com/maps/search/?api=1&query=21.236320,106.111668" target="_blank" rel="noopener" data-i18n="btnGoogle">Mở Google Maps</a>
-          <a class="btn-pill" href="https://maps.apple.com/place?address=P.%20N%E1%BA%BFnh,%20B%E1%BA%AFc%20Ninh,%20Vi%E1%BB%87t%20Nam&coordinate=21.236320,106.111668&name=Nh%C3%A0%20H%C3%A0ng%20H%C6%B0%C6%A1ng%20Qu%C3%AA&place-id=I9B545CF23205C5E&map=explore" target="_blank" rel="noopener" data-i18n="btnApple">Mở Apple Maps</a>
         </div>
-        <div class="venue-sub-actions">
-          <button id="copyAddrBtn" class="copy-link" type="button" data-i18n="copyAddr">
-            Sao chép địa chỉ Nhà Hàng Hương Quê
-          </button>
-          <button id="saveCalBtn" class="copy-link" type="button" data-i18n="saveCal">
-            📅 Lưu vào Lịch (.ics)
-          </button>
-        </div>
+        <button id="copyAddrBtn" class="copy-link" type="button" data-i18n="copyAddr">
+          Sao chép địa chỉ Nhà Hàng Hương Quê
+        </button>
       </section>
 
       <svg class="silk-divider reveal" viewBox="0 0 180 26" aria-hidden="true">
@@ -1296,10 +1290,7 @@
         cdSecs: "Giây",
         cdDone: "Ngày hội lớn đã điểm — Hẹn gặp bạn tại bữa tiệc!",
         btnGoogle: "Mở Google Maps",
-        btnApple: "Mở Apple Maps",
         copyAddr: "Sao chép địa chỉ Nhà Hàng Hương Quê",
-        saveCal: "📅 Lưu vào Lịch (.ics)",
-        calToast: "Đã tải tệp lịch hẹn 03.01.2027!",
         copyToast: "Đã sao chép địa chỉ quán",
         progKicker: "CHƯƠNG TRÌNH NGÀY HỘI",
         progHeading: "Hành Trình Tiệc Tất Niên",
@@ -1372,10 +1363,7 @@
         cdSecs: "秒",
         cdDone: "盛典时刻已到 — 期待与您在现场欢聚！",
         btnGoogle: "打开 Google 地图",
-        btnApple: "打开 Apple 地图",
         copyAddr: "复制餐厅地址：Nhà Hàng Hương Quê",
-        saveCal: "📅 添加到日历 (.ics)",
-        calToast: "已下载 2027.01.03 日历提醒！",
         copyToast: "已复制餐厅地址",
         progKicker: "盛典流程",
         progHeading: "精彩环节抢先看",
@@ -1752,34 +1740,6 @@
     document.getElementById("copyAddrBtn").addEventListener("click", async () => {
       await copyTextSafely("Nhà Hàng Hương Quê, P. Nếnh, Bắc Ninh, Việt Nam");
       showToast(I18N[currentLang].copyToast);
-    });
-
-    document.getElementById("saveCalBtn").addEventListener("click", () => {
-      const ics = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//FATP-PE-EMD//YEP2027//VI",
-        "BEGIN:VEVENT",
-        "UID:yep-2027-fatp-pe-emd@fukang",
-        "DTSTAMP:20261220T000000Z",
-        "DTSTART:20270103T020000Z",
-        "DTEND:20270103T063000Z",
-        "SUMMARY:Year End Party 2027 - FATP-PE-EMD",
-        "LOCATION:Nha Hang Huong Que, P. Nenh, Bac Ninh, Viet Nam",
-        "DESCRIPTION:Tiec Tat Nien FATP-PE-EMD 2027 - Dua De QR, 3 Tro Choi & 3 Man Boc Thuong.",
-        "END:VEVENT",
-        "END:VCALENDAR"
-      ].join("\r\n");
-      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "YEP_2027_FATP_PE_EMD.ics";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast(I18N[currentLang].calToast);
     });
 
     let wishAttend = "yes";
