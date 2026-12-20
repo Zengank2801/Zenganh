@@ -1884,14 +1884,25 @@
       }
     });
 
-    fetch("/api/wishes").then((r) => r.json()).then((d) => {
-      if (d && Array.isArray(d.wishes)) {
-        wishesCache = d.wishes;
-        wishIdx = 0;
-        renderWishes(false);
-        startWishAuto();
-      }
-    }).catch(() => {});
+    async function syncWishes(initial = false) {
+      if (!initial && document.hidden) return;
+      try {
+        const res = await fetch("/api/wishes", { cache: "no-store" });
+        const d = await res.json();
+        if (!d || !Array.isArray(d.wishes)) return;
+        const prevTop = wishesCache[0] ? wishesCache[0].id : "";
+        const nextTop = d.wishes[0] ? d.wishes[0].id : "";
+        if (initial || d.wishes.length !== wishesCache.length || nextTop !== prevTop) {
+          wishesCache = d.wishes;
+          if (initial || nextTop !== prevTop) wishIdx = 0;
+          renderWishes(!initial && nextTop !== prevTop);
+          if (initial) startWishAuto();
+        }
+      } catch (_) {}
+    }
+
+    syncWishes(true);
+    setInterval(() => syncWishes(false), 12000);
 
     document.getElementById("heartBtn").addEventListener("click", async (e) => {
       heartCount += 1;

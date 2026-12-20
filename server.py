@@ -23,6 +23,35 @@ BASE_DIR = pathlib.Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
 MEDIA_DIR = BASE_DIR / "media"
 CONFIG_PATH = BASE_DIR / "config.json"
+WISHES_PATH = BASE_DIR / "wishes.json"
+
+
+DEFAULT_WISHES = [
+    {"id": "seed_1", "name": "Ban Tổ Chức YEP", "attend": "yes", "text": "Hẹn gặp đại gia đình FATP-PE-EMD đúng 09:00 sáng 03/01/2027 tại Hương Quê!", "ts": 1},
+    {"id": "seed_2", "name": "Team FATP-PE-EMD", "attend": "yes", "text": "Chúc toàn thể anh chị em năm 2027 thật nhiều sức khỏe, bứt phá và trúng Giải Đặc Biệt!", "ts": 2},
+]
+
+
+def load_wishes() -> list[dict]:
+    if WISHES_PATH.exists():
+        try:
+            with open(WISHES_PATH, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if isinstance(data, list) and data:
+                return data[-200:]
+        except Exception:
+            pass
+    return [dict(item) for item in DEFAULT_WISHES]
+
+
+def save_wishes(wishes: list[dict]) -> None:
+    try:
+        tmp = WISHES_PATH.with_suffix(".tmp")
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(wishes[-200:], f, ensure_ascii=False, indent=2)
+        os.replace(tmp, WISHES_PATH)
+    except Exception:
+        pass
 
 
 def load_config() -> dict:
@@ -56,10 +85,7 @@ class GameState:
         self.race_status = "waiting"  # waiting | countdown | running | locked | finished
         self.round_id = 1
         self.heart_count = 0
-        self.wishes: list[dict] = [
-            {"id": "seed_1", "name": "Ban Tổ Chức YEP", "attend": "yes", "text": "Hẹn gặp đại gia đình FATP-PE-EMD đúng 09:00 sáng 03/01/2027 tại Hương Quê!", "ts": 1},
-            {"id": "seed_2", "name": "Team FATP-PE-EMD", "attend": "yes", "text": "Chúc toàn thể anh chị em năm 2027 thật nhiều sức khỏe, bứt phá và trúng Giải Đặc Biệt!", "ts": 2},
-        ]
+        self.wishes: list[dict] = load_wishes()
         self.players: dict[str, dict] = {}
         self.total_taps = 0
         self.scene_index = 0
@@ -286,7 +312,7 @@ class WishesHandler(tornado.web.RequestHandler):
     def get(self):
         self.set_header("Content-Type", "application/json; charset=utf-8")
         self.set_header("Cache-Control", "no-store")
-        self.write(json.dumps({"ok": True, "wishes": list(reversed(STATE.wishes[-30:]))}, ensure_ascii=False))
+        self.write(json.dumps({"ok": True, "wishes": list(reversed(STATE.wishes[-200:]))}, ensure_ascii=False))
 
     def post(self):
         data = json.loads(self.request.body or "{}")
@@ -305,10 +331,11 @@ class WishesHandler(tornado.web.RequestHandler):
             "ts": int(time.time()),
         }
         STATE.wishes.append(entry)
-        if len(STATE.wishes) > 60:
-            STATE.wishes = STATE.wishes[-60:]
+        if len(STATE.wishes) > 200:
+            STATE.wishes = STATE.wishes[-200:]
+        save_wishes(STATE.wishes)
         self.set_header("Content-Type", "application/json; charset=utf-8")
-        self.write(json.dumps({"ok": True, "wish": entry, "wishes": list(reversed(STATE.wishes[-30:]))}, ensure_ascii=False))
+        self.write(json.dumps({"ok": True, "wish": entry, "wishes": list(reversed(STATE.wishes[-200:]))}, ensure_ascii=False))
 
 
 class RaceActionHandler(tornado.web.RequestHandler):
