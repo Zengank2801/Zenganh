@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Thiệp Mời Year End Party 2027 · FATP-PE-EMD</title>
+  <meta name="description" content="Trân trọng kính mời đại gia đình FATP-PE-EMD tham dự Year End Party 2027 lúc 09:00 sáng ngày 03/01/2027 tại Nhà Hàng Hương Quê, P. Nếnh, Bắc Ninh." />
+  <meta property="og:title" content="Thiệp Mời Year End Party 2027 · FATP-PE-EMD" />
+  <meta property="og:description" content="09:00 Sáng · 03/01/2027 · Nhà Hàng Hương Quê · 3 Trò Chơi & 3 Màn Bốc Thưởng May Mắn" />
+  <meta property="og:image" content="/media/invite_3.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --crimson-deep: #4e070e;
+      --crimson-main: #88131d;
+      --crimson-bright: #a61b26;
+      --ivory: #fffdf8;
+      --ivory-warm: #fbf3e4;
+      --ink-dark: #381216;
+      --ink-muted: #6e3b3f;
+      --gold-foil: #c58b28;
+      --gold-light: #fef08a;
+      --gold-line: rgba(197, 139, 40, 0.36);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100dvh;
+      font-family: "Be Vietnam Pro", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: radial-gradient(ellipse at top, #941722 0%, #5e0c14 48%, #340509 100%);
+      color: var(--ink-dark);
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+
+    #fxBlossoms, #fxConfetti {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      pointer-events: none;
+    }
+    #fxBlossoms { z-index: 45; }
+    #fxConfetti { z-index: 120; }
+
+    /* Minimal Top Bar: Music + VN | CN */
+    .top-bar {
+      position: fixed; top: 12px; left: 0; right: 0; z-index: 95;
+      max-width: 480px; margin: 0 auto; padding: 0 14px;
+      display: flex; justify-content: space-between; align-items: center;
+      pointer-events: none;
+    }
+    .glass-pill {
+      pointer-events: auto;
+      background: rgba(58, 7, 12, 0.78);
+      border: 1px solid rgba(254, 240, 138, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    }
+    .music-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 12px; color: #fef9c3;
+      font-size: 11.5px; font-weight: 700; cursor: pointer;
+      font-family: inherit; transition: transform 0.15s ease;
+    }
+    .music-pill:active { transform: scale(0.95); }
+    .music-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
+    .music-bars i {
+      display: block; width: 2.5px; height: 4px; border-radius: 2px;
+      background: #fde047;
+    }
+    .music-pill.playing .music-bars i { animation: eqBar 0.72s ease-in-out infinite alternate; }
+    .music-pill.playing .music-bars i:nth-child(2) { animation-delay: 0.22s; }
+    .music-pill.playing .music-bars i:nth-child(3) { animation-delay: 0.44s; }
+    @keyframes eqBar { 0% { height: 3px; } 100% { height: 11px; } }
+
+    .lang-pill { display: inline-flex; padding: 3px; gap: 2px; }
+    .lang-btn {
+      border: none; background: transparent;
+      color: rgba(255, 251, 235, 0.8);
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.6px;
+      padding: 5px 11px; border-radius: 999px; cursor: pointer;
+      font-family: inherit; transition: all 0.22s ease;
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
+      color: #450a0a;
+    }
+
+    /* ================= STAGE 1: WEDDING GATE-FOLD 2 DOORS ================= */
+    .gate-screen {
+      position: fixed; inset: 0; z-index: 60;
+      display: flex; align-items: center; justify-content: center;
+      perspective: 1400px;
+      overflow: hidden;
+      transition: visibility 0s linear 0.95s, opacity 0.45s ease 0.55s;
+    }
+    .gate-screen.opened {
+      opacity: 0; visibility: hidden; pointer-events: none;
+    }
+
+    .door {
+      position: absolute; top: 0; bottom: 0; width: 50.2%;
+      background:
+        repeating-linear-gradient(135deg, rgba(254, 240, 138, 0.03) 0px, rgba(254, 240, 138, 0.03) 1px, transparent 1px, transparent 22px),
+        linear-gradient(180deg, #a61b26 0%, #7d0f18 52%, #4a050b 100%);
+      box-shadow: inset 0 0 50px rgba(32, 2, 4, 0.55);
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+    }
+    .door-left {
+      left: 0; transform-origin: left center;
+      border-right: 1.5px solid rgba(254, 240, 138, 0.65);
+    }
+    .door-right {
+      right: 0; transform-origin: right center;
+      border-left: 1.5px solid rgba(254, 240, 138, 0.65);
+    }
+    .door::before {
+      content: ""; position: absolute; top: 14px; bottom: 14px; left: 12px; right: 12px;
+      border: 1px solid rgba(254, 240, 138, 0.28);
+      pointer-events: none;
+    }
+    .gate-screen.opened .door-left { transform: translateX(-102%) rotateY(22deg); }
+    .gate-screen.opened .door-right { transform: translateX(102%) rotateY(-22deg); }
+
+    /* Center Crest & Wax Seal sitting across the 2 doors */
+    .gate-center {
+      position: relative; z-index: 5;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 0 22px; max-width: 360px;
+      transition: opacity 0.4s ease, transform 0.45s ease;
+      cursor: pointer;
+    }
+    .gate-screen.opened .gate-center {
+      opacity: 0; transform: scale(1.1);
+    }
+    .gate-eyebrow {
+      font-size: 10.5px; font-weight: 800; letter-spacing: 2.6px;
+      color: #fef08a; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .gate-heading {
+      font-size: 24px; font-weight: 800; color: #fffbeb;
+      letter-spacing: 0.4px; margin: 0 0 6px;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+    }
+    .gate-guest {
+      font-size: 13.5px; font-weight: 500; color: rgba(255, 251, 235, 0.9);
+      margin-bottom: 24px; min-height: 22px;
+    }
+    .gate-guest strong { color: #fde047; font-weight: 700; }
+
+    .seal-ring {
+      position: relative; width: 122px; height: 122px;
+      display: flex; align-items: center; justify-content: center;
+      animation: gentleFloat 3.4s ease-in-out infinite;
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .seal-orbit {
+      position: absolute; inset: 0; border-radius: 50%;
+      border: 1.5px dashed rgba(254, 240, 138, 0.68);
+      animation: spinSlow 18s linear infinite;
+    }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+    .wax-seal {
+      position: relative; width: 96px; height: 96px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #fef9c3, #fbbf24 55%, #b45309 100%);
+      border: 3px solid #fffbeb;
+      color: #450a0a; font-weight: 800;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 28px rgba(253, 224, 71, 0.55);
+    }
+    .wax-seal b { font-size: 22px; line-height: 1; font-weight: 800; }
+    .wax-seal span { font-size: 9.5px; letter-spacing: 1.2px; margin-top: 3px; font-weight: 800; }
+
+    .gate-cta {
+      margin-top: 24px; padding: 12px 26px; border-radius: 999px;
+      border: 1.5px solid #fef9c3;
+      background: linear-gradient(135deg, #fef08a 0%, #fbbf24 55%, #eab308 100%);
+      color: #450a0a; font-size: 13px; font-weight: 800; letter-spacing: 0.5px;
+      box-shadow: 0 10px 26px rgba(234, 179, 8, 0.42);
+      cursor: pointer; font-family: inherit;
+    }
+    .gate-cta:active { transform: scale(0.96); }
+    .gate-subdate {
+      margin-top: 12px; font-size: 11.5px; font-weight: 600;
+      color: rgba(255, 251, 235, 0.78); letter-spacing: 0.8px;
+    }
+
+    /* ================= STAGE 2: WEDDING-STYLE IVORY CARD ================= */
+    .invite-shell {
+      position: relative; z-index: 8;
+      width: 100%; max-width: 470px; margin: 0 auto;
+      padding: 62px 14px 44px;
+      opacity: 0; transform: translateY(14px);
+      transition: opacity 0.8s ease 0.25s, transform 0.8s ease 0.25s;
+    }
+    .invite-shell.visible { opacity: 1; transform: translateY(0); }
+
+    .paper-card {
+      position: relative; overflow: hidden;
+      border-radius: 26px;
+      background: radial-gradient(circle at 50% 0%, #ffffff 0%, var(--ivory) 55%, var(--ivory-warm) 100%);
+      color: var(--ink-dark);
+      border: 1.5px solid rgba(226, 179, 84, 0.8);
+      padding: 26px 20px 28px;
+      box-shadow: 0 28px 65px rgba(20, 2, 4, 0.55), inset 0 0 0 8px rgba(251, 243, 228, 0.65);
+    }
+    .paper-card::before {
+      content: ""; position: absolute; inset: 11px;
+      border: 1px solid rgba(197, 139, 40, 0.38);
+      border-radius: 18px; pointer-events: none; z-index: 1;
+    }
+
+    /* Hand-drawn Floral Corners */
+    .floral-corner {
+      position: absolute; width: 96px; height: 96px; pointer-events: none; z-index: 2; opacity: 0.92;
+    }
+    .fc-tl { top: 6px; left: 6px; }
+    .fc-tr { top: 6px; right: 6px; transform: scaleX(-1); }
+    .fc-br { bottom: 6px; right: 6px; transform: rotate(180deg); }
+
+    .card-content { position: relative; z-index: 5; }
+
+    /* ================= WEDDING HERO: WATERMARK 2027 + SAVE THE DATE + ARCH PHOTO ================= */
+    .wedding-hero {
+      position: relative; text-align: center; padding-top: 8px;
+    }
+    .save-kicker {
+      font-size: 10px; font-weight: 800; letter-spacing: 2.8px;
+      color: var(--gold-foil); text-transform: uppercase;
+    }
+    .title-layered {
+      position: relative; margin: 10px 0 8px; padding: 6px 0;
+    }
+    .watermark-year {
+      position: absolute; left: 50%; top: 50%;
+      transform: translate(-50%, -52%);
+      font-size: 74px; font-weight: 800; letter-spacing: 4px;
+      color: rgba(197, 139, 40, 0.14);
+      line-height: 1; pointer-events: none; user-select: none;
+    }
+    .hero-title {
+      position: relative; z-index: 1; margin: 0;
+      font-size: clamp(27px, 7.4vw, 34px); font-weight: 800; line-height: 1.12;
+      color: var(--crimson-main); letter-spacing: 0.4px;
+    }
+    .hero-sub {
+      position: relative; z-index: 1; margin-top: 4px;
+      font-size: 12px; font-weight: 700; letter-spacing: 1.4px;
+      color: var(--ink-muted); text-transform: uppercase;
+    }
+
+    /* Wedding Date Ribbon */
+    .date-ribbon {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin: 14px auto 18px; padding: 8px 10px;
+      border-top: 1px solid rgba(197, 139, 40, 0.45);
+      border-bottom: 1px solid rgba(197, 139, 40, 0.45);
+      font-size: 12px; font-weight: 700; color: var(--crimson-main);
+      letter-spacing: 0.6px;
+    }
+    .date-ribbon span.sep { color: var(--gold-foil); opacity: 0.85; }
+    .date-ribbon b { font-size: 14px; font-weight: 800; }
+
+    /* Arch Cover Photo (Like Wedding Cover Portrait!) */
+    .arch-wrap {
+      position: relative; max-width: 344px; margin: 0 auto 18px;
+      padding: 7px;
+      background: #fff;
+      border: 1.5px solid rgba(197, 139, 40, 0.58);
+      border-radius: 170px 170px 20px 20px;
+      box-shadow: 0 16px 36px rgba(88, 10, 16, 0.16);
+    }
+    .arch-inner {
+      position: relative; overflow: hidden;
+      border-radius: 162px 162px 14px 14px;
+      background: var(--ivory-warm);
+    }
+    .arch-inner img {
+      width: 100%; height: auto; display: block;
+    }
+    .arch-mascot-tag {
+      position: absolute; bottom: -14px; right: -8px; z-index: 6;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: var(--ivory); border: 1.5px solid rgba(197, 139, 40, 0.7);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 16px rgba(88, 10, 16, 0.18);
+    }
+    .arch-mascot-tag img { width: 46px; height: 46px; object-fit: contain; }
+
+    /* Typewriter Letter */
+    .letter-stage {
+      margin: 12px auto 0; padding: 15px 12px;
+      border-top: 1px solid var(--gold-line);
+      border-bottom: 1px solid var(--gold-line);
+      background: rgba(255, 255, 255, 0.56);
+      text-align: center; cursor: pointer;
+    }
+    .letter-salutation {
+      font-size: 16px; font-weight: 700;
+      color: var(--crimson-main); margin-bottom: 7px; min-height: 24px;
+    }
+    .letter-body {
+      font-size: 13.5px; line-height: 1.75; color: var(--ink-dark);
+      margin: 0; min-height: 76px;
+    }
+    .type-cursor {
+      display: inline-block; width: 2px; height: 1em;
+      background: var(--crimson-main); vertical-align: -2px; margin-left: 2px;
+      animation: blinkCursor 0.8s steps(2) infinite;
+    }
+    @keyframes blinkCursor { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    .letter-skip-hint {
+      margin-top: 7px; font-size: 10.5px; color: var(--gold-foil);
+      font-weight: 600; min-height: 14px; transition: opacity 0.3s ease;
+    }
+
+    /* Divider */
+    .ornament-divider {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      margin: 24px 0 18px;
+    }
+    .ornament-divider::before, .ornament-divider::after {
+      content: ""; flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(197, 139, 40, 0.55), transparent);
+    }
+    .ornament-divider span { font-size: 12px; color: var(--gold-foil); letter-spacing: 3px; }
+
+    .reveal {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    .sec-title {
+      text-align: center; margin: 0 0 14px;
+      font-size: 20px; font-weight: 800; color: var(--crimson-main);
+      letter-spacing: -0.2px;
+    }
+
+    /* Countdown */
+    .cd-row {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      margin-bottom: 18px;
+    }
+    .cd-cell {
+      text-align: center; padding: 10px 4px; border-radius: 14px;
+      background: #fff; border: 1px solid rgba(197, 139, 40, 0.34);
+      box-shadow: 0 4px 14px rgba(136, 19, 29, 0.06);
+    }
+    .cd-val {
+      font-size: 24px; font-weight: 800; color: var(--crimson-main);
+      line-height: 1.05; font-variant-numeric: tabular-nums;
+    }
+    .cd-unit {
+      font-size: 10.5px; font-weight: 700; color: var(--ink-muted);
+      margin-top: 4px; text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    .cd-done {
+      display: none; text-align: center; font-weight: 700; font-size: 14px;
+      color: var(--crimson-main); margin-bottom: 14px;
+    }
+
+    /* Location & Time */
+    .meta-stack { text-align: center; display: flex; flex-direction: column; gap: 13px; }
+    .meta-kicker {
+      font-size: 10.5px; font-weight: 800; letter-spacing: 1.8px;
+      color: var(--gold-foil); text-transform: uppercase;
+    }
+    .meta-main {
+      font-size: 18px; font-weight: 800; color: var(--ink-dark); margin-top: 3px;
+    }
+    .meta-sub { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; line-height: 1.45; }
+
+    .map-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 16px; }
+    .btn-map {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 11px 8px; border-radius: 999px; text-decoration: none;
+      font-size: 12.5px; font-weight: 700; transition: transform 0.15s ease;
+    }
+    .btn-map:active { transform: scale(0.96); }
+    .btn-gg {
+      background: linear-gradient(135deg, #9f1d28, #6b0f17);
+      color: #fffbeb; box-shadow: 0 6px 18px rgba(136, 19, 29, 0.25);
+    }
+    .btn-am {
+      background: #fff; border: 1px solid rgba(136, 19, 29, 0.35); color: var(--crimson-main);
+    }
+    .copy-link {
+      display: block; width: 100%; margin-top: 10px; padding: 6px;
+      background: transparent; border: none; color: var(--ink-muted);
+      font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
+      text-decoration: underline dotted rgba(136, 19, 29, 0.35);
+    }
+
+    /* Editorial Roman-Numeral Program */
+    .editorial-timeline {
+      position: relative; padding-left: 34px;
+      display: flex; flex-direction: column; gap: 18px; margin-top: 6px;
+    }
+    .editorial-timeline::before {
+      content: ""; position: absolute; left: 13px; top: 8px; bottom: 8px; width: 1px;
+      background: linear-gradient(180deg, rgba(197, 139, 40, 0.2), rgba(197, 139, 40, 0.7), rgba(197, 139, 40, 0.2));
+    }
+    .et-item {
+      position: relative; padding-bottom: 14px;
+      border-bottom: 1px dashed rgba(197, 139, 40, 0.24);
+    }
+    .et-item:last-child { padding-bottom: 0; border-bottom: none; }
+    .et-num {
+      position: absolute; left: -34px; top: 0;
+      width: 27px; height: 27px; border-radius: 50%;
+      background: var(--ivory); border: 1px solid var(--gold-foil);
+      color: var(--crimson-main); font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 8px rgba(136, 19, 29, 0.08);
+    }
+    .et-title { font-size: 15px; font-weight: 700; color: var(--crimson-main); line-height: 1.35; }
+    .et-desc { margin: 4px 0 0; font-size: 12.8px; line-height: 1.6; color: var(--ink-muted); }
+    .et-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .et-tag {
+      font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+      background: #fff; border: 1px solid rgba(197, 139, 40, 0.45); color: var(--ink-dark);
+    }
+
+    /* ================= CURATED 3-PHOTO GALLERY BELOW ================= */
+    .album-lead {
+      text-align: center; font-size: 12.5px; color: var(--ink-muted);
+      margin: -6px 0 16px; line-height: 1.5;
+    }
+    .gallery-stage {
+      position: relative; background: #fff; padding: 8px 8px 14px;
+      border-radius: 18px; border: 1px solid rgba(197, 139, 40, 0.48);
+      box-shadow: 0 14px 36px rgba(88, 10, 16, 0.14); touch-action: pan-y;
+    }
+    .gallery-img-box {
+      position: relative; width: 100%; border-radius: 12px; overflow: hidden;
+      cursor: zoom-in; background: var(--ivory-warm);
+    }
+    .gallery-img-box img {
+      width: 100%; height: auto; display: block; transition: opacity 0.35s ease;
+    }
+    .gal-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      background: rgba(56, 18, 22, 0.56); color: #fff;
+      font-size: 18px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; backdrop-filter: blur(6px);
+    }
+    .gal-prev { left: 8px; }
+    .gal-next { right: 8px; }
+    .gal-caption { text-align: center; padding: 12px 8px 2px; }
+    .gal-caption h4 { margin: 0; font-size: 16px; font-weight: 800; color: var(--crimson-main); }
+    .gal-caption p { margin: 4px 0 0; font-size: 12.2px; color: var(--ink-muted); line-height: 1.5; }
+
+    .thumb-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px;
+      margin-top: 12px; max-width: 300px; margin-left: auto; margin-right: auto;
+    }
+    .thumb-item {
+      padding: 3px; border-radius: 10px; border: 1.5px solid transparent;
+      background: #fff; cursor: pointer; opacity: 0.62;
+      transition: all 0.25s ease; overflow: hidden;
+    }
+    .thumb-item.active {
+      opacity: 1; border-color: var(--crimson-main);
+      box-shadow: 0 4px 12px rgba(136, 19, 29, 0.22); transform: translateY(-2px);
+    }
+    .thumb-item img {
+      width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 7px; display: block;
+    }
+
+    /* Heart & Footer */
+    .heart-bar {
+      margin-top: 18px; padding: 13px 14px; border-radius: 16px;
+      background: rgba(136, 19, 29, 0.055); border: 1px solid rgba(197, 139, 40, 0.34);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .heart-txt { font-size: 12px; color: var(--ink-muted); line-height: 1.4; }
+    .heart-txt strong { display: block; color: var(--crimson-main); font-size: 13.5px; }
+    .heart-cta {
+      flex-shrink: 0; padding: 9px 15px; border-radius: 999px; border: none;
+      background: linear-gradient(135deg, #be123c, #88131d);
+      color: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+      box-shadow: 0 6px 16px rgba(136, 19, 29, 0.28);
+    }
+    .heart-cta:active { transform: scale(0.93); }
+
+    .sign-footer {
+      text-align: center; padding: 20px 8px 2px;
+      font-size: 12.5px; color: var(--ink-muted); line-height: 1.65;
+    }
+    .sign-footer img { width: 52px; height: 52px; object-fit: contain; margin-bottom: 4px; }
+    .sign-footer strong { font-size: 14.5px; font-weight: 700; color: var(--crimson-main); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 150;
+      background: rgba(18, 2, 4, 0.94); backdrop-filter: blur(10px);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      padding: 18px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 100%; max-height: 75dvh; border-radius: 14px;
+      border: 1.5px solid #fef08a; object-fit: contain;
+    }
+    .lb-text { text-align: center; margin-top: 12px; max-width: 440px; }
+    .lb-text h4 { margin: 0; color: #fde047; font-size: 16px; }
+    .lb-text p { margin: 5px 0 0; color: #fffbeb; font-size: 13px; line-height: 1.45; }
+    .lb-close {
+      position: fixed; top: 14px; right: 14px; width: 38px; height: 38px;
+      border-radius: 50%; border: 1px solid rgba(254, 240, 138, 0.65);
+      background: rgba(40, 4, 8, 0.85); color: #fff; font-size: 18px; cursor: pointer;
+    }
+
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(18px);
+      z-index: 160; padding: 9px 16px; border-radius: 999px;
+      background: #450a0a; border: 1px solid #fde047;
+      color: #fef9c3; font-size: 12.5px; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .float-heart {
+      position: fixed; z-index: 140; pointer-events: none;
+      font-size: 20px; animation: floatHeartUp 1.3s ease-out forwards;
+    }
+    @keyframes floatHeartUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-120px) scale(1.4); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fxBlossoms"></canvas>
+  <canvas id="fxConfetti"></canvas>
+
+  <!-- Continuous 53s Music Loop from User's tet.mp4 -->
+  <video id="bgMusicPlayer" src="/media/invite_music.mp4" playsinline preload="metadata" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-99px;"></video>
+
+  <!-- Minimal Floating Controls -->
+  <div class="top-bar">
+    <button id="musicBtn" class="glass-pill music-pill" type="button">
+      <span class="music-bars"><i></i><i></i><i></i></span>
+      <span id="musicLabel" data-i18n="musicOff">Nhạc Tết</span>
+    </button>
+    <div class="glass-pill lang-pill" role="group" aria-label="Language">
+      <button id="btnVi" class="lang-btn active" type="button">VN</button>
+      <button id="btnCn" class="lang-btn" type="button">CN</button>
+    </div>
+  </div>
+
+  <!-- Stage 1: Wedding Gate-Fold 2 Doors -->
+  <section id="gateScreen" class="gate-screen">
+    <div class="door door-left"></div>
+    <div class="door door-right"></div>
+
+    <div id="gateCenter" class="gate-center">
+      <div class="gate-eyebrow" data-i18n="envEyebrow">FUKANG TECHNOLOGY · FATP-PE-EMD</div>
+      <h2 class="gate-heading" data-i18n="gateHeading">Thiệp Mời Tiệc Tất Niên</h2>
+      <div id="gateGuest" class="gate-guest"></div>
+
+      <div class="seal-ring">
+        <div class="seal-orbit"></div>
+        <div class="wax-seal">
+          <b>2027</b>
+          <span data-i18n="sealTag">MỞ THIỆP</span>
+        </div>
+      </div>
+
+      <button id="openBtn" class="gate-cta" type="button" data-i18n="openBtn">
+        CHẠM ĐỂ MỞ CỬA THIỆP ✨
+      </button>
+      <div class="gate-subdate" data-i18n="envDateHint">09:00 · 03/01/2027 · Nhà Hàng Hương Quê</div>
+    </div>
+  </section>
+
+  <!-- Stage 2: Wedding-Style Ivory Card -->
+  <main id="inviteShell" class="invite-shell">
+    <article class="paper-card">
+      <!-- Drawn Floral Corners (Hoa Mai & Hoa Đào) -->
+      <svg class="floral-corner fc-tl" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M8 92 Q26 42 86 14" stroke="#b45309" stroke-width="1.8" fill="none" opacity="0.7" />
+        <g transform="translate(34,42)">
+          <circle cx="0" cy="-7" r="5.5" fill="#fda4af" /><circle cx="6.5" cy="-2" r="5.5" fill="#fda4af" />
+          <circle cx="4" cy="5.5" r="5.5" fill="#fda4af" /><circle cx="-4" cy="5.5" r="5.5" fill="#fda4af" />
+          <circle cx="-6.5" cy="-2" r="5.5" fill="#fda4af" /><circle cx="0" cy="0" r="2.6" fill="#fde047" />
+        </g>
+        <g transform="translate(68,20) scale(0.88)">
+          <circle cx="0" cy="-7" r="5.5" fill="#facc15" /><circle cx="6.5" cy="-2" r="5.5" fill="#facc15" />
+          <circle cx="4" cy="5.5" r="5.5" fill="#facc15" /><circle cx="-4" cy="5.5" r="5.5" fill="#facc15" />
+          <circle cx="-6.5" cy="-2" r="5.5" fill="#facc15" /><circle cx="0" cy="0" r="2.5" fill="#be123c" />
+        </g>
+      </svg>
+
+      <svg class="floral-corner fc-tr" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M8 92 Q26 42 86 14" stroke="#b45309" stroke-width="1.8" fill="none" opacity="0.7" />
+        <g transform="translate(36,44)">
+          <circle cx="0" cy="-7" r="5.5" fill="#facc15" /><circle cx="6.5" cy="-2" r="5.5" fill="#facc15" />
+          <circle cx="4" cy="5.5" r="5.5" fill="#facc15" /><circle cx="-4" cy="5.5" r="5.5" fill="#facc15" />
+          <circle cx="-6.5" cy="-2" r="5.5" fill="#facc15" /><circle cx="0" cy="0" r="2.5" fill="#be123c" />
+        </g>
+        <g transform="translate(68,22) scale(0.84)">
+          <circle cx="0" cy="-7" r="5.5" fill="#fda4af" /><circle cx="6.5" cy="-2" r="5.5" fill="#fda4af" />
+          <circle cx="4" cy="5.5" r="5.5" fill="#fda4af" /><circle cx="-4" cy="5.5" r="5.5" fill="#fda4af" />
+          <circle cx="-6.5" cy="-2" r="5.5" fill="#fda4af" /><circle cx="0" cy="0" r="2.5" fill="#fde047" />
+        </g>
+      </svg>
+
+      <svg class="floral-corner fc-br" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M8 92 Q26 42 86 14" stroke="#b45309" stroke-width="1.8" fill="none" opacity="0.7" />
+        <g transform="translate(36,44)">
+          <circle cx="0" cy="-7" r="5.5" fill="#facc15" /><circle cx="6.5" cy="-2" r="5.5" fill="#facc15" />
+          <circle cx="4" cy="5.5" r="5.5" fill="#facc15" /><circle cx="-4" cy="5.5" r="5.5" fill="#facc15" />
+          <circle cx="-6.5" cy="-2" r="5.5" fill="#facc15" /><circle cx="0" cy="0" r="2.5" fill="#be123c" />
+        </g>
+        <g transform="translate(68,22) scale(0.84)">
+          <circle cx="0" cy="-7" r="5.5" fill="#fda4af" /><circle cx="6.5" cy="-2" r="5.5" fill="#fda4af" />
+          <circle cx="4" cy="5.5" r="5.5" fill="#fda4af" /><circle cx="-4" cy="5.5" r="5.5" fill="#fda4af" />
+          <circle cx="-6.5" cy="-2" r="5.5" fill="#fda4af" /><circle cx="0" cy="0" r="2.5" fill="#fde047" />
+        </g>
+      </svg>
+
+      <div class="card-content">
+        <!-- Wedding-Style Hero with Watermark 2027, Save-the-Date Ribbon & Arch Cover Photo -->
+        <header class="wedding-hero">
+          <div class="save-kicker" data-i18n="saveKicker">SAVE THE DATE · FATP-PE-EMD</div>
+
+          <div class="title-layered">
+            <div class="watermark-year" aria-hidden="true">2027</div>
+            <h1 class="hero-title" data-i18n="heroTitle">Year End Party 2027</h1>
+            <div class="hero-sub" data-i18n="heroSub">TIỆC TẤT NIÊN · FUKANG TECHNOLOGY</div>
+          </div>
+
+          <div class="date-ribbon">
+            <span data-i18n="ribDay">CHỦ NHẬT</span>
+            <span class="sep">|</span>
+            <b>03 · 01 · 2027</b>
+            <span class="sep">|</span>
+            <span data-i18n="ribTime">09:00 SÁNG</span>
+          </div>
+
+          <!-- Wedding Arch Frame featuring the Full Department Photo -->
+          <div class="arch-wrap">
+            <div class="arch-inner">
+              <img src="/media/invite_3.jpg" alt="Đại Gia Đình FATP-PE-EMD" />
+            </div>
+            <div class="arch-mascot-tag">
+              <img src="/media/chibi_1.png" alt="Chibi Dê" />
+            </div>
+          </div>
+        </header>
+
+        <!-- Typewriter Letter -->
+        <section id="letterStage" class="letter-stage">
+          <div id="letterSalutation" class="letter-salutation"></div>
+          <p class="letter-body">
+            <span id="typedText"></span><span id="typeCursor" class="type-cursor"></span>
+          </p>
+          <div id="skipHint" class="letter-skip-hint" data-i18n="skipHint">Chạm để hiện trọn lời mời ✨</div>
+        </section>
+
+        <div class="ornament-divider reveal"><span>✿ ✦ ✿</span></div>
+
+        <!-- Countdown & Event Details -->
+        <section class="reveal">
+          <h2 class="sec-title" data-i18n="timeVenueHeading">Thời Gian &amp; Địa Điểm</h2>
+
+          <div id="cdRow" class="cd-row">
+            <div class="cd-cell"><div id="cdDays" class="cd-val">--</div><div class="cd-unit" data-i18n="cdDays">Ngày</div></div>
+            <div class="cd-cell"><div id="cdHours" class="cd-val">--</div><div class="cd-unit" data-i18n="cdHours">Giờ</div></div>
+            <div class="cd-cell"><div id="cdMins" class="cd-val">--</div><div class="cd-unit" data-i18n="cdMins">Phút</div></div>
+            <div class="cd-cell"><div id="cdSecs" class="cd-val">--</div><div class="cd-unit" data-i18n="cdSecs">Giây</div></div>
+          </div>
+          <div id="cdDone" class="cd-done" data-i18n="cdDone">🎉 Ngày hội đã điểm — Hẹn gặp bạn tại bữa tiệc!</div>
+
+          <div class="meta-stack">
+            <div>
+              <div class="meta-kicker" data-i18n="timeKicker">THỜI GIAN ĐÓN KHÁCH</div>
+              <div class="meta-main" data-i18n="timeMain">09:00 Sáng · Chủ Nhật, 03/01/2027</div>
+              <div class="meta-sub" data-i18n="timeSub">Đón khách check-in &amp; quét QR khởi động lúc 09:00 đúng</div>
+            </div>
+            <div>
+              <div class="meta-kicker" data-i18n="venueKicker">ĐỊA ĐIỂM HỘI NGỘ</div>
+              <div class="meta-main" data-i18n="venueMain">Nhà Hàng Hương Quê</div>
+              <div class="meta-sub" data-i18n="venueSub">P. Nếnh, Bắc Ninh, Việt Nam · Tọa độ: 21.236320, 106.111668</div>
+            </div>
+          </div>
+
+          <div class="map-row">
+            <a class="btn-map btn-gg" href="https://www.google.com/maps/search/?api=1&query=21.236320,106.111668" target="_blank" rel="noopener">
+              <span data-i18n="btnGoogle">Mở Google Maps</span>
+            </a>
+            <a class="btn-map btn-am" href="https://maps.apple.com/place?address=P.%20N%E1%BA%BFnh,%20B%E1%BA%AFc%20Ninh,%20Vi%E1%BB%87t%20Nam&coordinate=21.236320,106.111668&name=Nh%C3%A0%20H%C3%A0ng%20H%C6%B0%C6%A1ng%20Qu%C3%AA&place-id=I9B545CF23205C5E&map=explore" target="_blank" rel="noopener">
+              <span data-i18n="btnApple">Mở Apple Maps</span>
+            </a>
+          </div>
+          <button id="copyAddrBtn" class="copy-link" type="button" data-i18n="copyAddr">
+            Sao chép địa chỉ Nhà Hàng Hương Quê
+          </button>
+        </section>
+
+        <div class="ornament-divider reveal"><span>✿ ✦ ✿</span></div>
+
+        <!-- Program Highlights -->
+        <section class="reveal">
+          <h2 class="sec-title" data-i18n="programHeading">Chương Trình Ngày Hội</h2>
+
+          <div class="editorial-timeline">
+            <div class="et-item">
+              <div class="et-num">I</div>
+              <div class="et-title" data-i18n="p1Title">Khởi Động Đua Dê QR &amp; Gieo Quẻ Đầu Xuân</div>
+              <p class="et-desc" data-i18n="p1Desc"></p>
+            </div>
+            <div class="et-item">
+              <div class="et-num">II</div>
+              <div class="et-title" data-i18n="p2Title">Video Tri Ân &amp; Phát Biểu Đầu Năm</div>
+              <p class="et-desc" data-i18n="p2Desc"></p>
+            </div>
+            <div class="et-item">
+              <div class="et-num">III</div>
+              <div class="et-title" data-i18n="p3Title">3 Trò Chơi Sân Khấu Sôi Động</div>
+              <p class="et-desc" data-i18n="p3Desc"></p>
+              <div class="et-tags">
+                <span class="et-tag" data-i18n="g1">Đoán Chữ</span>
+                <span class="et-tag" data-i18n="g2">Đoán Bài Hát</span>
+                <span class="et-tag" data-i18n="g3">Hát Chuyền Nhạc</span>
+              </div>
+            </div>
+            <div class="et-item">
+              <div class="et-num">IV</div>
+              <div class="et-title" data-i18n="p4Title">3 Màn Bốc Thưởng May Mắn</div>
+              <p class="et-desc" data-i18n="p4Desc"></p>
+            </div>
+          </div>
+        </section>
+
+        <div class="ornament-divider reveal"><span>✿ ✦ ✿</span></div>
+
+        <!-- Curated 3-Photo Album Below (Total 4 Distinct Photos Across Card!) -->
+        <section class="reveal">
+          <h2 class="sec-title" data-i18n="albumHeading">Khoảnh Khắc Đáng Nhớ</h2>
+          <p class="album-lead" data-i18n="albumLead"></p>
+
+          <div id="galleryStage" class="gallery-stage">
+            <div id="galImgBox" class="gallery-img-box">
+              <img id="galImg" src="/media/invite_5.jpg" alt="Kỷ niệm FATP-PE-EMD" />
+              <button id="galPrev" class="gal-arrow gal-prev" type="button" aria-label="Previous">‹</button>
+              <button id="galNext" class="gal-arrow gal-next" type="button" aria-label="Next">›</button>
+            </div>
+            <div class="gal-caption">
+              <h4 id="galTitle"></h4>
+              <p id="galCap"></p>
+            </div>
+          </div>
+
+          <div id="thumbStrip" class="thumb-strip"></div>
+
+          <div class="heart-bar">
+            <div class="heart-txt">
+              <strong data-i18n="heartTitle">Gửi Ngàn Yêu Thương Tới Team ❤️</strong>
+              <span id="heartCountTxt"></span>
+            </div>
+            <button id="heartBtn" class="heart-cta" type="button" data-i18n="heartBtn">Thả Tim ❤️ +1</button>
+          </div>
+        </section>
+
+        <footer class="sign-footer reveal">
+          <img src="/media/chibi_3.png" alt="Chibi Chúc Xuân" />
+          <div id="footerHtml"></div>
+        </footer>
+      </div>
+    </article>
+  </main>
+
+  <!-- Fullscreen Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button id="lbClose" class="lb-close" type="button" aria-label="Close">✕</button>
+    <img id="lbImg" src="" alt="" />
+    <div class="lb-text">
+      <h4 id="lbTitle"></h4>
+      <p id="lbCap"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // ================= CURATED 3 PHOTOS FOR ALBUM (TOP ARCH USES invite_3.jpg -> ZERO DUPLICATION!) =================
+    const ALBUM_PHOTOS = [
+      {
+        src: "/media/invite_5.jpg",
+        viTitle: "Rước Lộc Đầu Xuân · Tràn Đầy May Mắn",
+        viCap: "Bao lì xì đỏ thắm trên tay và niềm vui vỡ òa trên sân khấu — hứa hẹn năm 2027 đại thắng!",
+        zhTitle: "红火纳福 · 好运连连登台领奖",
+        zhCap: "手握红彤彤的幸运红包在舞台上绽放笑容，祝愿 2027 红红火火！"
+      },
+      {
+        src: "/media/invite_1.jpg",
+        viTitle: "Tinh Thần Fukang · Đồng Lòng Vững Bước",
+        viCap: "Trung thực, tin cậy, không ngừng hoàn thiện — nụ cười rạng rỡ của những đồng đội sát cánh mỗi ngày.",
+        zhTitle: "富康精神 · 诚信可靠 精益求精",
+        zhCap: "诚信可靠，精益求精——并肩作战的伙伴们最灿烂的笑容与默契点赞。"
+      },
+      {
+        src: "/media/invite_4.jpg",
+        viTitle: "Bữa Tiệc Rộn Ràng Tiếng Cười",
+        viCap: "Nâng ly, vẫy tay và tận hưởng những phút giây sum vầy vui hết nấc bên bàn tiệc ấm cúng.",
+        zhTitle: "欢聚盛宴 · 举杯畅饮笑声扬",
+        zhCap: "围桌举杯、挥手欢呼，尽情享受属于团队的温馨聚餐时光。"
+      }
+    ];
+
+    // ================= BILINGUAL COPY (VN / CN) =================
+    const I18N = {
+      vi: {
+        pageTitle: "Thiệp Mời Year End Party 2027 · FATP-PE-EMD",
+        musicOn: "Đang Phát",
+        musicOff: "Nhạc Tết",
+        envEyebrow: "FUKANG TECHNOLOGY · FATP-PE-EMD",
+        gateHeading: "Thiệp Mời Tiệc Tất Niên",
+        envGuestDefault: "Trân trọng kính mời Đại Gia Đình <strong>FATP-PE-EMD</strong>",
+        envGuestNamed: (n) => `Trân trọng kính mời: <strong>${n}</strong>`,
+        sealTag: "MỞ THIỆP",
+        openBtn: "CHẠM ĐỂ MỞ CỬA THIỆP ✨",
+        envDateHint: "09:00 · 03/01/2027 · Nhà Hàng Hương Quê",
+        saveKicker: "SAVE THE DATE · FATP-PE-EMD",
+        heroTitle: "Year End Party 2027",
+        heroSub: "TIỆC TẤT NIÊN · FUKANG TECHNOLOGY",
+        ribDay: "CHỦ NHẬT",
+        ribTime: "09:00 SÁNG",
+        salutationDefault: "Thân gửi toàn thể Anh/Chị/Em FATP-PE-EMD,",
+        salutationNamed: (n) => `Trân trọng kính mời ${n},`,
+        letterBody: "Một năm đồng hành đầy nhiệt huyết sắp khép lại. Trân trọng kính mời bạn đến chung vui bữa tiệc tất niên ấm áp — cùng nâng ly tri ân, cười hết cỡ qua 3 trò chơi sân khấu và rinh lộc may mắn từ 3 lượt bốc thưởng đầu xuân 2027!",
+        skipHint: "Chạm để hiện trọn lời mời ✨",
+        timeVenueHeading: "Thời Gian & Địa Điểm",
+        cdDays: "Ngày",
+        cdHours: "Giờ",
+        cdMins: "Phút",
+        cdSecs: "Giây",
+        cdDone: "🎉 Ngày hội lớn đã điểm — Hẹn gặp bạn tại bữa tiệc!",
+        timeKicker: "THỜI GIAN ĐÓN KHÁCH",
+        timeMain: "09:00 Sáng · Chủ Nhật, 03/01/2027",
+        timeSub: "Đón khách check-in & khởi động lúc 09:00 đúng",
+        venueKicker: "ĐỊA ĐIỂM HỘI NGỘ",
+        venueMain: "Nhà Hàng Hương Quê",
+        venueSub: "P. Nếnh, Bắc Ninh, Việt Nam · Tọa độ: 21.236320, 106.111668",
+        btnGoogle: "Mở Google Maps",
+        btnApple: "Mở Apple Maps",
+        copyAddr: "Sao chép địa chỉ Nhà Hàng Hương Quê",
+        copyToast: "Đã sao chép địa chỉ quán! ✅",
+        programHeading: "Chương Trình Ngày Hội",
+        p1Title: "Khởi Động Đua Dê QR & Gieo Quẻ Đầu Xuân",
+        p1Desc: "Cả hội trường cùng quét mã QR nhấp tay cổ vũ Đua Dê sôi động và nhận Quẻ Đầu Xuân mang tên riêng cực hài hước.",
+        p2Title: "Video Tri Ân & Phát Biểu Đầu Năm",
+        p2Desc: "Nhìn lại chặng đường tự hào của bộ phận và lắng nghe những lời chia sẻ chân thành từ Ban lãnh đạo cùng đồng đội.",
+        p3Title: "3 Trò Chơi Sân Khấu Sôi Động",
+        p3Desc: "Bùng nổ tiếng cười với 3 thử thách tương tác trực tiếp và nhận ngay quà nóng trên sân khấu:",
+        g1: "Đoán Chữ",
+        g2: "Đoán Bài Hát",
+        g3: "Hát Chuyền Nhạc",
+        p4Title: "3 Màn Bốc Thưởng May Mắn",
+        p4Desc: "3 lượt bốc thăm tay minh bạch xen kẽ giữa các trò chơi — hồi hộp săn loạt quà xịn và Giải Đặc Biệt đầu năm 2027.",
+        albumHeading: "Khoảnh Khắc Đáng Nhớ",
+        albumLead: "Những bức hình rạng rỡ nhất cùng đồng đội FATP-PE-EMD — chạm vào ảnh để xem phóng to!",
+        heartTitle: "Gửi Ngàn Yêu Thương Tới Team ❤️",
+        heartCount: (n) => `Đã có ${n} lượt thả tim chúc mừng`,
+        heartBtn: "Thả Tim ❤️ +1",
+        heartToast: "Đã gửi tim chúc mừng! ❤️",
+        footerHtml: "<strong>Ban Tổ Chức Year End Party 2027 · FATP-PE-EMD</strong><br/>Sự hiện diện của bạn là niềm vui trọn vẹn nhất của đại gia đình chúng ta."
+      },
+      zh: {
+        pageTitle: "2027年终盛典邀请函 · FATP-PE-EMD",
+        musicOn: "播放中",
+        musicOff: "喜庆音乐",
+        envEyebrow: "富康科技 · FATP-PE-EMD 部门",
+        gateHeading: "2027年终尾牙盛典邀请函",
+        envGuestDefault: "诚挚敬邀 <strong>FATP-PE-EMD</strong> 全体同仁",
+        envGuestNamed: (n) => `诚挚敬邀：<strong>${n}</strong>`,
+        sealTag: "开启",
+        openBtn: "点击开启盛典之门 ✨",
+        envDateHint: "2027年01月03日 上午09:00 · 香村餐厅",
+        saveKicker: "SAVE THE DATE · FATP-PE-EMD",
+        heroTitle: "2027 年终盛典",
+        heroSub: "感恩同行 · 富康科技 尾牙晚宴",
+        ribDay: "周日",
+        ribTime: "上午 09:00",
+        salutationDefault: "敬呈 FATP-PE-EMD 全体同仁：",
+        salutationNamed: (n) => `诚挚敬邀 ${n}：`,
+        letterBody: "感恩过去一年每一位伙伴的并肩奋斗！诚挚邀请您出席 FATP-PE-EMD 2027年终盛典，让我们举杯共庆、畅玩三大舞台互动游戏，赢取三轮现场幸运大奖，共同开启红火顺遂的 2027 年！",
+        skipHint: "点击立即显示全文 ✨",
+        timeVenueHeading: "时间与地点",
+        cdDays: "天",
+        cdHours: "小时",
+        cdMins: "分钟",
+        cdSecs: "秒",
+        cdDone: "🎉 盛典时刻已到 — 期待与您在现场欢聚！",
+        timeKicker: "活动时间",
+        timeMain: "2027年01月03日（周日）上午 09:00",
+        timeSub: "上午 09:00 准时签到入场，开启热身互动",
+        venueKicker: "活动地点",
+        venueMain: "香村餐厅 (Nhà Hàng Hương Quê)",
+        venueSub: "越南北宁省 (P. Nếnh, Bắc Ninh) · 坐标：21.236320, 106.111668",
+        btnGoogle: "打开 Google 地图",
+        btnApple: "打开 Apple 地图",
+        copyAddr: "复制餐厅地址：Nhà Hàng Hương Quê",
+        copyToast: "已复制餐厅地址！✅",
+        programHeading: "盛典精彩流程",
+        p1Title: "扫码赛羊热身 & 抽取新春开运签",
+        p1Desc: "全场扫码疯狂点击赛羊冲刺助力，赛后每位伙伴手机都能抽取带有自己姓名的趣味新春开运签。",
+        p2Title: "团队感恩回顾 & 新春致辞",
+        p2Desc: "重温 FATP-PE-EMD 的精彩瞬间，聆听领导与优秀伙伴代表的新春寄语与感谢。",
+        p3Title: "三大趣味舞台互动游戏",
+        p3Desc: "三大爆笑游戏轮番上阵，登台互动即可赢取惊喜好礼：",
+        g1: "猜词挑战",
+        g2: "听歌识曲",
+        g3: "音乐传唱接龙",
+        p4Title: "三轮现场幸运大抽奖",
+        p4Desc: "穿插在游戏之间的三轮现场公开手抽大奖——丰富好礼与特等奖等您带回家！",
+        albumHeading: "难忘团队瞬间",
+        albumLead: "精选 FATP-PE-EMD 最温暖灿烂的回忆合影 — 点击图片可放大欣赏！",
+        heartTitle: "为团队送上新春祝福 ❤️",
+        heartCount: (n) => `已有 ${n} 次点赞祝福`,
+        heartBtn: "点赞 ❤️ +1",
+        heartToast: "已成功送上祝福！❤️",
+        footerHtml: "<strong>2027年终盛典筹备组 · 富康科技 FATP-PE-EMD</strong><br/>期待您的莅临，与我们共享最温暖难忘的欢聚时光！"
+      }
+    };
+
+    // ================= STATE =================
+    const params = new URLSearchParams(window.location.search);
+    const guestName = (params.get("ten") || params.get("name") || "").trim().slice(0, 48);
+    let currentLang = params.get("lang") === "zh" ? "zh" : (params.get("lang") === "vi" ? "vi" : (localStorage.getItem("yep_invite_lang") || "vi"));
+    if (currentLang !== "vi" && currentLang !== "zh") currentLang = "vi";
+
+    let inviteOpened = false;
+    let currentPhoto = 0;
+    let galTimer = null;
+    let typeTimer = null;
+    let isTyping = false;
+    let heartCount = Number(localStorage.getItem("yep_invite_hearts") || 88);
+
+    const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    // ================= TYPEWRITER =================
+    function runTypewriter(instant = false) {
+      if (typeTimer) clearTimeout(typeTimer);
+      const t = I18N[currentLang];
+      const salEl = document.getElementById("letterSalutation");
+      const bodyEl = document.getElementById("typedText");
+      const cursorEl = document.getElementById("typeCursor");
+      const skipEl = document.getElementById("skipHint");
+
+      const salText = guestName ? t.salutationNamed(guestName) : t.salutationDefault;
+      const bodyText = t.letterBody;
+
+      if (instant) {
+        isTyping = false;
+        salEl.textContent = salText;
+        bodyEl.textContent = bodyText;
+        cursorEl.style.display = "none";
+        skipEl.style.opacity = "0";
+        return;
+      }
+
+      isTyping = true;
+      salEl.textContent = "";
+      bodyEl.textContent = "";
+      cursorEl.style.display = "inline-block";
+      skipEl.style.opacity = "1";
+
+      let sIdx = 0;
+      let bIdx = 0;
+
+      function step() {
+        if (!isTyping) return;
+        if (sIdx < salText.length) {
+          sIdx += 1;
+          salEl.textContent = salText.slice(0, sIdx);
+          typeTimer = setTimeout(step, 32);
+        } else if (bIdx < bodyText.length) {
+          bIdx += 1;
+          bodyEl.textContent = bodyText.slice(0, bIdx);
+          const ch = bodyText[bIdx - 1];
+          const pause = (ch === "." || ch === "，" || ch === "。" || ch === "—" || ch === "！") ? 85 : 22;
+          typeTimer = setTimeout(step, pause);
+        } else {
+          isTyping = false;
+          cursorEl.style.display = "none";
+          skipEl.style.opacity = "0";
+        }
+      }
+      step();
+    }
+
+    document.getElementById("letterStage").addEventListener("click", () => {
+      if (isTyping) runTypewriter(true);
+    });
+
+    // ================= LANGUAGE (VN | CN) =================
+    function applyLanguage(lang, rerunType = false) {
+      currentLang = lang;
+      localStorage.setItem("yep_invite_lang", lang);
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "vi";
+      const t = I18N[lang];
+      document.title = t.pageTitle;
+
+      document.getElementById("btnVi").classList.toggle("active", lang === "vi");
+      document.getElementById("btnCn").classList.toggle("active", lang === "zh");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (typeof t[key] === "string") el.textContent = t[key];
+      });
+
+      const safeGuest = guestName ? escapeHtml(guestName) : "";
+      document.getElementById("gateGuest").innerHTML = safeGuest ? t.envGuestNamed(safeGuest) : t.envGuestDefault;
+      document.getElementById("heartCountTxt").textContent = t.heartCount(heartCount);
+      document.getElementById("footerHtml").innerHTML = t.footerHtml;
+
+      const mBtn = document.getElementById("musicBtn");
+      document.getElementById("musicLabel").textContent = mBtn.classList.contains("playing") ? t.musicOn : t.musicOff;
+
+      if (inviteOpened) {
+        runTypewriter(!rerunType);
+      } else {
+        document.getElementById("letterSalutation").textContent = guestName ? t.salutationNamed(guestName) : t.salutationDefault;
+        document.getElementById("typedText").textContent = t.letterBody;
+      }
+
+      renderPhoto(currentPhoto);
+    }
+
+    // ================= 3-PHOTO GALLERY =================
+    function buildThumbs() {
+      const strip = document.getElementById("thumbStrip");
+      strip.innerHTML = ALBUM_PHOTOS.map((p, i) => `
+        <button class="thumb-item" type="button" data-idx="${i}" aria-label="Ảnh ${i + 1}">
+          <img src="${p.src}" alt="" />
+        </button>
+      `).join("");
+
+      strip.querySelectorAll(".thumb-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          renderPhoto(Number(btn.getAttribute("data-idx")));
+          startGalAuto();
+        });
+      });
+    }
+
+    function renderPhoto(idx) {
+      const n = ALBUM_PHOTOS.length;
+      currentPhoto = ((idx % n) + n) % n;
+      const item = ALBUM_PHOTOS[currentPhoto];
+      const title = currentLang === "zh" ? item.zhTitle : item.viTitle;
+      const cap = currentLang === "zh" ? item.zhCap : item.viCap;
+
+      const img = document.getElementById("galImg");
+      if (img.getAttribute("src") !== item.src) {
+        img.style.opacity = "0.25";
+        setTimeout(() => {
+          img.src = item.src;
+          img.alt = title;
+          img.style.opacity = "1";
+        }, 140);
+      } else {
+        img.alt = title;
+      }
+
+      document.getElementById("galTitle").textContent = title;
+      document.getElementById("galCap").textContent = cap;
+      document.querySelectorAll("#thumbStrip .thumb-item").forEach((el, i) => {
+        el.classList.toggle("active", i === currentPhoto);
+      });
+    }
+
+    function startGalAuto() {
+      if (galTimer) clearInterval(galTimer);
+      galTimer = setInterval(() => renderPhoto(currentPhoto + 1), 4500);
+    }
+
+    (function initSwipe() {
+      const box = document.getElementById("galleryStage");
+      let startX = 0;
+      box.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
+      box.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 36) {
+          renderPhoto(dx < 0 ? currentPhoto + 1 : currentPhoto - 1);
+          startGalAuto();
+        }
+      }, { passive: true });
+    })();
+
+    function openLightbox(i) {
+      const p = ALBUM_PHOTOS[i];
+      document.getElementById("lbImg").src = p.src;
+      document.getElementById("lbTitle").textContent = currentLang === "zh" ? p.zhTitle : p.viTitle;
+      document.getElementById("lbCap").textContent = currentLang === "zh" ? p.zhCap : p.viCap;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    // ================= SCROLL REVEAL =================
+    function initScrollReveal() {
+      const items = document.querySelectorAll(".reveal");
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      items.forEach((el) => io.observe(el));
+    }
+
+    // ================= COUNTDOWN =================
+    const TARGET_TIME = new Date("2027-01-03T09:00:00+07:00").getTime();
+    function updateCountdown() {
+      const diff = TARGET_TIME - Date.now();
+      if (diff <= 0) {
+        document.getElementById("cdRow").style.display = "none";
+        document.getElementById("cdDone").style.display = "block";
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById("cdDays").textContent = String(d).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(m).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(s).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ================= CONTINUOUS 53.0s MUSIC LOOP =================
+    const MUSIC_CUT_SEC = 53.0;
+    const player = document.getElementById("bgMusicPlayer");
+    let isPlaying = false;
+    let musicGuard = null;
+
+    function enforceMusicLoop() {
+      if (!isPlaying) return;
+      if (player.currentTime >= MUSIC_CUT_SEC || player.ended) {
+        player.currentTime = 0;
+        if (player.paused) player.play().catch(() => {});
+      }
+    }
+
+    player.addEventListener("timeupdate", enforceMusicLoop);
+    player.addEventListener("ended", () => {
+      if (isPlaying) {
+        player.currentTime = 0;
+        player.play().catch(() => {});
+      }
+    });
+
+    function playMusic() {
+      player.volume = 0.85;
+      if (player.currentTime >= MUSIC_CUT_SEC) player.currentTime = 0;
+      const p = player.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          isPlaying = true;
+          document.getElementById("musicBtn").classList.add("playing");
+          document.getElementById("musicLabel").textContent = I18N[currentLang].musicOn;
+          if (!musicGuard) musicGuard = setInterval(enforceMusicLoop, 120);
+        }).catch(() => {});
+      }
+    }
+
+    function pauseMusic() {
+      player.pause();
+      isPlaying = false;
+      if (musicGuard) { clearInterval(musicGuard); musicGuard = null; }
+      document.getElementById("musicBtn").classList.remove("playing");
+      document.getElementById("musicLabel").textContent = I18N[currentLang].musicOff;
+    }
+
+    // ================= HOA MAI VÀNG & HOA ĐÀO HỒNG RƠI =================
+    (function initHoaMaiHoaDao() {
+      const c = document.getElementById("fxBlossoms");
+      const ctx = c.getContext("2d");
+      let w = 0, h = 0;
+      const resize = () => {
+        w = c.width = window.innerWidth;
+        h = c.height = window.innerHeight;
+      };
+      resize();
+      window.addEventListener("resize", resize);
+
+      const items = Array.from({ length: 30 }, (_, i) => {
+        const type = i % 4 === 0 ? "spark" : (i % 2 === 0 ? "mai" : "dao");
+        return {
+          type,
+          x: Math.random() * w,
+          y: Math.random() * h,
+          size: type === "spark" ? 1.8 + Math.random() * 1.8 : 6.2 + Math.random() * 5,
+          vy: type === "spark" ? 0.45 + Math.random() * 0.55 : 0.72 + Math.random() * 1.05,
+          vx: -0.3 + Math.random() * 0.6,
+          rot: Math.random() * Math.PI * 2,
+          vr: (-0.024 + Math.random() * 0.048),
+          swayPhase: Math.random() * Math.PI * 2,
+          alpha: 0.68 + Math.random() * 0.28
+        };
+      });
+
+      function drawFlower(x, y, r, rot, petalFill, centerFill, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = petalFill;
+        for (let k = 0; k < 5; k++) {
+          ctx.save();
+          ctx.rotate((k * Math.PI * 2) / 5);
+          ctx.beginPath();
+          ctx.ellipse(0, -r * 0.55, r * 0.37, r * 0.48, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.fillStyle = centerFill;
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of items) {
+          p.swayPhase += 0.022;
+          p.x += p.vx + Math.sin(p.swayPhase) * 0.42;
+          p.y += p.vy;
+          p.rot += p.vr;
+
+          if (p.y > h + 18) { p.y = -18; p.x = Math.random() * w; }
+          if (p.x > w + 18) p.x = -18;
+          if (p.x < -18) p.x = w + 18;
+
+          if (p.type === "mai") {
+            drawFlower(p.x, p.y, p.size, p.rot, "#facc15", "#b91c1c", p.alpha);
+          } else if (p.type === "dao") {
+            drawFlower(p.x, p.y, p.size, p.rot, "#fb7185", "#fef08a", p.alpha);
+          } else {
+            ctx.save();
+            ctx.globalAlpha = p.alpha * (0.5 + 0.45 * Math.sin(p.swayPhase * 2));
+            ctx.fillStyle = "#fde047";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+
+    function fireConfetti() {
+      const c = document.getElementById("fxConfetti");
+      const ctx = c.getContext("2d");
+      const w = (c.width = window.innerWidth);
+      const h = (c.height = window.innerHeight);
+      const colors = ["#fde047", "#f59e0b", "#fda4af", "#e11d48", "#fffbeb"];
+      const parts = Array.from({ length: 70 }, () => ({
+        x: w * 0.5 + (Math.random() - 0.5) * 120,
+        y: h * 0.46,
+        vx: (Math.random() - 0.5) * 11,
+        vy: -5 - Math.random() * 9,
+        size: 5 + Math.random() * 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 85 + Math.random() * 28
+      }));
+      function frame() {
+        ctx.clearRect(0, 0, w, h);
+        let alive = false;
+        for (const p of parts) {
+          if (p.life <= 0) continue;
+          alive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.27;
+          p.life -= 1;
+          ctx.globalAlpha = Math.max(0, Math.min(1, p.life / 34));
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.size, p.size * 0.65);
+        }
+        ctx.globalAlpha = 1;
+        if (alive) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, w, h);
+      }
+      frame();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function spawnHearts(btn) {
+      const rect = btn.getBoundingClientRect();
+      for (let i = 0; i < 4; i++) {
+        const el = document.createElement("div");
+        el.className = "float-heart";
+        el.textContent = i % 2 === 0 ? "❤️" : "🌸";
+        el.style.left = `${rect.left + rect.width * 0.35 + (Math.random() - 0.5) * 40}px`;
+        el.style.top = `${rect.top - 6}px`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1320);
+      }
+    }
+
+    // ================= EVENTS =================
+    function openGate() {
+      if (inviteOpened) return;
+      inviteOpened = true;
+      window.scrollTo(0, 0);
+      document.getElementById("gateScreen").classList.add("opened");
+      document.getElementById("inviteShell").classList.add("visible");
+      fireConfetti();
+      playMusic();
+      setTimeout(() => {
+        initScrollReveal();
+        runTypewriter(false);
+        startGalAuto();
+      }, 420);
+    }
+
+    document.getElementById("gateCenter").addEventListener("click", openGate);
+    document.getElementById("openBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      openGate();
+    });
+
+    document.getElementById("btnVi").addEventListener("click", () => applyLanguage("vi", true));
+    document.getElementById("btnCn").addEventListener("click", () => applyLanguage("zh", true));
+    document.getElementById("musicBtn").addEventListener("click", () => isPlaying ? pauseMusic() : playMusic());
+
+    document.getElementById("galPrev").addEventListener("click", (e) => {
+      e.stopPropagation();
+      renderPhoto(currentPhoto - 1);
+      startGalAuto();
+    });
+    document.getElementById("galNext").addEventListener("click", (e) => {
+      e.stopPropagation();
+      renderPhoto(currentPhoto + 1);
+      startGalAuto();
+    });
+    document.getElementById("galImgBox").addEventListener("click", () => openLightbox(currentPhoto));
+
+    document.getElementById("lbClose").addEventListener("click", () => document.getElementById("lightbox").classList.remove("open"));
+    document.getElementById("lightbox").addEventListener("click", (e) => {
+      if (e.target.id === "lightbox") e.currentTarget.classList.remove("open");
+    });
+
+    async function copyTextSafely(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (_) {}
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    document.getElementById("copyAddrBtn").addEventListener("click", async () => {
+      await copyTextSafely("Nhà Hàng Hương Quê, P. Nếnh, Bắc Ninh, Việt Nam");
+      showToast(I18N[currentLang].copyToast);
+    });
+
+    document.getElementById("heartBtn").addEventListener("click", async (e) => {
+      heartCount += 1;
+      localStorage.setItem("yep_invite_hearts", String(heartCount));
+      document.getElementById("heartCountTxt").textContent = I18N[currentLang].heartCount(heartCount);
+      spawnHearts(e.currentTarget);
+      showToast(I18N[currentLang].heartToast);
+      try {
+        const res = await fetch("/api/heart", { method: "POST" });
+        const data = await res.json();
+        if (data && typeof data.heart_count === "number" && data.heart_count > 0) {
+          heartCount = Math.max(heartCount, 88 + data.heart_count);
+          document.getElementById("heartCountTxt").textContent = I18N[currentLang].heartCount(heartCount);
+        }
+      } catch (_) {}
+    });
+
+    fetch("/api/state").then((r) => r.json()).then((d) => {
+      if (d && typeof d.heart_count === "number" && d.heart_count > 0) {
+        heartCount = Math.max(heartCount, 88 + d.heart_count);
+        document.getElementById("heartCountTxt").textContent = I18N[currentLang].heartCount(heartCount);
+      }
+    }).catch(() => {});
+
+    buildThumbs();
+    applyLanguage(currentLang, false);
+  </script>
+</body>
+</html>
