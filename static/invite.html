@@ -11,593 +11,397 @@
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --crimson-deep: #4e070e;
-      --crimson-main: #88131d;
-      --crimson-bright: #a61b26;
-      --ivory: #fffdf8;
-      --ivory-warm: #fbf3e4;
-      --ink-dark: #381216;
-      --ink-muted: #6e3b3f;
-      --gold-foil: #c58b28;
-      --gold-light: #fef08a;
-      --gold-line: rgba(197, 139, 40, 0.36);
+      --burgundy: #6e101c;
+      --burgundy-deep: #3d060e;
+      --ink: #5a0d17;
+      --ink-body: #6d2c33;
+      --ink-muted: #935b61;
+      --cream: #faf6ee;
+      --hairline: rgba(110, 16, 28, 0.16);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       margin: 0; padding: 0; width: 100%; min-height: 100dvh;
-      font-family: "Be Vietnam Pro", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-      background: radial-gradient(ellipse at top, #941722 0%, #5e0c14 48%, #340509 100%);
-      color: var(--ink-dark);
+      font-family: "Lora", "Noto Serif SC", Georgia, "Songti SC", serif;
+      font-weight: 400;
+      background: #2c0409;
+      color: var(--ink);
       overflow-x: clip;
       scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
     }
 
     #fxBlossoms, #fxConfetti {
       position: fixed; inset: 0; width: 100%; height: 100%;
       pointer-events: none;
     }
-    #fxBlossoms { z-index: 45; }
+    #fxBlossoms { z-index: 40; }
     #fxConfetti { z-index: 120; }
 
-    /* Minimal Top Bar: Music + VN | CN */
+    /* Ultra-light Floating Controls */
     .top-bar {
-      position: fixed; top: 12px; left: 0; right: 0; z-index: 95;
-      max-width: 480px; margin: 0 auto; padding: 0 14px;
+      position: fixed; top: 14px; left: 0; right: 0; z-index: 95;
+      max-width: 480px; margin: 0 auto; padding: 0 16px;
       display: flex; justify-content: space-between; align-items: center;
       pointer-events: none;
     }
-    .glass-pill {
+    .soft-pill {
       pointer-events: auto;
-      background: rgba(58, 7, 12, 0.78);
-      border: 1px solid rgba(254, 240, 138, 0.55);
+      background: rgba(52, 6, 12, 0.62);
+      border: 1px solid rgba(250, 246, 238, 0.28);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-radius: 999px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
     }
     .music-pill {
       display: inline-flex; align-items: center; gap: 7px;
-      padding: 6px 12px; color: #fef9c3;
-      font-size: 11.5px; font-weight: 700; cursor: pointer;
-      font-family: inherit; transition: transform 0.15s ease;
+      padding: 6px 13px; color: var(--cream);
+      font-size: 11px; font-weight: 400; letter-spacing: 0.4px;
+      cursor: pointer; font-family: inherit;
+      transition: opacity 0.2s ease;
     }
-    .music-pill:active { transform: scale(0.95); }
-    .music-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
+    .music-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
     .music-bars i {
-      display: block; width: 2.5px; height: 4px; border-radius: 2px;
-      background: #fde047;
+      display: block; width: 1.5px; height: 4px; border-radius: 2px;
+      background: rgba(250, 246, 238, 0.9);
     }
-    .music-pill.playing .music-bars i { animation: eqBar 0.72s ease-in-out infinite alternate; }
-    .music-pill.playing .music-bars i:nth-child(2) { animation-delay: 0.22s; }
-    .music-pill.playing .music-bars i:nth-child(3) { animation-delay: 0.44s; }
-    @keyframes eqBar { 0% { height: 3px; } 100% { height: 11px; } }
+    .music-pill.playing .music-bars i { animation: eqBar 0.75s ease-in-out infinite alternate; }
+    .music-pill.playing .music-bars i:nth-child(2) { animation-delay: 0.24s; }
+    .music-pill.playing .music-bars i:nth-child(3) { animation-delay: 0.48s; }
+    @keyframes eqBar { 0% { height: 3px; } 100% { height: 10px; } }
 
     .lang-pill { display: inline-flex; padding: 3px; gap: 2px; }
     .lang-btn {
       border: none; background: transparent;
-      color: rgba(255, 251, 235, 0.8);
-      font-size: 11.5px; font-weight: 800; letter-spacing: 0.6px;
-      padding: 5px 11px; border-radius: 999px; cursor: pointer;
-      font-family: inherit; transition: all 0.22s ease;
+      color: rgba(250, 246, 238, 0.76);
+      font-size: 10.5px; font-weight: 500; letter-spacing: 1px;
+      padding: 5px 10px; border-radius: 999px; cursor: pointer;
+      font-family: inherit; transition: all 0.25s ease;
     }
     .lang-btn.active {
-      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
-      color: #450a0a;
+      background: rgba(250, 246, 238, 0.94);
+      color: var(--burgundy-deep);
     }
 
-    /* ================= STAGE 1: WEDDING GATE-FOLD 2 DOORS ================= */
-    .gate-screen {
-      position: fixed; inset: 0; z-index: 60;
-      display: flex; align-items: center; justify-content: center;
-      perspective: 1400px;
-      overflow: hidden;
-      transition: visibility 0s linear 0.95s, opacity 0.45s ease 0.55s;
-    }
-    .gate-screen.opened {
-      opacity: 0; visibility: hidden; pointer-events: none;
-    }
-
-    .door {
-      position: absolute; top: 0; bottom: 0; width: 50.3%;
-      background:
-        linear-gradient(90deg,
-          rgba(38, 3, 6, 0.58) 0%,
-          rgba(165, 24, 36, 0.35) 11%,
-          rgba(254, 240, 138, 0.1) 18%,
-          rgba(78, 8, 13, 0.5) 29%,
-          rgba(168, 25, 37, 0.38) 44%,
-          rgba(254, 240, 138, 0.08) 54%,
-          rgba(72, 7, 12, 0.52) 68%,
-          rgba(162, 22, 34, 0.42) 82%,
-          rgba(254, 240, 138, 0.12) 91%,
-          rgba(48, 5, 9, 0.55) 100%),
-        linear-gradient(180deg, #aa1b27 0%, #7d0f18 52%, #48050a 100%);
-      box-shadow: inset 0 0 60px rgba(26, 2, 4, 0.62);
-      transition: transform 1.25s cubic-bezier(0.25, 1, 0.32, 1), opacity 0.6s ease 0.65s;
-      overflow: hidden;
-      z-index: 2;
-    }
-    .door::after {
-      content: ""; position: absolute; inset: -20%;
-      background: linear-gradient(115deg, transparent 36%, rgba(254, 240, 138, 0.14) 50%, transparent 64%);
-      animation: silkSheen 5.6s ease-in-out infinite;
-      pointer-events: none;
-    }
-    @keyframes silkSheen {
-      0%, 100% { transform: translateX(-28%) translateY(-4%); opacity: 0.45; }
-      50% { transform: translateX(28%) translateY(4%); opacity: 0.95; }
-    }
-    .door-left {
-      left: 0; transform-origin: left center;
-      border-right: 1.5px solid rgba(254, 240, 138, 0.72);
-    }
-    .door-right {
-      right: 0; transform-origin: right center;
-      border-left: 1.5px solid rgba(254, 240, 138, 0.72);
-    }
-    .door::before {
-      content: ""; position: absolute; top: 14px; bottom: 14px; left: 10px; right: 10px;
-      border: 1px solid rgba(254, 240, 138, 0.32);
-      pointer-events: none; z-index: 2;
-    }
-    .gate-screen.opened .door-left { transform: translateX(-100%) scaleX(0.82) rotateY(18deg); }
-    .gate-screen.opened .door-right { transform: translateX(100%) scaleX(0.82) rotateY(-18deg); }
-
-    /* Silk Valance Swags Hanging Over the 2 Doors */
-    .gate-valance {
-      position: absolute; top: 0; left: 0; width: 100%; height: 96px;
-      z-index: 4; pointer-events: none;
-      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
-      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease 0.35s;
-    }
-    .gate-screen.opened .gate-valance {
-      transform: translateY(-105%); opacity: 0;
-    }
-    .tassel-sway {
-      transform-box: fill-box; transform-origin: top center;
-      animation: tasselSwing 3.2s ease-in-out infinite;
-    }
-    .tassel-sway.delay { animation-delay: 1.4s; }
-    @keyframes tasselSwing {
-      0%, 100% { transform: rotate(-4deg); }
-      50% { transform: rotate(4deg); }
-    }
-
-    /* Center Crest & Wax Seal sitting across the 2 doors */
-    .gate-center {
-      position: relative; z-index: 5;
-      display: flex; flex-direction: column; align-items: center; text-align: center;
-      padding: 0 22px; max-width: 360px;
-      transition: opacity 0.4s ease, transform 0.45s ease;
-      cursor: pointer;
-    }
-    .gate-screen.opened .gate-center {
-      opacity: 0; transform: scale(1.1);
-    }
-    .gate-eyebrow {
-      font-size: 10.5px; font-weight: 800; letter-spacing: 2.6px;
-      color: #fef08a; text-transform: uppercase; margin-bottom: 8px;
-    }
-    .gate-heading {
-      font-size: 24px; font-weight: 800; color: #fffbeb;
-      letter-spacing: 0.4px; margin: 0 0 6px;
-      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
-    }
-    .gate-guest {
-      font-size: 13.5px; font-weight: 500; color: rgba(255, 251, 235, 0.9);
-      margin-bottom: 24px; min-height: 22px;
-    }
-    .gate-guest strong { color: #fde047; font-weight: 700; }
-
-    .seal-ring {
-      position: relative; width: 122px; height: 122px;
-      display: flex; align-items: center; justify-content: center;
-      animation: gentleFloat 3.4s ease-in-out infinite;
-    }
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-    .seal-orbit {
-      position: absolute; inset: 0; border-radius: 50%;
-      border: 1.5px dashed rgba(254, 240, 138, 0.68);
-      animation: spinSlow 18s linear infinite;
-    }
-    @keyframes spinSlow { to { transform: rotate(360deg); } }
-
-    .wax-seal {
-      position: relative; width: 96px; height: 96px; border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%, #fef9c3, #fbbf24 55%, #b45309 100%);
-      border: 3px solid #fffbeb;
-      color: #450a0a; font-weight: 800;
+    /* ================= STAGE 1: PHOTOREALISTIC VELVET SILK COVER ================= */
+    .cover-screen {
+      position: fixed; inset: 0; z-index: 70;
+      background-color: #36050c;
+      background-image: url("/media/tex_velvet.jpg");
+      background-size: cover;
+      background-position: center;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 28px rgba(253, 224, 71, 0.55);
+      padding: 64px 28px 40px; text-align: center;
+      cursor: pointer;
+      transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 1.05s;
     }
-    .wax-seal b { font-size: 22px; line-height: 1; font-weight: 800; }
-    .wax-seal span { font-size: 9.5px; letter-spacing: 1.2px; margin-top: 3px; font-weight: 800; }
-
-    .gate-cta {
-      margin-top: 24px; padding: 12px 26px; border-radius: 999px;
-      border: 1.5px solid #fef9c3;
-      background: linear-gradient(135deg, #fef08a 0%, #fbbf24 55%, #eab308 100%);
-      color: #450a0a; font-size: 13px; font-weight: 800; letter-spacing: 0.5px;
-      box-shadow: 0 10px 26px rgba(234, 179, 8, 0.42);
-      cursor: pointer; font-family: inherit;
-    }
-    .gate-cta:active { transform: scale(0.96); }
-    .gate-subdate {
-      margin-top: 12px; font-size: 11.5px; font-weight: 600;
-      color: rgba(255, 251, 235, 0.78); letter-spacing: 0.8px;
+    .cover-screen.opened {
+      opacity: 0; transform: scale(1.04); visibility: hidden; pointer-events: none;
     }
 
-    /* ================= STAGE 2: WEDDING-STYLE IVORY CARD ================= */
-    .invite-shell {
-      position: relative; z-index: 8;
-      width: 100%; max-width: 470px; margin: 0 auto;
-      padding: 62px 14px 44px;
-      opacity: 0; transform: translateY(14px);
-      transition: opacity 0.8s ease 0.25s, transform 0.8s ease 0.25s;
-    }
-    .invite-shell.visible { opacity: 1; transform: translateY(0); }
-
-    .paper-card {
-      position: relative; overflow: hidden;
-      border-radius: 26px;
-      background: radial-gradient(circle at 50% 0%, #ffffff 0%, var(--ivory) 55%, var(--ivory-warm) 100%);
-      color: var(--ink-dark);
-      border: 1.5px solid rgba(226, 179, 84, 0.8);
-      padding: 26px 20px 28px;
-      box-shadow: 0 28px 65px rgba(20, 2, 4, 0.55), inset 0 0 0 8px rgba(251, 243, 228, 0.65);
-    }
-    .paper-card::before {
-      content: ""; position: absolute; inset: 11px;
-      border: 1px solid rgba(197, 139, 40, 0.38);
-      border-radius: 18px; pointer-events: none; z-index: 1;
-    }
-
-    /* Top Draped Crimson & Gold Silk Valance Inside the Card */
-    .card-silk-valance {
-      position: absolute; top: 0; left: 0; width: 100%; height: 84px;
-      pointer-events: none; z-index: 3;
-      filter: drop-shadow(0 6px 14px rgba(102, 11, 18, 0.22));
-    }
-
-    /* Hand-drawn Floral Corners */
-    .floral-corner {
-      position: absolute; width: 96px; height: 96px; pointer-events: none; z-index: 4; opacity: 0.94;
-    }
-    .fc-tl { top: 24px; left: 6px; }
-    .fc-tr { top: 24px; right: 6px; transform: scaleX(-1); }
-    .fc-br { bottom: 6px; right: 6px; transform: rotate(180deg); }
-
-    .card-content { position: relative; z-index: 5; padding-top: 34px; }
-
-    /* ================= WEDDING HERO: WATERMARK 2027 + SAVE THE DATE + ARCH PHOTO ================= */
-    .wedding-hero {
-      position: relative; text-align: center; padding-top: 6px;
-    }
-    .invite-shell .save-kicker,
-    .invite-shell .title-layered,
-    .invite-shell .date-ribbon,
-    .invite-shell .arch-wrap {
-      opacity: 0; transform: translateY(16px) scale(0.98);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .invite-shell.visible .save-kicker { opacity: 1; transform: none; transition-delay: 0.32s; }
-    .invite-shell.visible .title-layered { opacity: 1; transform: none; transition-delay: 0.48s; }
-    .invite-shell.visible .date-ribbon { opacity: 1; transform: none; transition-delay: 0.62s; }
-    .invite-shell.visible .arch-wrap { opacity: 1; transform: none; transition-delay: 0.76s; }
-    .save-kicker {
-      font-size: 10px; font-weight: 800; letter-spacing: 2.8px;
-      color: var(--gold-foil); text-transform: uppercase;
-    }
-    .title-layered {
-      position: relative; margin: 10px 0 8px; padding: 6px 0;
-    }
-    .watermark-year {
-      position: absolute; left: 50%; top: 50%;
-      transform: translate(-50%, -52%);
-      font-size: 74px; font-weight: 800; letter-spacing: 4px;
-      color: rgba(197, 139, 40, 0.14);
-      line-height: 1; pointer-events: none; user-select: none;
-    }
-    .hero-title {
-      position: relative; z-index: 1; margin: 0;
-      font-size: clamp(27px, 7.4vw, 34px); font-weight: 800; line-height: 1.12;
-      color: var(--crimson-main); letter-spacing: 0.4px;
-    }
-    .hero-sub {
-      position: relative; z-index: 1; margin-top: 4px;
-      font-size: 12px; font-weight: 700; letter-spacing: 1.4px;
-      color: var(--ink-muted); text-transform: uppercase;
-    }
-
-    /* Wedding Date Ribbon */
-    .date-ribbon {
-      display: flex; align-items: center; justify-content: center; gap: 10px;
-      margin: 14px auto 18px; padding: 8px 10px;
-      border-top: 1px solid rgba(197, 139, 40, 0.45);
-      border-bottom: 1px solid rgba(197, 139, 40, 0.45);
-      font-size: 12px; font-weight: 700; color: var(--crimson-main);
-      letter-spacing: 0.6px;
-    }
-    .date-ribbon span.sep { color: var(--gold-foil); opacity: 0.85; }
-    .date-ribbon b { font-size: 14px; font-weight: 800; }
-
-    /* Arch Cover Photo (Like Wedding Cover Portrait!) */
-    .arch-wrap {
-      position: relative; max-width: 344px; margin: 0 auto 18px;
-      padding: 7px;
-      background: #fff;
-      border: 1.5px solid rgba(197, 139, 40, 0.58);
-      border-radius: 170px 170px 20px 20px;
-      box-shadow: 0 16px 36px rgba(88, 10, 16, 0.16);
-    }
-    .arch-inner {
-      position: relative; overflow: hidden;
-      border-radius: 162px 162px 14px 14px;
-      background: var(--ivory-warm);
-    }
-    .arch-inner img {
-      width: 100%; height: auto; display: block;
-    }
-    .arch-mascot-tag {
-      position: absolute; bottom: -14px; right: -8px; z-index: 6;
-      width: 58px; height: 58px; border-radius: 50%;
-      background: var(--ivory); border: 1.5px solid rgba(197, 139, 40, 0.7);
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 6px 16px rgba(88, 10, 16, 0.18);
-    }
-    .arch-mascot-tag img { width: 46px; height: 46px; object-fit: contain; }
-
-    /* Typewriter Letter */
-    .letter-stage {
-      margin: 12px auto 0; padding: 15px 12px;
-      border-top: 1px solid var(--gold-line);
-      border-bottom: 1px solid var(--gold-line);
-      background: rgba(255, 255, 255, 0.56);
-      text-align: center; cursor: pointer;
-    }
-    .letter-salutation {
-      font-size: 16px; font-weight: 700;
-      color: var(--crimson-main); margin-bottom: 7px; min-height: 24px;
-    }
-    .letter-body {
-      font-size: 13.5px; line-height: 1.75; color: var(--ink-dark);
-      margin: 0; min-height: 76px;
-    }
-    .type-cursor {
-      display: inline-block; width: 2px; height: 1em;
-      background: var(--crimson-main); vertical-align: -2px; margin-left: 2px;
-      animation: blinkCursor 0.8s steps(2) infinite;
-    }
-    @keyframes blinkCursor { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-    .letter-skip-hint {
-      margin-top: 7px; font-size: 10.5px; color: var(--gold-foil);
-      font-weight: 600; min-height: 14px; transition: opacity 0.3s ease;
-    }
-
-    /* Divider */
-    .ornament-divider {
-      display: flex; align-items: center; justify-content: center; gap: 12px;
-      margin: 24px 0 18px;
-    }
-    .ornament-divider::before, .ornament-divider::after {
-      content: ""; flex: 1; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(197, 139, 40, 0.55), transparent);
-    }
-    .ornament-divider span { font-size: 12px; color: var(--gold-foil); letter-spacing: 3px; }
-
-    .reveal {
-      opacity: 0; transform: translateY(20px);
-      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.in { opacity: 1; transform: translateY(0); }
-
-    .sec-title {
-      text-align: center; margin: 0 0 14px;
-      font-size: 20px; font-weight: 800; color: var(--crimson-main);
-      letter-spacing: -0.2px;
-    }
-
-    /* Countdown */
-    .cd-row {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    .cover-kicker {
+      font-size: 10.5px; font-weight: 400; letter-spacing: 3.4px;
+      text-transform: uppercase; color: rgba(250, 246, 238, 0.78);
       margin-bottom: 18px;
     }
-    .cd-cell {
-      text-align: center; padding: 10px 4px; border-radius: 14px;
-      background: #fff; border: 1px solid rgba(197, 139, 40, 0.34);
-      box-shadow: 0 4px 14px rgba(136, 19, 29, 0.06);
+    .cover-title {
+      margin: 0; font-size: clamp(32px, 8.6vw, 42px);
+      font-weight: 500; line-height: 1.18; letter-spacing: 0.4px;
+      color: #fffaf2;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
     }
-    .cd-val {
-      font-size: 24px; font-weight: 800; color: var(--crimson-main);
-      line-height: 1.05; font-variant-numeric: tabular-nums;
+    .cover-sub {
+      margin-top: 12px; font-size: 12px; font-style: italic;
+      letter-spacing: 2px; color: rgba(250, 246, 238, 0.8);
     }
-    .cd-unit {
-      font-size: 10.5px; font-weight: 700; color: var(--ink-muted);
-      margin-top: 4px; text-transform: uppercase; letter-spacing: 0.4px;
+    .cover-guest {
+      margin-top: 22px; font-size: 14px; font-style: italic;
+      color: rgba(254, 243, 199, 0.92); min-height: 22px;
     }
+
+    .cover-seal-btn {
+      margin-top: 42px;
+      width: 96px; height: 96px; border-radius: 50%;
+      border: 1px solid rgba(250, 246, 238, 0.45);
+      background: radial-gradient(circle at 35% 30%, rgba(255, 250, 242, 0.22), rgba(250, 246, 238, 0.06));
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #fffaf2;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; font-family: inherit;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      animation: softPulse 3.2s ease-in-out infinite;
+      transition: transform 0.2s ease;
+    }
+    .cover-seal-btn:active { transform: scale(0.94); }
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), 0 0 0 0 rgba(250, 246, 238, 0.22); }
+      50% { box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35), 0 0 0 14px rgba(250, 246, 238, 0); }
+    }
+    .cover-seal-btn span:first-child { font-size: 15px; font-weight: 500; letter-spacing: 1px; }
+    .cover-seal-btn span:last-child { font-size: 9.5px; letter-spacing: 1.6px; opacity: 0.78; margin-top: 3px; text-transform: uppercase; }
+
+    /* ================= STAGE 2: SEAMLESS ONE-CANVAS COTTON PAPER ================= */
+    .paper-canvas {
+      position: relative;
+      width: 100%; max-width: 480px; margin: 0 auto;
+      background-color: var(--cream);
+      background-image: url("/media/tex_paper.jpg");
+      background-size: 100% auto;
+      background-repeat: repeat-y;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.5);
+      padding-bottom: 64px;
+      overflow-x: clip;
+    }
+
+    /* Seamless Hero Photo with Soft Edge Dissolve (Zero Hard Box!) */
+    .hero-photo-bleed {
+      position: relative; width: 100%; overflow: hidden;
+      background: var(--cream);
+    }
+    .hero-photo-bleed img {
+      width: 100%; height: auto; display: block;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 66%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 66%, rgba(0,0,0,0) 100%);
+      animation: kenBurns 16s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.045); }
+    }
+
+    .hero-title-block {
+      position: relative; margin-top: -36px; z-index: 4;
+      padding: 0 26px; text-align: center;
+    }
+    .eyebrow {
+      font-size: 10px; font-weight: 500; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--ink-muted);
+    }
+    .main-title {
+      margin: 10px 0 6px;
+      font-size: clamp(30px, 8vw, 38px); font-weight: 500;
+      line-height: 1.15; color: var(--ink); letter-spacing: 0.2px;
+    }
+    .main-sub {
+      font-size: 13.5px; font-style: italic;
+      color: var(--ink-body); letter-spacing: 0.6px;
+    }
+    .date-line {
+      margin-top: 14px; font-size: 12px; letter-spacing: 2.2px;
+      text-transform: uppercase; color: var(--ink-muted);
+    }
+
+    /* Delicate Hairline Whisper */
+    .whisper-line {
+      width: 140px; height: 1px; margin: 36px auto;
+      background: linear-gradient(90deg, transparent, rgba(110, 16, 28, 0.28), transparent);
+    }
+
+    /* Typewriter Letter */
+    .section-pad { padding: 0 28px; text-align: center; }
+    .salutation {
+      font-size: 16.5px; font-style: italic; font-weight: 500;
+      color: var(--ink); margin-bottom: 12px; min-height: 24px;
+    }
+    .letter-text {
+      font-size: 14px; line-height: 1.9; color: var(--ink-body);
+      margin: 0 auto; max-width: 350px; min-height: 92px;
+      cursor: pointer;
+    }
+    .type-cursor {
+      display: inline-block; width: 1.5px; height: 1em;
+      background: var(--ink); vertical-align: -2px; margin-left: 2px;
+      animation: blinkCursor 0.85s steps(2) infinite;
+    }
+    @keyframes blinkCursor { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    .skip-hint {
+      margin-top: 10px; font-size: 10.5px; font-style: italic;
+      color: var(--ink-muted); min-height: 14px; transition: opacity 0.3s ease;
+    }
+
+    /* Editorial Section Headings (Consistent Soft Weight) */
+    .sec-kicker {
+      font-size: 10px; font-weight: 500; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--ink-muted); margin-bottom: 6px;
+    }
+    .sec-heading {
+      margin: 0 0 18px; font-size: 23px; font-weight: 500;
+      color: var(--ink); letter-spacing: 0.2px;
+    }
+
+    /* Venue & Minimalist Countdown */
+    .venue-name {
+      font-size: 22px; font-weight: 500; color: var(--ink); margin: 0 0 8px;
+    }
+    .venue-details {
+      font-size: 13.5px; line-height: 1.8; color: var(--ink-body);
+      margin: 0 0 24px;
+    }
+    .cd-minimal {
+      display: flex; justify-content: center; align-items: baseline; gap: 14px;
+      margin-bottom: 26px;
+    }
+    .cd-item { text-align: center; min-width: 42px; }
+    .cd-num {
+      font-size: 26px; font-weight: 500; color: var(--ink);
+      font-variant-numeric: tabular-nums; line-height: 1;
+    }
+    .cd-lbl {
+      margin-top: 6px; font-size: 9.5px; letter-spacing: 1.4px;
+      text-transform: uppercase; color: var(--ink-muted);
+    }
+    .cd-sep { font-size: 16px; color: rgba(110, 16, 28, 0.35); }
     .cd-done {
-      display: none; text-align: center; font-weight: 700; font-size: 14px;
-      color: var(--crimson-main); margin-bottom: 14px;
+      display: none; font-size: 14px; font-style: italic;
+      color: var(--ink); margin-bottom: 22px;
     }
 
-    /* Location & Time */
-    .meta-stack { text-align: center; display: flex; flex-direction: column; gap: 13px; }
-    .meta-kicker {
-      font-size: 10.5px; font-weight: 800; letter-spacing: 1.8px;
-      color: var(--gold-foil); text-transform: uppercase;
+    .map-links {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 12px;
     }
-    .meta-main {
-      font-size: 18px; font-weight: 800; color: var(--ink-dark); margin-top: 3px;
+    .btn-editorial {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 22px; border-radius: 999px; text-decoration: none;
+      font-size: 12.5px; font-weight: 500; letter-spacing: 0.4px;
+      color: var(--cream); background: var(--burgundy);
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
-    .meta-sub { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; line-height: 1.45; }
-
-    .map-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 16px; }
-    .btn-map {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 11px 8px; border-radius: 999px; text-decoration: none;
-      font-size: 12.5px; font-weight: 700; transition: transform 0.15s ease;
+    .btn-editorial.ghost {
+      background: transparent; color: var(--ink);
+      border: 1px solid rgba(110, 16, 28, 0.32);
     }
-    .btn-map:active { transform: scale(0.96); }
-    .btn-gg {
-      background: linear-gradient(135deg, #9f1d28, #6b0f17);
-      color: #fffbeb; box-shadow: 0 6px 18px rgba(136, 19, 29, 0.25);
-    }
-    .btn-am {
-      background: #fff; border: 1px solid rgba(136, 19, 29, 0.35); color: var(--crimson-main);
-    }
+    .btn-editorial:active { transform: scale(0.96); }
     .copy-link {
-      display: block; width: 100%; margin-top: 10px; padding: 6px;
-      background: transparent; border: none; color: var(--ink-muted);
-      font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
-      text-decoration: underline dotted rgba(136, 19, 29, 0.35);
+      border: none; background: transparent; color: var(--ink-muted);
+      font-size: 11.5px; font-style: italic; cursor: pointer; font-family: inherit;
+      text-decoration: underline dotted rgba(110, 16, 28, 0.32);
+      padding: 4px 8px;
     }
 
-    /* Editorial Roman-Numeral Program */
-    .editorial-timeline {
-      position: relative; padding-left: 34px;
-      display: flex; flex-direction: column; gap: 18px; margin-top: 6px;
+    /* Seamless Program Flow (Same Cotton Paper!) */
+    .program-flow {
+      max-width: 340px; margin: 0 auto; text-align: left;
+      position: relative; padding-left: 26px;
+      display: flex; flex-direction: column; gap: 24px;
     }
-    .editorial-timeline::before {
-      content: ""; position: absolute; left: 13px; top: 8px; bottom: 8px; width: 1px;
-      background: linear-gradient(180deg, rgba(197, 139, 40, 0.2), rgba(197, 139, 40, 0.7), rgba(197, 139, 40, 0.2));
+    .program-flow::before {
+      content: ""; position: absolute; left: 4px; top: 8px; bottom: 8px;
+      width: 1px; background: var(--hairline);
     }
-    .et-item {
-      position: relative; padding-bottom: 14px;
-      border-bottom: 1px dashed rgba(197, 139, 40, 0.24);
+    .pf-step { position: relative; }
+    .pf-dot {
+      position: absolute; left: -25px; top: 7px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--burgundy); opacity: 0.8;
     }
-    .et-item:last-child { padding-bottom: 0; border-bottom: none; }
-    .et-num {
-      position: absolute; left: -34px; top: 0;
-      width: 27px; height: 27px; border-radius: 50%;
-      background: var(--ivory); border: 1px solid var(--gold-foil);
-      color: var(--crimson-main); font-size: 12px; font-weight: 700;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 2px 8px rgba(136, 19, 29, 0.08);
+    .pf-time {
+      font-size: 11px; letter-spacing: 2px; color: var(--ink-muted);
+      margin-bottom: 3px;
     }
-    .et-title { font-size: 15px; font-weight: 700; color: var(--crimson-main); line-height: 1.35; }
-    .et-desc { margin: 4px 0 0; font-size: 12.8px; line-height: 1.6; color: var(--ink-muted); }
-    .et-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .et-tag {
-      font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
-      background: #fff; border: 1px solid rgba(197, 139, 40, 0.45); color: var(--ink-dark);
+    .pf-title {
+      font-size: 15.5px; font-weight: 500; color: var(--ink); margin-bottom: 4px;
+    }
+    .pf-desc {
+      font-size: 13px; line-height: 1.7; color: var(--ink-body); margin: 0;
     }
 
-    /* ================= CURATED 3-PHOTO GALLERY BELOW ================= */
-    .album-lead {
-      text-align: center; font-size: 12.5px; color: var(--ink-muted);
-      margin: -6px 0 16px; line-height: 1.5;
+    /* Serene Editorial Photo Series (No Box Clutter, Smooth Fade-Ins) */
+    .photo-series {
+      display: flex; flex-direction: column; gap: 34px;
+      padding: 0 22px;
     }
-    .gallery-stage {
-      position: relative; background: #fff; padding: 8px 8px 14px;
-      border-radius: 18px; border: 1px solid rgba(197, 139, 40, 0.48);
-      box-shadow: 0 14px 36px rgba(88, 10, 16, 0.14); touch-action: pan-y;
+    .photo-entry {
+      text-align: center; cursor: zoom-in;
     }
-    .gallery-img-box {
-      position: relative; width: 100%; border-radius: 12px; overflow: hidden;
-      cursor: zoom-in; background: var(--ivory-warm);
+    .photo-entry img {
+      width: 100%; height: auto; display: block;
+      border-radius: 6px;
+      box-shadow: 0 18px 42px rgba(61, 6, 14, 0.11);
+      transition: transform 0.35s ease;
     }
-    .gallery-img-box img {
-      width: 100%; height: auto; display: block; transition: opacity 0.35s ease;
+    .photo-entry:active img { transform: scale(0.985); }
+    .photo-cap-title {
+      margin: 14px 0 4px; font-size: 15.5px; font-weight: 500;
+      color: var(--ink);
     }
-    .gal-arrow {
-      position: absolute; top: 50%; transform: translateY(-50%);
-      width: 34px; height: 34px; border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      background: rgba(56, 18, 22, 0.56); color: #fff;
-      font-size: 18px; font-weight: 700; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; backdrop-filter: blur(6px);
-    }
-    .gal-prev { left: 8px; }
-    .gal-next { right: 8px; }
-    .gal-caption { text-align: center; padding: 12px 8px 2px; }
-    .gal-caption h4 { margin: 0; font-size: 16px; font-weight: 800; color: var(--crimson-main); }
-    .gal-caption p { margin: 4px 0 0; font-size: 12.2px; color: var(--ink-muted); line-height: 1.5; }
-
-    .thumb-strip {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px;
-      margin-top: 12px; max-width: 300px; margin-left: auto; margin-right: auto;
-    }
-    .thumb-item {
-      padding: 3px; border-radius: 10px; border: 1.5px solid transparent;
-      background: #fff; cursor: pointer; opacity: 0.62;
-      transition: all 0.25s ease; overflow: hidden;
-    }
-    .thumb-item.active {
-      opacity: 1; border-color: var(--crimson-main);
-      box-shadow: 0 4px 12px rgba(136, 19, 29, 0.22); transform: translateY(-2px);
-    }
-    .thumb-item img {
-      width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 7px; display: block;
+    .photo-cap-sub {
+      margin: 0 auto; max-width: 320px; font-size: 12.5px; font-style: italic;
+      line-height: 1.65; color: var(--ink-muted);
     }
 
-    /* Heart & Footer */
-    .heart-bar {
-      margin-top: 18px; padding: 13px 14px; border-radius: 16px;
-      background: rgba(136, 19, 29, 0.055); border: 1px solid rgba(197, 139, 40, 0.34);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    /* Closing */
+    .closing-wrap { padding: 0 28px; text-align: center; }
+    .closing-quote {
+      font-size: 14px; font-style: italic; line-height: 1.85;
+      color: var(--ink-body); max-width: 330px; margin: 0 auto 18px;
     }
-    .heart-txt { font-size: 12px; color: var(--ink-muted); line-height: 1.4; }
-    .heart-txt strong { display: block; color: var(--crimson-main); font-size: 13.5px; }
-    .heart-cta {
-      flex-shrink: 0; padding: 9px 15px; border-radius: 999px; border: none;
-      background: linear-gradient(135deg, #be123c, #88131d);
-      color: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
-      box-shadow: 0 6px 16px rgba(136, 19, 29, 0.28);
+    .closing-sign {
+      font-size: 14px; font-weight: 500; letter-spacing: 2.2px;
+      color: var(--ink); margin-bottom: 22px;
     }
-    .heart-cta:active { transform: scale(0.93); }
+    .heart-btn {
+      padding: 10px 24px; border-radius: 999px;
+      border: 1px solid rgba(110, 16, 28, 0.32);
+      background: transparent; color: var(--ink);
+      font-size: 12.5px; font-weight: 500; cursor: pointer; font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    .heart-btn:active { background: var(--burgundy); color: var(--cream); transform: scale(0.96); }
+    .heart-meta {
+      margin-top: 10px; font-size: 11.5px; font-style: italic; color: var(--ink-muted);
+    }
 
-    .sign-footer {
-      text-align: center; padding: 20px 8px 2px;
-      font-size: 12.5px; color: var(--ink-muted); line-height: 1.65;
+    /* Gentle Scroll Reveal */
+    .reveal {
+      opacity: 0; transform: translateY(18px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .sign-footer img { width: 52px; height: 52px; object-fit: contain; margin-bottom: 4px; }
-    .sign-footer strong { font-size: 14.5px; font-weight: 700; color: var(--crimson-main); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
 
     /* Lightbox */
     .lightbox {
       position: fixed; inset: 0; z-index: 150;
-      background: rgba(18, 2, 4, 0.94); backdrop-filter: blur(10px);
+      background: rgba(24, 3, 6, 0.94); backdrop-filter: blur(10px);
       display: none; flex-direction: column; align-items: center; justify-content: center;
       padding: 18px;
     }
     .lightbox.open { display: flex; }
     .lightbox img {
-      max-width: 100%; max-height: 75dvh; border-radius: 14px;
-      border: 1.5px solid #fef08a; object-fit: contain;
+      max-width: 100%; max-height: 76dvh; border-radius: 6px; object-fit: contain;
     }
-    .lb-text { text-align: center; margin-top: 12px; max-width: 440px; }
-    .lb-text h4 { margin: 0; color: #fde047; font-size: 16px; }
-    .lb-text p { margin: 5px 0 0; color: #fffbeb; font-size: 13px; line-height: 1.45; }
+    .lb-text { text-align: center; margin-top: 14px; max-width: 420px; }
+    .lb-text h4 { margin: 0; color: var(--cream); font-size: 15.5px; font-weight: 500; }
+    .lb-text p { margin: 6px 0 0; color: rgba(250, 246, 238, 0.82); font-size: 12.5px; font-style: italic; line-height: 1.5; }
     .lb-close {
       position: fixed; top: 14px; right: 14px; width: 38px; height: 38px;
-      border-radius: 50%; border: 1px solid rgba(254, 240, 138, 0.65);
-      background: rgba(40, 4, 8, 0.85); color: #fff; font-size: 18px; cursor: pointer;
+      border-radius: 50%; border: 1px solid rgba(250, 246, 238, 0.45);
+      background: rgba(48, 4, 10, 0.8); color: #fff; font-size: 16px; cursor: pointer;
     }
 
     .toast {
-      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(18px);
-      z-index: 160; padding: 9px 16px; border-radius: 999px;
-      background: #450a0a; border: 1px solid #fde047;
-      color: #fef9c3; font-size: 12.5px; font-weight: 700;
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(18px);
+      z-index: 160; padding: 9px 18px; border-radius: 999px;
+      background: var(--burgundy-deep); border: 1px solid rgba(250, 246, 238, 0.35);
+      color: var(--cream); font-size: 12.5px; font-weight: 400;
       opacity: 0; pointer-events: none; transition: all 0.25s ease;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .float-heart {
       position: fixed; z-index: 140; pointer-events: none;
-      font-size: 20px; animation: floatHeartUp 1.3s ease-out forwards;
+      font-size: 18px; animation: floatHeartUp 1.3s ease-out forwards;
     }
     @keyframes floatHeartUp {
       0% { opacity: 1; transform: translateY(0) scale(0.8); }
-      100% { opacity: 0; transform: translateY(-120px) scale(1.4); }
+      100% { opacity: 0; transform: translateY(-120px) scale(1.35); }
     }
   </style>
 </head>
@@ -605,293 +409,175 @@
   <canvas id="fxBlossoms"></canvas>
   <canvas id="fxConfetti"></canvas>
 
-  <!-- Pure MP3 53s Music Loop (Zero Video Stream, Never Triggers Video Player) -->
+  <!-- Pure MP3 53s Seamless Audio (No Video Track) -->
   <audio id="bgMusicPlayer" src="/media/invite_music.mp3" loop preload="auto"></audio>
 
-  <!-- Minimal Floating Controls -->
+  <!-- Floating Controls -->
   <div class="top-bar">
-    <button id="musicBtn" class="glass-pill music-pill" type="button">
+    <button id="musicBtn" class="soft-pill music-pill" type="button">
       <span class="music-bars"><i></i><i></i><i></i></span>
       <span id="musicLabel" data-i18n="musicOff">Nhạc Tết</span>
     </button>
-    <div class="glass-pill lang-pill" role="group" aria-label="Language">
+    <div class="soft-pill lang-pill" role="group" aria-label="Language">
       <button id="btnVi" class="lang-btn active" type="button">VN</button>
       <button id="btnCn" class="lang-btn" type="button">CN</button>
     </div>
   </div>
 
-  <!-- Stage 1: Wedding Gate-Fold Silk Curtains / 2 Doors -->
-  <section id="gateScreen" class="gate-screen">
-    <div class="door door-left"></div>
-    <div class="door door-right"></div>
+  <!-- STAGE 1: PHOTOREALISTIC BURGUNDY VELVET COVER -->
+  <section id="coverScreen" class="cover-screen">
+    <div class="cover-kicker" data-i18n="coverKicker">TRÂN TRỌNG KÍNH MỜI</div>
+    <h1 class="cover-title" data-i18n="coverTitle">Year End Party 2027</h1>
+    <div class="cover-sub" data-i18n="coverSub">Fukang Technology · FATP-PE-EMD</div>
+    <div id="coverGuest" class="cover-guest"></div>
 
-    <!-- Draped Crimson Silk Valance + Gold Tassels on Top of the Doors -->
-    <svg class="gate-valance" viewBox="0 0 480 96" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="silkSwag" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#b91c28" />
-          <stop offset="55%" stop-color="#88131d" />
-          <stop offset="100%" stop-color="#58080f" />
-        </linearGradient>
-      </defs>
-      <path d="M0,0 L480,0 L480,44 Q420,76 360,42 Q300,74 240,36 Q180,74 120,42 Q60,76 0,44 Z" fill="url(#silkSwag)" stroke="#fde047" stroke-width="1.6" />
-      <path d="M0,26 Q60,58 120,28 Q180,58 240,22 Q300,58 360,28 Q420,58 480,26" fill="none" stroke="rgba(254,240,138,0.45)" stroke-width="1.2" />
-      <!-- Swinging Golden Silk Tassels -->
-      <g class="tassel-sway" transform="translate(120,42)">
-        <circle cx="0" cy="4" r="4" fill="#fbbf24" />
-        <line x1="-2" y1="8" x2="-3" y2="28" stroke="#fde047" stroke-width="1.8" />
-        <line x1="0" y1="8" x2="0" y2="31" stroke="#f59e0b" stroke-width="2" />
-        <line x1="2" y1="8" x2="3" y2="28" stroke="#fde047" stroke-width="1.8" />
-      </g>
-      <g class="tassel-sway delay" transform="translate(360,42)">
-        <circle cx="0" cy="4" r="4" fill="#fbbf24" />
-        <line x1="-2" y1="8" x2="-3" y2="28" stroke="#fde047" stroke-width="1.8" />
-        <line x1="0" y1="8" x2="0" y2="31" stroke="#f59e0b" stroke-width="2" />
-        <line x1="2" y1="8" x2="3" y2="28" stroke="#fde047" stroke-width="1.8" />
-      </g>
-    </svg>
-
-    <div id="gateCenter" class="gate-center">
-      <div class="gate-eyebrow" data-i18n="envEyebrow">FUKANG TECHNOLOGY · FATP-PE-EMD</div>
-      <h2 class="gate-heading" data-i18n="gateHeading">Thiệp Mời Tiệc Tất Niên</h2>
-      <div id="gateGuest" class="gate-guest"></div>
-
-      <div class="seal-ring">
-        <div class="seal-orbit"></div>
-        <div class="wax-seal">
-          <b>2027</b>
-          <span data-i18n="sealTag">MỞ THIỆP</span>
-        </div>
-      </div>
-
-      <button id="openBtn" class="gate-cta" type="button" data-i18n="openBtn">
-        CHẠM ĐỂ MỞ CỬA THIỆP ✨
-      </button>
-      <div class="gate-subdate" data-i18n="envDateHint">09:00 · 03/01/2027 · Nhà Hàng Hương Quê</div>
-    </div>
+    <button id="openBtn" class="cover-seal-btn" type="button">
+      <span data-i18n="openLabel">Mở Thiệp</span>
+      <span data-i18n="openSub">03 · 01 · 2027</span>
+    </button>
   </section>
 
-  <!-- Stage 2: Wedding-Style Ivory Card -->
-  <main id="inviteShell" class="invite-shell">
-    <article class="paper-card">
-      <!-- Top Draped Red & Gold Silk Valance Inside the Card -->
-      <svg class="card-silk-valance" viewBox="0 0 480 84" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="cardSwag" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#9f1d28" />
-            <stop offset="65%" stop-color="#780e17" />
-            <stop offset="100%" stop-color="#5a080f" />
-          </linearGradient>
-        </defs>
-        <path d="M0,0 L480,0 L480,34 Q400,66 320,34 Q240,60 160,34 Q80,66 0,34 Z" fill="url(#cardSwag)" stroke="#e5b84b" stroke-width="1.8" />
-        <path d="M0,20 Q80,48 160,22 Q240,46 320,22 Q400,48 480,20" fill="none" stroke="rgba(254,240,138,0.45)" stroke-width="1.1" />
-        <g class="tassel-sway" transform="translate(160,34)">
-          <circle cx="0" cy="3" r="3.5" fill="#fbbf24" />
-          <line x1="-2" y1="7" x2="-3" y2="24" stroke="#f59e0b" stroke-width="1.6" />
-          <line x1="0" y1="7" x2="0" y2="27" stroke="#d97706" stroke-width="1.8" />
-          <line x1="2" y1="7" x2="3" y2="24" stroke="#f59e0b" stroke-width="1.6" />
-        </g>
-        <g class="tassel-sway delay" transform="translate(320,34)">
-          <circle cx="0" cy="3" r="3.5" fill="#fbbf24" />
-          <line x1="-2" y1="7" x2="-3" y2="24" stroke="#f59e0b" stroke-width="1.6" />
-          <line x1="0" y1="7" x2="0" y2="27" stroke="#d97706" stroke-width="1.8" />
-          <line x1="2" y1="7" x2="3" y2="24" stroke="#f59e0b" stroke-width="1.6" />
-        </g>
-      </svg>
+  <!-- STAGE 2: SEAMLESS EDITORIAL COTTON-PAPER INVITATION -->
+  <main id="paperCanvas" class="paper-canvas">
+    <!-- Hero Photo Dissolving Smoothly into Cotton Paper -->
+    <div class="hero-photo-bleed">
+      <img src="/media/invite_3.jpg" alt="Đại Gia Đình FATP-PE-EMD" />
+    </div>
 
-      <!-- Drawn Floral Corners (Hoa Mai & Hoa Đào) -->
-      <svg class="floral-corner fc-tl" viewBox="0 0 120 120" aria-hidden="true">
-        <path d="M8 92 Q26 42 86 14" stroke="#b45309" stroke-width="1.8" fill="none" opacity="0.7" />
-        <g transform="translate(34,42)">
-          <circle cx="0" cy="-7" r="5.5" fill="#fda4af" /><circle cx="6.5" cy="-2" r="5.5" fill="#fda4af" />
-          <circle cx="4" cy="5.5" r="5.5" fill="#fda4af" /><circle cx="-4" cy="5.5" r="5.5" fill="#fda4af" />
-          <circle cx="-6.5" cy="-2" r="5.5" fill="#fda4af" /><circle cx="0" cy="0" r="2.6" fill="#fde047" />
-        </g>
-        <g transform="translate(68,20) scale(0.88)">
-          <circle cx="0" cy="-7" r="5.5" fill="#facc15" /><circle cx="6.5" cy="-2" r="5.5" fill="#facc15" />
-          <circle cx="4" cy="5.5" r="5.5" fill="#facc15" /><circle cx="-4" cy="5.5" r="5.5" fill="#facc15" />
-          <circle cx="-6.5" cy="-2" r="5.5" fill="#facc15" /><circle cx="0" cy="0" r="2.5" fill="#be123c" />
-        </g>
-      </svg>
+    <header class="hero-title-block">
+      <div class="eyebrow" data-i18n="heroEyebrow">FUKANG TECHNOLOGY · FATP-PE-EMD</div>
+      <h1 class="main-title" data-i18n="heroTitle">Year End Party 2027</h1>
+      <div class="main-sub" data-i18n="heroSub">Tiệc Tất Niên &amp; Chào Xuân Mới</div>
+      <div class="date-line" data-i18n="heroDateLine">CHỦ NHẬT · 03 THÁNG 01, 2027 · 09:00 SÁNG</div>
+    </header>
 
-      <svg class="floral-corner fc-tr" viewBox="0 0 120 120" aria-hidden="true">
-        <path d="M8 92 Q26 42 86 14" stroke="#b45309" stroke-width="1.8" fill="none" opacity="0.7" />
-        <g transform="translate(36,44)">
-          <circle cx="0" cy="-7" r="5.5" fill="#facc15" /><circle cx="6.5" cy="-2" r="5.5" fill="#facc15" />
-          <circle cx="4" cy="5.5" r="5.5" fill="#facc15" /><circle cx="-4" cy="5.5" r="5.5" fill="#facc15" />
-          <circle cx="-6.5" cy="-2" r="5.5" fill="#facc15" /><circle cx="0" cy="0" r="2.5" fill="#be123c" />
-        </g>
-        <g transform="translate(68,22) scale(0.84)">
-          <circle cx="0" cy="-7" r="5.5" fill="#fda4af" /><circle cx="6.5" cy="-2" r="5.5" fill="#fda4af" />
-          <circle cx="4" cy="5.5" r="5.5" fill="#fda4af" /><circle cx="-4" cy="5.5" r="5.5" fill="#fda4af" />
-          <circle cx="-6.5" cy="-2" r="5.5" fill="#fda4af" /><circle cx="0" cy="0" r="2.5" fill="#fde047" />
-        </g>
-      </svg>
+    <div class="whisper-line reveal"></div>
 
-      <svg class="floral-corner fc-br" viewBox="0 0 120 120" aria-hidden="true">
-        <path d="M8 92 Q26 42 86 14" stroke="#b45309" stroke-width="1.8" fill="none" opacity="0.7" />
-        <g transform="translate(36,44)">
-          <circle cx="0" cy="-7" r="5.5" fill="#facc15" /><circle cx="6.5" cy="-2" r="5.5" fill="#facc15" />
-          <circle cx="4" cy="5.5" r="5.5" fill="#facc15" /><circle cx="-4" cy="5.5" r="5.5" fill="#facc15" />
-          <circle cx="-6.5" cy="-2" r="5.5" fill="#facc15" /><circle cx="0" cy="0" r="2.5" fill="#be123c" />
-        </g>
-        <g transform="translate(68,22) scale(0.84)">
-          <circle cx="0" cy="-7" r="5.5" fill="#fda4af" /><circle cx="6.5" cy="-2" r="5.5" fill="#fda4af" />
-          <circle cx="4" cy="5.5" r="5.5" fill="#fda4af" /><circle cx="-4" cy="5.5" r="5.5" fill="#fda4af" />
-          <circle cx="-6.5" cy="-2" r="5.5" fill="#fda4af" /><circle cx="0" cy="0" r="2.5" fill="#fde047" />
-        </g>
-      </svg>
+    <!-- Letter ("Chạy chữ dần dần") -->
+    <section class="section-pad reveal">
+      <div id="salutation" class="salutation"></div>
+      <p id="noteStage" class="letter-text">
+        <span id="typedText"></span><span id="typeCursor" class="type-cursor"></span>
+      </p>
+      <div id="skipHint" class="skip-hint" data-i18n="skipHint">Chạm vào chữ để hiện trọn vẹn</div>
+    </section>
 
-      <div class="card-content">
-        <!-- Wedding-Style Hero with Watermark 2027, Save-the-Date Ribbon & Arch Cover Photo -->
-        <header class="wedding-hero">
-          <div class="save-kicker" data-i18n="saveKicker">SAVE THE DATE · FATP-PE-EMD</div>
+    <div class="whisper-line reveal"></div>
 
-          <div class="title-layered">
-            <div class="watermark-year" aria-hidden="true">2027</div>
-            <h1 class="hero-title" data-i18n="heroTitle">Year End Party 2027</h1>
-            <div class="hero-sub" data-i18n="heroSub">TIỆC TẤT NIÊN · FUKANG TECHNOLOGY</div>
-          </div>
+    <!-- Time, Venue & Countdown -->
+    <section class="section-pad reveal">
+      <div class="sec-kicker" data-i18n="venueKicker">ĐỊA ĐIỂM HỘI NGỘ</div>
+      <h2 class="venue-name" data-i18n="venueName">Nhà Hàng Hương Quê</h2>
+      <p class="venue-details" data-i18n="venueDetails">
+        P. Nếnh, Bắc Ninh, Việt Nam<br />
+        Đón khách lúc 09:00 sáng · Chủ Nhật, ngày 03/01/2027
+      </p>
 
-          <div class="date-ribbon">
-            <span data-i18n="ribDay">CHỦ NHẬT</span>
-            <span class="sep">|</span>
-            <b>03 · 01 · 2027</b>
-            <span class="sep">|</span>
-            <span data-i18n="ribTime">09:00 SÁNG</span>
-          </div>
-
-          <!-- Wedding Arch Frame featuring the Full Department Photo -->
-          <div class="arch-wrap">
-            <div class="arch-inner">
-              <img src="/media/invite_3.jpg" alt="Đại Gia Đình FATP-PE-EMD" />
-            </div>
-            <div class="arch-mascot-tag">
-              <img src="/media/chibi_1.png" alt="Chibi Dê" />
-            </div>
-          </div>
-        </header>
-
-        <!-- Typewriter Letter -->
-        <section id="letterStage" class="letter-stage">
-          <div id="letterSalutation" class="letter-salutation"></div>
-          <p class="letter-body">
-            <span id="typedText"></span><span id="typeCursor" class="type-cursor"></span>
-          </p>
-          <div id="skipHint" class="letter-skip-hint" data-i18n="skipHint">Chạm để hiện trọn lời mời ✨</div>
-        </section>
-
-        <div class="ornament-divider reveal"><span>✿ ✦ ✿</span></div>
-
-        <!-- Countdown & Event Details -->
-        <section class="reveal">
-          <h2 class="sec-title" data-i18n="timeVenueHeading">Thời Gian &amp; Địa Điểm</h2>
-
-          <div id="cdRow" class="cd-row">
-            <div class="cd-cell"><div id="cdDays" class="cd-val">--</div><div class="cd-unit" data-i18n="cdDays">Ngày</div></div>
-            <div class="cd-cell"><div id="cdHours" class="cd-val">--</div><div class="cd-unit" data-i18n="cdHours">Giờ</div></div>
-            <div class="cd-cell"><div id="cdMins" class="cd-val">--</div><div class="cd-unit" data-i18n="cdMins">Phút</div></div>
-            <div class="cd-cell"><div id="cdSecs" class="cd-val">--</div><div class="cd-unit" data-i18n="cdSecs">Giây</div></div>
-          </div>
-          <div id="cdDone" class="cd-done" data-i18n="cdDone">🎉 Ngày hội đã điểm — Hẹn gặp bạn tại bữa tiệc!</div>
-
-          <div class="meta-stack">
-            <div>
-              <div class="meta-kicker" data-i18n="timeKicker">THỜI GIAN ĐÓN KHÁCH</div>
-              <div class="meta-main" data-i18n="timeMain">09:00 Sáng · Chủ Nhật, 03/01/2027</div>
-              <div class="meta-sub" data-i18n="timeSub">Đón khách check-in &amp; quét QR khởi động lúc 09:00 đúng</div>
-            </div>
-            <div>
-              <div class="meta-kicker" data-i18n="venueKicker">ĐỊA ĐIỂM HỘI NGỘ</div>
-              <div class="meta-main" data-i18n="venueMain">Nhà Hàng Hương Quê</div>
-              <div class="meta-sub" data-i18n="venueSub">P. Nếnh, Bắc Ninh, Việt Nam · Tọa độ: 21.236320, 106.111668</div>
-            </div>
-          </div>
-
-          <div class="map-row">
-            <a class="btn-map btn-gg" href="https://www.google.com/maps/search/?api=1&query=21.236320,106.111668" target="_blank" rel="noopener">
-              <span data-i18n="btnGoogle">Mở Google Maps</span>
-            </a>
-            <a class="btn-map btn-am" href="https://maps.apple.com/place?address=P.%20N%E1%BA%BFnh,%20B%E1%BA%AFc%20Ninh,%20Vi%E1%BB%87t%20Nam&coordinate=21.236320,106.111668&name=Nh%C3%A0%20H%C3%A0ng%20H%C6%B0%C6%A1ng%20Qu%C3%AA&place-id=I9B545CF23205C5E&map=explore" target="_blank" rel="noopener">
-              <span data-i18n="btnApple">Mở Apple Maps</span>
-            </a>
-          </div>
-          <button id="copyAddrBtn" class="copy-link" type="button" data-i18n="copyAddr">
-            Sao chép địa chỉ Nhà Hàng Hương Quê
-          </button>
-        </section>
-
-        <div class="ornament-divider reveal"><span>✿ ✦ ✿</span></div>
-
-        <!-- Program Highlights -->
-        <section class="reveal">
-          <h2 class="sec-title" data-i18n="programHeading">Chương Trình Ngày Hội</h2>
-
-          <div class="editorial-timeline">
-            <div class="et-item">
-              <div class="et-num">I</div>
-              <div class="et-title" data-i18n="p1Title">Khởi Động Đua Dê QR &amp; Gieo Quẻ Đầu Xuân</div>
-              <p class="et-desc" data-i18n="p1Desc"></p>
-            </div>
-            <div class="et-item">
-              <div class="et-num">II</div>
-              <div class="et-title" data-i18n="p2Title">Video Tri Ân &amp; Phát Biểu Đầu Năm</div>
-              <p class="et-desc" data-i18n="p2Desc"></p>
-            </div>
-            <div class="et-item">
-              <div class="et-num">III</div>
-              <div class="et-title" data-i18n="p3Title">3 Trò Chơi Sân Khấu Sôi Động</div>
-              <p class="et-desc" data-i18n="p3Desc"></p>
-              <div class="et-tags">
-                <span class="et-tag" data-i18n="g1">Đoán Chữ</span>
-                <span class="et-tag" data-i18n="g2">Đoán Bài Hát</span>
-                <span class="et-tag" data-i18n="g3">Hát Chuyền Nhạc</span>
-              </div>
-            </div>
-            <div class="et-item">
-              <div class="et-num">IV</div>
-              <div class="et-title" data-i18n="p4Title">3 Màn Bốc Thưởng May Mắn</div>
-              <p class="et-desc" data-i18n="p4Desc"></p>
-            </div>
-          </div>
-        </section>
-
-        <div class="ornament-divider reveal"><span>✿ ✦ ✿</span></div>
-
-        <!-- Curated 3-Photo Album Below (Total 4 Distinct Photos Across Card!) -->
-        <section class="reveal">
-          <h2 class="sec-title" data-i18n="albumHeading">Khoảnh Khắc Đáng Nhớ</h2>
-          <p class="album-lead" data-i18n="albumLead"></p>
-
-          <div id="galleryStage" class="gallery-stage">
-            <div id="galImgBox" class="gallery-img-box">
-              <img id="galImg" src="/media/invite_5.jpg" alt="Kỷ niệm FATP-PE-EMD" />
-              <button id="galPrev" class="gal-arrow gal-prev" type="button" aria-label="Previous">‹</button>
-              <button id="galNext" class="gal-arrow gal-next" type="button" aria-label="Next">›</button>
-            </div>
-            <div class="gal-caption">
-              <h4 id="galTitle"></h4>
-              <p id="galCap"></p>
-            </div>
-          </div>
-
-          <div id="thumbStrip" class="thumb-strip"></div>
-
-          <div class="heart-bar">
-            <div class="heart-txt">
-              <strong data-i18n="heartTitle">Gửi Ngàn Yêu Thương Tới Team ❤️</strong>
-              <span id="heartCountTxt"></span>
-            </div>
-            <button id="heartBtn" class="heart-cta" type="button" data-i18n="heartBtn">Thả Tim ❤️ +1</button>
-          </div>
-        </section>
-
-        <footer class="sign-footer reveal">
-          <img src="/media/chibi_3.png" alt="Chibi Chúc Xuân" />
-          <div id="footerHtml"></div>
-        </footer>
+      <div id="cdRow" class="cd-minimal">
+        <div class="cd-item"><div id="cdDays" class="cd-num">--</div><div class="cd-lbl" data-i18n="cdDays">Ngày</div></div>
+        <div class="cd-sep">·</div>
+        <div class="cd-item"><div id="cdHours" class="cd-num">--</div><div class="cd-lbl" data-i18n="cdHours">Giờ</div></div>
+        <div class="cd-sep">·</div>
+        <div class="cd-item"><div id="cdMins" class="cd-num">--</div><div class="cd-lbl" data-i18n="cdMins">Phút</div></div>
+        <div class="cd-sep">·</div>
+        <div class="cd-item"><div id="cdSecs" class="cd-num">--</div><div class="cd-lbl" data-i18n="cdSecs">Giây</div></div>
       </div>
-    </article>
+      <div id="cdDone" class="cd-done" data-i18n="cdDone">Ngày hội lớn đã điểm — Hẹn gặp mọi người tại bữa tiệc!</div>
+
+      <div class="map-links">
+        <a class="btn-editorial" href="https://www.google.com/maps/search/?api=1&query=21.236320,106.111668" target="_blank" rel="noopener" data-i18n="btnGoogle">Mở Google Maps</a>
+        <a class="btn-editorial ghost" href="https://maps.apple.com/place?address=P.%20N%E1%BA%BFnh,%20B%E1%BA%AFc%20Ninh,%20Vi%E1%BB%87t%20Nam&coordinate=21.236320,106.111668&name=Nh%C3%A0%20H%C3%A0ng%20H%C6%B0%C6%A1ng%20Qu%C3%AA&place-id=I9B545CF23205C5E&map=explore" target="_blank" rel="noopener" data-i18n="btnApple">Mở Apple Maps</a>
+      </div>
+      <button id="copyAddrBtn" class="copy-link" type="button" data-i18n="copyAddr">
+        Sao chép địa chỉ Nhà Hàng Hương Quê
+      </button>
+    </section>
+
+    <div class="whisper-line reveal"></div>
+
+    <!-- Seamless Program Flow -->
+    <section class="section-pad reveal">
+      <div class="sec-kicker" data-i18n="progKicker">CHƯƠNG TRÌNH NGÀY HỘI</div>
+      <h2 class="sec-heading" data-i18n="progHeading">Những Khoảnh Khắc Mong Chờ</h2>
+
+      <div class="program-flow">
+        <div class="pf-step">
+          <div class="pf-dot"></div>
+          <div class="pf-time">09:00</div>
+          <div class="pf-title" data-i18n="p1Title">Đón Khách · Đua Dê QR &amp; Gieo Quẻ Đầu Xuân</div>
+          <p class="pf-desc" data-i18n="p1Desc">Cả hội trường cùng quét mã QR nhấp tay cổ vũ Đua Dê sôi động và nhận Quẻ Đầu Xuân mang tên riêng từng người.</p>
+        </div>
+
+        <div class="pf-step">
+          <div class="pf-dot"></div>
+          <div class="pf-time">09:45</div>
+          <div class="pf-title" data-i18n="p2Title">Video Tri Ân &amp; Lời Chia Sẻ Đầu Năm</div>
+          <p class="pf-desc" data-i18n="p2Desc">Cùng nhìn lại hành trình tự hào của tập thể FATP-PE-EMD và lắng nghe tâm tình từ Ban lãnh đạo cùng đồng đội.</p>
+        </div>
+
+        <div class="pf-step">
+          <div class="pf-dot"></div>
+          <div class="pf-time">10:15</div>
+          <div class="pf-title" data-i18n="p3Title">3 Trò Chơi Sân Khấu Tương Tác</div>
+          <p class="pf-desc" data-i18n="p3Desc">Bùng nổ tiếng cười với Đoán Chữ, Đoán Bài Hát và Hát Chuyền Nhạc cùng nhiều phần quà hấp dẫn.</p>
+        </div>
+
+        <div class="pf-step">
+          <div class="pf-dot"></div>
+          <div class="pf-time">11:00</div>
+          <div class="pf-title" data-i18n="p4Title">3 Màn Bốc Thưởng May Mắn</div>
+          <p class="pf-desc" data-i18n="p4Desc">3 lượt bốc thăm tay minh bạch xen kẽ giữa chương trình — rinh loạt quà giá trị và Giải Đặc Biệt 2027.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="whisper-line reveal"></div>
+
+    <!-- Editorial Curated 3-Photo Album -->
+    <section>
+      <div class="section-pad reveal">
+        <div class="sec-kicker" data-i18n="albumKicker">KỶ NIỆM BỘ PHẬN</div>
+        <h2 class="sec-heading" data-i18n="albumHeading">Những Nụ Cười Đọng Lại</h2>
+      </div>
+
+      <div class="photo-series">
+        <figure class="photo-entry reveal" data-zoom="invite_5" style="margin:0;">
+          <img src="/media/invite_5.jpg" alt="Rước lộc đầu xuân" />
+          <figcaption>
+            <div class="photo-cap-title" data-i18n="cap5Title">Rước Lộc Đầu Xuân · Tràn Đầy May Mắn</div>
+            <p class="photo-cap-sub" data-i18n="cap5Sub">Bao lì xì đỏ thắm trên tay và niềm vui vỡ òa trên sân khấu — hứa hẹn năm 2027 đại thắng.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-entry reveal" data-zoom="invite_1" style="margin:0;">
+          <img src="/media/invite_1.jpg" alt="Tinh thần Fukang" />
+          <figcaption>
+            <div class="photo-cap-title" data-i18n="cap1Title">Tinh Thần Fukang · Đồng Lòng Vững Bước</div>
+            <p class="photo-cap-sub" data-i18n="cap1Sub">Trung thực, tin cậy, không ngừng hoàn thiện — nụ cười rạng rỡ của những đồng đội sát cánh mỗi ngày.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-entry reveal" data-zoom="invite_4" style="margin:0;">
+          <img src="/media/invite_4.jpg" alt="Bữa tiệc sum vầy" />
+          <figcaption>
+            <div class="photo-cap-title" data-i18n="cap4Title">Bữa Tiệc Rộn Ràng Tiếng Cười</div>
+            <p class="photo-cap-sub" data-i18n="cap4Sub">Nâng ly, vẫy tay và tận hưởng những phút giây sum vầy vui hết nấc bên bàn tiệc ấm cúng.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="whisper-line reveal"></div>
+
+    <!-- Serene Closing -->
+    <footer class="closing-wrap reveal">
+      <p class="closing-quote" data-i18n="closingMsg">
+        Sự hiện diện của bạn cùng những nụ cười rạng rỡ chính là món quà ý nghĩa nhất cho bữa tiệc tất niên của đại gia đình chúng ta.
+      </p>
+      <div class="closing-sign">FATP-PE-EMD · 2027</div>
+      <button id="heartBtn" class="heart-btn" type="button" data-i18n="heartBtn">Thả Tim Chúc Mừng ❤️ +1</button>
+      <div id="heartMeta" class="heart-meta"></div>
+    </footer>
   </main>
 
   <!-- Fullscreen Lightbox -->
@@ -907,173 +593,196 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    // ================= CURATED 3 PHOTOS FOR ALBUM (TOP ARCH USES invite_3.jpg -> ZERO DUPLICATION!) =================
-    const ALBUM_PHOTOS = [
-      {
+    const PHOTO_META = {
+      invite_5: {
         src: "/media/invite_5.jpg",
         viTitle: "Rước Lộc Đầu Xuân · Tràn Đầy May Mắn",
-        viCap: "Bao lì xì đỏ thắm trên tay và niềm vui vỡ òa trên sân khấu — hứa hẹn năm 2027 đại thắng!",
+        viCap: "Bao lì xì đỏ thắm trên tay và niềm vui vỡ òa trên sân khấu — hứa hẹn năm 2027 đại thắng.",
         zhTitle: "红火纳福 · 好运连连登台领奖",
         zhCap: "手握红彤彤的幸运红包在舞台上绽放笑容，祝愿 2027 红红火火！"
       },
-      {
+      invite_1: {
         src: "/media/invite_1.jpg",
         viTitle: "Tinh Thần Fukang · Đồng Lòng Vững Bước",
         viCap: "Trung thực, tin cậy, không ngừng hoàn thiện — nụ cười rạng rỡ của những đồng đội sát cánh mỗi ngày.",
         zhTitle: "富康精神 · 诚信可靠 精益求精",
         zhCap: "诚信可靠，精益求精——并肩作战的伙伴们最灿烂的笑容与默契点赞。"
       },
-      {
+      invite_4: {
         src: "/media/invite_4.jpg",
         viTitle: "Bữa Tiệc Rộn Ràng Tiếng Cười",
         viCap: "Nâng ly, vẫy tay và tận hưởng những phút giây sum vầy vui hết nấc bên bàn tiệc ấm cúng.",
         zhTitle: "欢聚盛宴 · 举杯畅饮笑声扬",
         zhCap: "围桌举杯、挥手欢呼，尽情享受属于团队的温馨聚餐时光。"
       }
-    ];
+    };
 
-    // ================= BILINGUAL COPY (VN / CN) =================
     const I18N = {
       vi: {
         pageTitle: "Thiệp Mời Year End Party 2027 · FATP-PE-EMD",
         musicOn: "Đang Phát",
         musicOff: "Nhạc Tết",
-        envEyebrow: "FUKANG TECHNOLOGY · FATP-PE-EMD",
-        gateHeading: "Thiệp Mời Tiệc Tất Niên",
-        envGuestDefault: "Trân trọng kính mời Đại Gia Đình <strong>FATP-PE-EMD</strong>",
-        envGuestNamed: (n) => `Trân trọng kính mời: <strong>${n}</strong>`,
-        sealTag: "MỞ THIỆP",
-        openBtn: "CHẠM ĐỂ MỞ CỬA THIỆP ✨",
-        envDateHint: "09:00 · 03/01/2027 · Nhà Hàng Hương Quê",
-        saveKicker: "SAVE THE DATE · FATP-PE-EMD",
+        coverKicker: "TRÂN TRỌNG KÍNH MỜI",
+        coverTitle: "Year End Party 2027",
+        coverSub: "Fukang Technology · FATP-PE-EMD",
+        guestNamed: (n) => `Kính mời ${n}`,
+        guestDefault: "Đại gia đình FATP-PE-EMD",
+        openLabel: "Mở Thiệp",
+        openSub: "03 · 01 · 2027",
+        heroEyebrow: "FUKANG TECHNOLOGY · FATP-PE-EMD",
         heroTitle: "Year End Party 2027",
-        heroSub: "TIỆC TẤT NIÊN · FUKANG TECHNOLOGY",
-        ribDay: "CHỦ NHẬT",
-        ribTime: "09:00 SÁNG",
+        heroSub: "Tiệc Tất Niên & Chào Xuân Mới",
+        heroDateLine: "CHỦ NHẬT · 03 THÁNG 01, 2027 · 09:00 SÁNG",
         salutationDefault: "Thân gửi toàn thể Anh/Chị/Em FATP-PE-EMD,",
         salutationNamed: (n) => `Trân trọng kính mời ${n},`,
-        letterBody: "Một năm đồng hành đầy nhiệt huyết sắp khép lại. Trân trọng kính mời bạn đến chung vui bữa tiệc tất niên ấm áp — cùng nâng ly tri ân, cười hết cỡ qua 3 trò chơi sân khấu và rinh lộc may mắn từ 3 lượt bốc thưởng đầu xuân 2027!",
-        skipHint: "Chạm để hiện trọn lời mời ✨",
-        timeVenueHeading: "Thời Gian & Địa Điểm",
+        noteBody: "Một năm đồng hành đầy nhiệt huyết sắp khép lại. Trân trọng kính mời bạn đến chung vui bữa tiệc tất niên ấm áp — cùng nâng ly tri ân, cười hết cỡ qua 3 trò chơi sân khấu và rinh lộc may mắn từ 3 lượt bốc thưởng đầu xuân 2027.",
+        skipHint: "Chạm vào chữ để hiện trọn vẹn",
+        venueKicker: "ĐỊA ĐIỂM HỘI NGỘ",
+        venueName: "Nhà Hàng Hương Quê",
+        venueDetailsHtml: "P. Nếnh, Bắc Ninh, Việt Nam<br />Đón khách lúc 09:00 sáng · Chủ Nhật, ngày 03/01/2027",
         cdDays: "Ngày",
         cdHours: "Giờ",
         cdMins: "Phút",
         cdSecs: "Giây",
-        cdDone: "🎉 Ngày hội lớn đã điểm — Hẹn gặp bạn tại bữa tiệc!",
-        timeKicker: "THỜI GIAN ĐÓN KHÁCH",
-        timeMain: "09:00 Sáng · Chủ Nhật, 03/01/2027",
-        timeSub: "Đón khách check-in & khởi động lúc 09:00 đúng",
-        venueKicker: "ĐỊA ĐIỂM HỘI NGỘ",
-        venueMain: "Nhà Hàng Hương Quê",
-        venueSub: "P. Nếnh, Bắc Ninh, Việt Nam · Tọa độ: 21.236320, 106.111668",
+        cdDone: "Ngày hội lớn đã điểm — Hẹn gặp mọi người tại bữa tiệc!",
         btnGoogle: "Mở Google Maps",
         btnApple: "Mở Apple Maps",
         copyAddr: "Sao chép địa chỉ Nhà Hàng Hương Quê",
-        copyToast: "Đã sao chép địa chỉ quán! ✅",
-        programHeading: "Chương Trình Ngày Hội",
-        p1Title: "Khởi Động Đua Dê QR & Gieo Quẻ Đầu Xuân",
-        p1Desc: "Cả hội trường cùng quét mã QR nhấp tay cổ vũ Đua Dê sôi động và nhận Quẻ Đầu Xuân mang tên riêng cực hài hước.",
-        p2Title: "Video Tri Ân & Phát Biểu Đầu Năm",
-        p2Desc: "Nhìn lại chặng đường tự hào của bộ phận và lắng nghe những lời chia sẻ chân thành từ Ban lãnh đạo cùng đồng đội.",
-        p3Title: "3 Trò Chơi Sân Khấu Sôi Động",
-        p3Desc: "Bùng nổ tiếng cười với 3 thử thách tương tác trực tiếp và nhận ngay quà nóng trên sân khấu:",
-        g1: "Đoán Chữ",
-        g2: "Đoán Bài Hát",
-        g3: "Hát Chuyền Nhạc",
+        copyToast: "Đã sao chép địa chỉ quán",
+        progKicker: "CHƯƠNG TRÌNH NGÀY HỘI",
+        progHeading: "Những Khoảnh Khắc Mong Chờ",
+        p1Title: "Đón Khách · Đua Dê QR & Gieo Quẻ Đầu Xuân",
+        p1Desc: "Cả hội trường cùng quét mã QR nhấp tay cổ vũ Đua Dê sôi động và nhận Quẻ Đầu Xuân mang tên riêng từng người.",
+        p2Title: "Video Tri Ân & Lời Chia Sẻ Đầu Năm",
+        p2Desc: "Cùng nhìn lại hành trình tự hào của tập thể FATP-PE-EMD và lắng nghe tâm tình từ Ban lãnh đạo cùng đồng đội.",
+        p3Title: "3 Trò Chơi Sân Khấu Tương Tác",
+        p3Desc: "Bùng nổ tiếng cười với Đoán Chữ, Đoán Bài Hát và Hát Chuyền Nhạc cùng nhiều phần quà hấp dẫn.",
         p4Title: "3 Màn Bốc Thưởng May Mắn",
-        p4Desc: "3 lượt bốc thăm tay minh bạch xen kẽ giữa các trò chơi — hồi hộp săn loạt quà xịn và Giải Đặc Biệt đầu năm 2027.",
-        albumHeading: "Khoảnh Khắc Đáng Nhớ",
-        albumLead: "Những bức hình rạng rỡ nhất cùng đồng đội FATP-PE-EMD — chạm vào ảnh để xem phóng to!",
-        heartTitle: "Gửi Ngàn Yêu Thương Tới Team ❤️",
+        p4Desc: "3 lượt bốc thăm tay minh bạch xen kẽ giữa chương trình — rinh loạt quà giá trị và Giải Đặc Biệt 2027.",
+        albumKicker: "KỶ NIỆM BỘ PHẬN",
+        albumHeading: "Những Nụ Cười Đọng Lại",
+        cap5Title: "Rước Lộc Đầu Xuân · Tràn Đầy May Mắn",
+        cap5Sub: "Bao lì xì đỏ thắm trên tay và niềm vui vỡ òa trên sân khấu — hứa hẹn năm 2027 đại thắng.",
+        cap1Title: "Tinh Thần Fukang · Đồng Lòng Vững Bước",
+        cap1Sub: "Trung thực, tin cậy, không ngừng hoàn thiện — nụ cười rạng rỡ của những đồng đội sát cánh mỗi ngày.",
+        cap4Title: "Bữa Tiệc Rộn Ràng Tiếng Cười",
+        cap4Sub: "Nâng ly, vẫy tay và tận hưởng những phút giây sum vầy vui hết nấc bên bàn tiệc ấm cúng.",
+        closingMsg: "Sự hiện diện của bạn cùng những nụ cười rạng rỡ chính là món quà ý nghĩa nhất cho bữa tiệc tất niên của đại gia đình chúng ta.",
+        heartBtn: "Thả Tim Chúc Mừng ❤️ +1",
         heartCount: (n) => `Đã có ${n} lượt thả tim chúc mừng`,
-        heartBtn: "Thả Tim ❤️ +1",
-        heartToast: "Đã gửi tim chúc mừng! ❤️",
-        footerHtml: "<strong>Ban Tổ Chức Year End Party 2027 · FATP-PE-EMD</strong><br/>Sự hiện diện của bạn là niềm vui trọn vẹn nhất của đại gia đình chúng ta."
+        heartToast: "Đã gửi lời chúc mừng ❤️"
       },
       zh: {
         pageTitle: "2027年终盛典邀请函 · FATP-PE-EMD",
         musicOn: "播放中",
         musicOff: "喜庆音乐",
-        envEyebrow: "富康科技 · FATP-PE-EMD 部门",
-        gateHeading: "2027年终尾牙盛典邀请函",
-        envGuestDefault: "诚挚敬邀 <strong>FATP-PE-EMD</strong> 全体同仁",
-        envGuestNamed: (n) => `诚挚敬邀：<strong>${n}</strong>`,
-        sealTag: "开启",
-        openBtn: "点击开启盛典之门 ✨",
-        envDateHint: "2027年01月03日 上午09:00 · 香村餐厅",
-        saveKicker: "SAVE THE DATE · FATP-PE-EMD",
+        coverKicker: "诚挚敬邀",
+        coverTitle: "2027 年终盛典",
+        coverSub: "富康科技 · FATP-PE-EMD 部门",
+        guestNamed: (n) => `敬邀：${n}`,
+        guestDefault: "FATP-PE-EMD 全体同仁",
+        openLabel: "开启邀请函",
+        openSub: "2027 · 01 · 03",
+        heroEyebrow: "富康科技 · FATP-PE-EMD 部门",
         heroTitle: "2027 年终盛典",
-        heroSub: "感恩同行 · 富康科技 尾牙晚宴",
-        ribDay: "周日",
-        ribTime: "上午 09:00",
+        heroSub: "感恩同行 · 欢聚迎新 尾牙晚宴",
+        heroDateLine: "2027年01月03日 · 星期日 · 上午 09:00",
         salutationDefault: "敬呈 FATP-PE-EMD 全体同仁：",
         salutationNamed: (n) => `诚挚敬邀 ${n}：`,
-        letterBody: "感恩过去一年每一位伙伴的并肩奋斗！诚挚邀请您出席 FATP-PE-EMD 2027年终盛典，让我们举杯共庆、畅玩三大舞台互动游戏，赢取三轮现场幸运大奖，共同开启红火顺遂的 2027 年！",
-        skipHint: "点击立即显示全文 ✨",
-        timeVenueHeading: "时间与地点",
+        noteBody: "感恩过去一年每一位伙伴的并肩奋斗。诚挚邀请您出席 FATP-PE-EMD 2027年终盛典，让我们举杯共庆、畅玩三大舞台互动游戏，赢取三轮现场幸运大奖，共同开启红火顺遂的 2027 年。",
+        skipHint: "轻触文字显示全文",
+        venueKicker: "盛典地点",
+        venueName: "香村餐厅 (Nhà Hàng Hương Quê)",
+        venueDetailsHtml: "越南北宁省 (P. Nếnh, Bắc Ninh)<br />2027年01月03日（星期日）上午 09:00",
         cdDays: "天",
         cdHours: "小时",
         cdMins: "分钟",
         cdSecs: "秒",
-        cdDone: "🎉 盛典时刻已到 — 期待与您在现场欢聚！",
-        timeKicker: "活动时间",
-        timeMain: "2027年01月03日（周日）上午 09:00",
-        timeSub: "上午 09:00 准时签到入场，开启热身互动",
-        venueKicker: "活动地点",
-        venueMain: "香村餐厅 (Nhà Hàng Hương Quê)",
-        venueSub: "越南北宁省 (P. Nếnh, Bắc Ninh) · 坐标：21.236320, 106.111668",
+        cdDone: "盛典时刻已到 — 期待与您在现场欢聚！",
         btnGoogle: "打开 Google 地图",
         btnApple: "打开 Apple 地图",
         copyAddr: "复制餐厅地址：Nhà Hàng Hương Quê",
-        copyToast: "已复制餐厅地址！✅",
-        programHeading: "盛典精彩流程",
-        p1Title: "扫码赛羊热身 & 抽取新春开运签",
-        p1Desc: "全场扫码疯狂点击赛羊冲刺助力，赛后每位伙伴手机都能抽取带有自己姓名的趣味新春开运签。",
+        copyToast: "已复制餐厅地址",
+        progKicker: "盛典流程",
+        progHeading: "精彩环节抢先看",
+        p1Title: "迎宾签到 · 扫码赛羊 & 新春开运签",
+        p1Desc: "全场扫码疯狂点击赛羊冲刺助力，赛后每位伙伴手机都能抽取带有自己姓名的趣味开运签。",
         p2Title: "团队感恩回顾 & 新春致辞",
         p2Desc: "重温 FATP-PE-EMD 的精彩瞬间，聆听领导与优秀伙伴代表的新春寄语与感谢。",
-        p3Title: "三大趣味舞台互动游戏",
-        p3Desc: "三大爆笑游戏轮番上阵，登台互动即可赢取惊喜好礼：",
-        g1: "猜词挑战",
-        g2: "听歌识曲",
-        g3: "音乐传唱接龙",
+        p3Title: "三大舞台趣味互动游戏",
+        p3Desc: "猜词挑战、听歌识曲与音乐传唱接龙轮番上阵，欢笑不断赢好礼。",
         p4Title: "三轮现场幸运大抽奖",
-        p4Desc: "穿插在游戏之间的三轮现场公开手抽大奖——丰富好礼与特等奖等您带回家！",
-        albumHeading: "难忘团队瞬间",
-        albumLead: "精选 FATP-PE-EMD 最温暖灿烂的回忆合影 — 点击图片可放大欣赏！",
-        heartTitle: "为团队送上新春祝福 ❤️",
+        p4Desc: "穿插在活动中的三轮公开手抽大奖——惊喜好礼与特等奖等您带回家！",
+        albumKicker: "团队回忆",
+        albumHeading: "珍藏的微笑瞬间",
+        cap5Title: "红火纳福 · 好运连连登台领奖",
+        cap5Sub: "手握红彤彤的幸运红包在舞台上绽放笑容，祝愿 2027 红红火火。",
+        cap1Title: "富康精神 · 诚信可靠 精益求精",
+        cap1Sub: "诚信可靠，精益求精——并肩作战的伙伴们最灿烂的笑容与默契点赞。",
+        cap4Title: "欢聚盛宴 · 举杯畅饮笑声扬",
+        cap4Sub: "围桌举杯、挥手欢呼，尽情享受属于团队的温馨聚餐时光。",
+        closingMsg: "您的莅临与灿烂笑容，就是我们 FATP-PE-EMD 大家庭年终盛典最珍贵的礼物。",
+        heartBtn: "点赞祝福 ❤️ +1",
         heartCount: (n) => `已有 ${n} 次点赞祝福`,
-        heartBtn: "点赞 ❤️ +1",
-        heartToast: "已成功送上祝福！❤️",
-        footerHtml: "<strong>2027年终盛典筹备组 · 富康科技 FATP-PE-EMD</strong><br/>期待您的莅临，与我们共享最温暖难忘的欢聚时光！"
+        heartToast: "已送上新春祝福 ❤️"
       }
     };
 
-    // ================= STATE =================
     const params = new URLSearchParams(window.location.search);
     const guestName = (params.get("ten") || params.get("name") || "").trim().slice(0, 48);
     let currentLang = params.get("lang") === "zh" ? "zh" : (params.get("lang") === "vi" ? "vi" : (localStorage.getItem("yep_invite_lang") || "vi"));
     if (currentLang !== "vi" && currentLang !== "zh") currentLang = "vi";
 
-    let inviteOpened = false;
-    let currentPhoto = 0;
-    let galTimer = null;
+    let coverOpened = false;
     let typeTimer = null;
     let isTyping = false;
     let heartCount = Number(localStorage.getItem("yep_invite_hearts") || 88);
 
-    const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    // ================= PURE MP3 AUDIO =================
+    const player = document.getElementById("bgMusicPlayer");
+    let isPlaying = false;
+    let userPaused = false;
+
+    function syncAudioUI(playing) {
+      isPlaying = playing;
+      document.getElementById("musicBtn").classList.toggle("playing", playing);
+      document.getElementById("musicLabel").textContent = playing ? I18N[currentLang].musicOn : I18N[currentLang].musicOff;
+    }
+
+    function playMusic() {
+      if (userPaused) return;
+      player.volume = 0.85;
+      const p = player.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => syncAudioUI(true)).catch(() => {});
+      }
+    }
+
+    function pauseMusic() {
+      userPaused = true;
+      player.pause();
+      syncAudioUI(false);
+    }
+
+    function unlockAudioOnTouch(e) {
+      if (e && e.target && e.target.closest("#musicBtn")) return;
+      if (!isPlaying && !userPaused) playMusic();
+    }
+    window.addEventListener("load", () => playMusic());
+    document.addEventListener("pointerdown", unlockAudioOnTouch, { passive: true });
+    document.addEventListener("touchstart", unlockAudioOnTouch, { passive: true });
 
     // ================= TYPEWRITER =================
     function runTypewriter(instant = false) {
       if (typeTimer) clearTimeout(typeTimer);
       const t = I18N[currentLang];
-      const salEl = document.getElementById("letterSalutation");
+      const salEl = document.getElementById("salutation");
       const bodyEl = document.getElementById("typedText");
       const cursorEl = document.getElementById("typeCursor");
       const skipEl = document.getElementById("skipHint");
 
       const salText = guestName ? t.salutationNamed(guestName) : t.salutationDefault;
-      const bodyText = t.letterBody;
+      const bodyText = t.noteBody;
 
       if (instant) {
         isTyping = false;
@@ -1088,23 +797,21 @@
       salEl.textContent = "";
       bodyEl.textContent = "";
       cursorEl.style.display = "inline-block";
-      skipEl.style.opacity = "1";
+      skipEl.style.opacity = "0.85";
 
       let sIdx = 0;
       let bIdx = 0;
-
       function step() {
         if (!isTyping) return;
         if (sIdx < salText.length) {
           sIdx += 1;
           salEl.textContent = salText.slice(0, sIdx);
-          typeTimer = setTimeout(step, 32);
+          typeTimer = setTimeout(step, 30);
         } else if (bIdx < bodyText.length) {
           bIdx += 1;
           bodyEl.textContent = bodyText.slice(0, bIdx);
           const ch = bodyText[bIdx - 1];
-          const pause = (ch === "." || ch === "，" || ch === "。" || ch === "—" || ch === "！") ? 85 : 22;
-          typeTimer = setTimeout(step, pause);
+          typeTimer = setTimeout(step, (ch === "." || ch === "，" || ch === "。" || ch === "—" || ch === "！") ? 85 : 22);
         } else {
           isTyping = false;
           cursorEl.style.display = "none";
@@ -1114,11 +821,11 @@
       step();
     }
 
-    document.getElementById("letterStage").addEventListener("click", () => {
+    document.getElementById("noteStage").addEventListener("click", () => {
       if (isTyping) runTypewriter(true);
     });
 
-    // ================= LANGUAGE (VN | CN) =================
+    // ================= LANGUAGE =================
     function applyLanguage(lang, rerunType = false) {
       currentLang = lang;
       localStorage.setItem("yep_invite_lang", lang);
@@ -1134,105 +841,17 @@
         if (typeof t[key] === "string") el.textContent = t[key];
       });
 
-      const safeGuest = guestName ? escapeHtml(guestName) : "";
-      document.getElementById("gateGuest").innerHTML = safeGuest ? t.envGuestNamed(safeGuest) : t.envGuestDefault;
-      document.getElementById("heartCountTxt").textContent = t.heartCount(heartCount);
-      document.getElementById("footerHtml").innerHTML = t.footerHtml;
+      document.getElementById("coverGuest").textContent = guestName ? t.guestNamed(guestName) : t.guestDefault;
+      document.querySelector("[data-i18n='venueDetails']").innerHTML = t.venueDetailsHtml;
+      document.getElementById("heartMeta").textContent = t.heartCount(heartCount);
+      document.getElementById("musicLabel").textContent = isPlaying ? t.musicOn : t.musicOff;
 
-      const mBtn = document.getElementById("musicBtn");
-      document.getElementById("musicLabel").textContent = mBtn.classList.contains("playing") ? t.musicOn : t.musicOff;
-
-      if (inviteOpened) {
+      if (coverOpened) {
         runTypewriter(!rerunType);
       } else {
-        document.getElementById("letterSalutation").textContent = guestName ? t.salutationNamed(guestName) : t.salutationDefault;
-        document.getElementById("typedText").textContent = t.letterBody;
+        document.getElementById("salutation").textContent = guestName ? t.salutationNamed(guestName) : t.salutationDefault;
+        document.getElementById("typedText").textContent = t.noteBody;
       }
-
-      renderPhoto(currentPhoto);
-    }
-
-    // ================= 3-PHOTO GALLERY =================
-    function buildThumbs() {
-      const strip = document.getElementById("thumbStrip");
-      strip.innerHTML = ALBUM_PHOTOS.map((p, i) => `
-        <button class="thumb-item" type="button" data-idx="${i}" aria-label="Ảnh ${i + 1}">
-          <img src="${p.src}" alt="" />
-        </button>
-      `).join("");
-
-      strip.querySelectorAll(".thumb-item").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          renderPhoto(Number(btn.getAttribute("data-idx")));
-          startGalAuto();
-        });
-      });
-    }
-
-    function renderPhoto(idx) {
-      const n = ALBUM_PHOTOS.length;
-      currentPhoto = ((idx % n) + n) % n;
-      const item = ALBUM_PHOTOS[currentPhoto];
-      const title = currentLang === "zh" ? item.zhTitle : item.viTitle;
-      const cap = currentLang === "zh" ? item.zhCap : item.viCap;
-
-      const img = document.getElementById("galImg");
-      if (img.getAttribute("src") !== item.src) {
-        img.style.opacity = "0.25";
-        setTimeout(() => {
-          img.src = item.src;
-          img.alt = title;
-          img.style.opacity = "1";
-        }, 140);
-      } else {
-        img.alt = title;
-      }
-
-      document.getElementById("galTitle").textContent = title;
-      document.getElementById("galCap").textContent = cap;
-      document.querySelectorAll("#thumbStrip .thumb-item").forEach((el, i) => {
-        el.classList.toggle("active", i === currentPhoto);
-      });
-    }
-
-    function startGalAuto() {
-      if (galTimer) clearInterval(galTimer);
-      galTimer = setInterval(() => renderPhoto(currentPhoto + 1), 4500);
-    }
-
-    (function initSwipe() {
-      const box = document.getElementById("galleryStage");
-      let startX = 0;
-      box.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
-      box.addEventListener("touchend", (e) => {
-        const dx = e.changedTouches[0].clientX - startX;
-        if (Math.abs(dx) > 36) {
-          renderPhoto(dx < 0 ? currentPhoto + 1 : currentPhoto - 1);
-          startGalAuto();
-        }
-      }, { passive: true });
-    })();
-
-    function openLightbox(i) {
-      const p = ALBUM_PHOTOS[i];
-      document.getElementById("lbImg").src = p.src;
-      document.getElementById("lbTitle").textContent = currentLang === "zh" ? p.zhTitle : p.viTitle;
-      document.getElementById("lbCap").textContent = currentLang === "zh" ? p.zhCap : p.viCap;
-      document.getElementById("lightbox").classList.add("open");
-    }
-
-    // ================= SCROLL REVEAL =================
-    function initScrollReveal() {
-      const items = document.querySelectorAll(".reveal");
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in");
-            io.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1 });
-      items.forEach((el) => io.observe(el));
     }
 
     // ================= COUNTDOWN =================
@@ -1256,156 +875,84 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // ================= PURE MP3 53s SEAMLESS MUSIC LOOP (STARTS ON DOORS!) =================
-    const player = document.getElementById("bgMusicPlayer");
-    let isPlaying = false;
-    let userPaused = false;
+    // ================= LIGHTBOX =================
+    function openZoom(key) {
+      const p = PHOTO_META[key];
+      if (!p) return;
+      document.getElementById("lbImg").src = p.src;
+      document.getElementById("lbTitle").textContent = currentLang === "zh" ? p.zhTitle : p.viTitle;
+      document.getElementById("lbCap").textContent = currentLang === "zh" ? p.zhCap : p.viCap;
+      document.getElementById("lightbox").classList.add("open");
+    }
+    document.querySelectorAll("[data-zoom]").forEach((el) => {
+      el.addEventListener("click", () => openZoom(el.getAttribute("data-zoom")));
+    });
+    document.getElementById("lbClose").addEventListener("click", () => document.getElementById("lightbox").classList.remove("open"));
+    document.getElementById("lightbox").addEventListener("click", (e) => {
+      if (e.target.id === "lightbox") e.currentTarget.classList.remove("open");
+    });
 
-    function playMusic() {
-      if (userPaused) return;
-      player.volume = 0.85;
-      const p = player.play();
-      if (p && typeof p.then === "function") {
-        p.then(() => {
-          isPlaying = true;
-          document.getElementById("musicBtn").classList.add("playing");
-          document.getElementById("musicLabel").textContent = I18N[currentLang].musicOn;
-        }).catch(() => {});
-      }
+    // ================= SCROLL REVEAL =================
+    function initScrollReveal() {
+      const items = document.querySelectorAll(".reveal");
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      items.forEach((el) => io.observe(el));
     }
 
-    function pauseMusic() {
-      userPaused = true;
-      player.pause();
-      isPlaying = false;
-      document.getElementById("musicBtn").classList.remove("playing");
-      document.getElementById("musicLabel").textContent = I18N[currentLang].musicOff;
-    }
-
-    // Attempt autoplay right on the closed silk doors; on strict mobile browsers, unlock on very first touch anywhere!
-    function unlockOnFirstTouch(e) {
-      if (e && e.target && e.target.closest("#musicBtn")) return;
-      if (!isPlaying && !userPaused) playMusic();
-    }
-    window.addEventListener("load", () => playMusic());
-    document.addEventListener("pointerdown", unlockOnFirstTouch, { passive: true });
-    document.addEventListener("touchstart", unlockOnFirstTouch, { passive: true });
-
-    // ================= HOA MAI VÀNG & HOA ĐÀO HỒNG RƠI =================
-    (function initHoaMaiHoaDao() {
+    // ================= SOFT BOKEH BLOSSOM PETALS (NO SHARP EDGES!) =================
+    (function initSoftBokehPetals() {
       const c = document.getElementById("fxBlossoms");
       const ctx = c.getContext("2d");
       let w = 0, h = 0;
-      const resize = () => {
-        w = c.width = window.innerWidth;
-        h = c.height = window.innerHeight;
-      };
+      const resize = () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; };
       resize();
       window.addEventListener("resize", resize);
 
-      const items = Array.from({ length: 30 }, (_, i) => {
-        const type = i % 4 === 0 ? "spark" : (i % 2 === 0 ? "mai" : "dao");
-        return {
-          type,
-          x: Math.random() * w,
-          y: Math.random() * h,
-          size: type === "spark" ? 1.8 + Math.random() * 1.8 : 6.2 + Math.random() * 5,
-          vy: type === "spark" ? 0.45 + Math.random() * 0.55 : 0.72 + Math.random() * 1.05,
-          vx: -0.3 + Math.random() * 0.6,
-          rot: Math.random() * Math.PI * 2,
-          vr: (-0.024 + Math.random() * 0.048),
-          swayPhase: Math.random() * Math.PI * 2,
-          alpha: 0.68 + Math.random() * 0.28
-        };
-      });
-
-      function drawFlower(x, y, r, rot, petalFill, centerFill, alpha) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(rot);
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = petalFill;
-        for (let k = 0; k < 5; k++) {
-          ctx.save();
-          ctx.rotate((k * Math.PI * 2) / 5);
-          ctx.beginPath();
-          ctx.ellipse(0, -r * 0.55, r * 0.37, r * 0.48, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-        ctx.fillStyle = centerFill;
-        ctx.beginPath();
-        ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
+      const items = Array.from({ length: 18 }, (_, i) => ({
+        gold: i % 2 === 0,
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 7 + Math.random() * 8,
+        vy: 0.45 + Math.random() * 0.65,
+        vx: -0.2 + Math.random() * 0.4,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.25 + Math.random() * 0.28
+      }));
 
       function tick() {
         ctx.clearRect(0, 0, w, h);
         for (const p of items) {
-          p.swayPhase += 0.022;
-          p.x += p.vx + Math.sin(p.swayPhase) * 0.42;
+          p.phase += 0.015;
+          p.x += p.vx + Math.sin(p.phase) * 0.35;
           p.y += p.vy;
-          p.rot += p.vr;
+          if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; }
+          if (p.x > w + 20) p.x = -20;
+          if (p.x < -20) p.x = w + 20;
 
-          if (p.y > h + 18) { p.y = -18; p.x = Math.random() * w; }
-          if (p.x > w + 18) p.x = -18;
-          if (p.x < -18) p.x = w + 18;
-
-          if (p.type === "mai") {
-            drawFlower(p.x, p.y, p.size, p.rot, "#facc15", "#b91c1c", p.alpha);
-          } else if (p.type === "dao") {
-            drawFlower(p.x, p.y, p.size, p.rot, "#fb7185", "#fef08a", p.alpha);
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+          if (p.gold) {
+            grad.addColorStop(0, `rgba(253, 230, 138, ${p.alpha})`);
+            grad.addColorStop(1, "rgba(253, 230, 138, 0)");
           } else {
-            ctx.save();
-            ctx.globalAlpha = p.alpha * (0.5 + 0.45 * Math.sin(p.swayPhase * 2));
-            ctx.fillStyle = "#fde047";
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
+            grad.addColorStop(0, `rgba(251, 182, 206, ${p.alpha})`);
+            grad.addColorStop(1, "rgba(251, 182, 206, 0)");
           }
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
         }
         requestAnimationFrame(tick);
       }
       tick();
     })();
-
-    function fireConfetti() {
-      const c = document.getElementById("fxConfetti");
-      const ctx = c.getContext("2d");
-      const w = (c.width = window.innerWidth);
-      const h = (c.height = window.innerHeight);
-      const colors = ["#fde047", "#f59e0b", "#fda4af", "#e11d48", "#fffbeb"];
-      const parts = Array.from({ length: 70 }, () => ({
-        x: w * 0.5 + (Math.random() - 0.5) * 120,
-        y: h * 0.46,
-        vx: (Math.random() - 0.5) * 11,
-        vy: -5 - Math.random() * 9,
-        size: 5 + Math.random() * 5,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        life: 85 + Math.random() * 28
-      }));
-      function frame() {
-        ctx.clearRect(0, 0, w, h);
-        let alive = false;
-        for (const p of parts) {
-          if (p.life <= 0) continue;
-          alive = true;
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.27;
-          p.life -= 1;
-          ctx.globalAlpha = Math.max(0, Math.min(1, p.life / 34));
-          ctx.fillStyle = p.color;
-          ctx.fillRect(p.x, p.y, p.size, p.size * 0.65);
-        }
-        ctx.globalAlpha = 1;
-        if (alive) requestAnimationFrame(frame);
-        else ctx.clearRect(0, 0, w, h);
-      }
-      frame();
-    }
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -1416,11 +963,11 @@
 
     function spawnHearts(btn) {
       const rect = btn.getBoundingClientRect();
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < 3; i++) {
         const el = document.createElement("div");
         el.className = "float-heart";
-        el.textContent = i % 2 === 0 ? "❤️" : "🌸";
-        el.style.left = `${rect.left + rect.width * 0.35 + (Math.random() - 0.5) * 40}px`;
+        el.textContent = "❤️";
+        el.style.left = `${rect.left + rect.width * 0.4 + (Math.random() - 0.5) * 32}px`;
         el.style.top = `${rect.top - 6}px`;
         document.body.appendChild(el);
         setTimeout(() => el.remove(), 1320);
@@ -1428,53 +975,24 @@
     }
 
     // ================= EVENTS =================
-    function openGate() {
-      if (inviteOpened) return;
-      inviteOpened = true;
+    function openInvitation() {
+      if (coverOpened) return;
+      coverOpened = true;
       window.scrollTo(0, 0);
-      document.getElementById("gateScreen").classList.add("opened");
-      document.getElementById("inviteShell").classList.add("visible");
-      fireConfetti();
-      playMusic();
+      document.getElementById("coverScreen").classList.add("opened");
+      if (!userPaused) playMusic();
       setTimeout(() => {
         initScrollReveal();
         runTypewriter(false);
-        startGalAuto();
       }, 420);
     }
 
-    document.getElementById("gateCenter").addEventListener("click", openGate);
-    document.getElementById("openBtn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      openGate();
-    });
-
+    document.getElementById("coverScreen").addEventListener("click", openInvitation);
     document.getElementById("btnVi").addEventListener("click", () => applyLanguage("vi", true));
     document.getElementById("btnCn").addEventListener("click", () => applyLanguage("zh", true));
     document.getElementById("musicBtn").addEventListener("click", () => {
-      if (isPlaying) {
-        pauseMusic();
-      } else {
-        userPaused = false;
-        playMusic();
-      }
-    });
-
-    document.getElementById("galPrev").addEventListener("click", (e) => {
-      e.stopPropagation();
-      renderPhoto(currentPhoto - 1);
-      startGalAuto();
-    });
-    document.getElementById("galNext").addEventListener("click", (e) => {
-      e.stopPropagation();
-      renderPhoto(currentPhoto + 1);
-      startGalAuto();
-    });
-    document.getElementById("galImgBox").addEventListener("click", () => openLightbox(currentPhoto));
-
-    document.getElementById("lbClose").addEventListener("click", () => document.getElementById("lightbox").classList.remove("open"));
-    document.getElementById("lightbox").addEventListener("click", (e) => {
-      if (e.target.id === "lightbox") e.currentTarget.classList.remove("open");
+      if (isPlaying) pauseMusic();
+      else { userPaused = false; playMusic(); }
     });
 
     async function copyTextSafely(text) {
@@ -1508,7 +1026,7 @@
     document.getElementById("heartBtn").addEventListener("click", async (e) => {
       heartCount += 1;
       localStorage.setItem("yep_invite_hearts", String(heartCount));
-      document.getElementById("heartCountTxt").textContent = I18N[currentLang].heartCount(heartCount);
+      document.getElementById("heartMeta").textContent = I18N[currentLang].heartCount(heartCount);
       spawnHearts(e.currentTarget);
       showToast(I18N[currentLang].heartToast);
       try {
@@ -1516,7 +1034,7 @@
         const data = await res.json();
         if (data && typeof data.heart_count === "number" && data.heart_count > 0) {
           heartCount = Math.max(heartCount, 88 + data.heart_count);
-          document.getElementById("heartCountTxt").textContent = I18N[currentLang].heartCount(heartCount);
+          document.getElementById("heartMeta").textContent = I18N[currentLang].heartCount(heartCount);
         }
       } catch (_) {}
     });
@@ -1524,11 +1042,10 @@
     fetch("/api/state").then((r) => r.json()).then((d) => {
       if (d && typeof d.heart_count === "number" && d.heart_count > 0) {
         heartCount = Math.max(heartCount, 88 + d.heart_count);
-        document.getElementById("heartCountTxt").textContent = I18N[currentLang].heartCount(heartCount);
+        document.getElementById("heartMeta").textContent = I18N[currentLang].heartCount(heartCount);
       }
     }).catch(() => {});
 
-    buildThumbs();
     applyLanguage(currentLang, false);
   </script>
 </body>
