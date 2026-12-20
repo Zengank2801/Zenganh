@@ -56,6 +56,10 @@ class GameState:
         self.race_status = "waiting"  # waiting | countdown | running | locked | finished
         self.round_id = 1
         self.heart_count = 0
+        self.wishes: list[dict] = [
+            {"id": "seed_1", "name": "Ban Tổ Chức YEP", "attend": "yes", "text": "Hẹn gặp đại gia đình FATP-PE-EMD đúng 09:00 sáng 03/01/2027 tại Hương Quê!", "ts": 1},
+            {"id": "seed_2", "name": "Team FATP-PE-EMD", "attend": "yes", "text": "Chúc toàn thể anh chị em năm 2027 thật nhiều sức khỏe, bứt phá và trúng Giải Đặc Biệt!", "ts": 2},
+        ]
         self.players: dict[str, dict] = {}
         self.total_taps = 0
         self.scene_index = 0
@@ -278,6 +282,35 @@ class HeartHandler(tornado.web.RequestHandler):
         self.write({"ok": True, "heart_count": STATE.heart_count})
 
 
+class WishesHandler(tornado.web.RequestHandler):
+    def get(self):
+        self.set_header("Content-Type", "application/json; charset=utf-8")
+        self.set_header("Cache-Control", "no-store")
+        self.write(json.dumps({"ok": True, "wishes": list(reversed(STATE.wishes[-30:]))}, ensure_ascii=False))
+
+    def post(self):
+        data = json.loads(self.request.body or "{}")
+        name = str(data.get("name", "")).strip()[:40]
+        text = str(data.get("text", "")).strip()[:160]
+        attend = "remote" if data.get("attend") == "remote" else "yes"
+        if not name or not text:
+            self.set_status(400)
+            self.write({"ok": False, "error": "missing_fields"})
+            return
+        entry = {
+            "id": f"w_{int(time.time() * 1000)}_{random.randint(100, 999)}",
+            "name": name,
+            "attend": attend,
+            "text": text,
+            "ts": int(time.time()),
+        }
+        STATE.wishes.append(entry)
+        if len(STATE.wishes) > 60:
+            STATE.wishes = STATE.wishes[-60:]
+        self.set_header("Content-Type", "application/json; charset=utf-8")
+        self.write(json.dumps({"ok": True, "wish": entry, "wishes": list(reversed(STATE.wishes[-30:]))}, ensure_ascii=False))
+
+
 class RaceActionHandler(tornado.web.RequestHandler):
     def initialize(self, action: str):
         self.action = action
@@ -377,6 +410,7 @@ def make_app():
         (r"/api/join", JoinHandler),
         (r"/api/tap", TapHandler),
         (r"/api/heart", HeartHandler),
+        (r"/api/wishes", WishesHandler),
         (r"/api/race/status", RaceActionHandler, {"action": "status"}),
         (r"/api/race/reset", RaceActionHandler, {"action": "reset"}),
         (r"/api/race/bots", RaceActionHandler, {"action": "bots"}),

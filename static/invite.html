@@ -197,13 +197,13 @@
     }
 
     .flap-floral-l {
-      position: absolute; top: 44px; left: -24px; width: 106px; z-index: 6;
-      pointer-events: none; opacity: 0.85;
+      position: absolute; top: 8px; left: -32px; width: 172px; z-index: 6;
+      pointer-events: none; opacity: 0.94;
       transform-origin: top left; animation: flowerWindL 6s ease-in-out infinite;
     }
     .flap-floral-r {
-      position: absolute; top: 48px; right: -22px; width: 100px; z-index: 6;
-      pointer-events: none; opacity: 0.85;
+      position: absolute; top: 8px; right: -32px; width: 162px; z-index: 6;
+      pointer-events: none; opacity: 0.94;
       transform-origin: top right; animation: flowerWindR 6.4s ease-in-out infinite;
     }
 
@@ -238,14 +238,14 @@
 
     /* Symmetrical Blossoms At Cover Bottom */
     .cov-bot-flower-l {
-      position: absolute; bottom: -12px; left: -24px; width: 122px; z-index: 4;
-      pointer-events: none; opacity: 0.88; transform-origin: bottom left;
+      position: absolute; bottom: -10px; left: -18px; width: 164px; z-index: 4;
+      pointer-events: none; opacity: 0.92; transform-origin: bottom left;
       animation: flowerWindL 5.5s ease-in-out infinite;
       transition: transform 0.9s ease, opacity 0.5s ease;
     }
     .cov-bot-flower-r {
-      position: absolute; bottom: -12px; right: -24px; width: 122px; z-index: 4;
-      pointer-events: none; opacity: 0.88; transform-origin: bottom right;
+      position: absolute; bottom: -10px; right: -18px; width: 164px; z-index: 4;
+      pointer-events: none; opacity: 0.92; transform-origin: bottom right;
       animation: flowerWindR 5.8s ease-in-out infinite;
       transition: transform 0.9s ease, opacity 0.5s ease;
     }
@@ -258,7 +258,7 @@
     /* Calligraphy Inside Upper Crimson Flap */
     .flap-text-block {
       position: relative; z-index: 7;
-      padding: 88px 34px 0; text-align: center;
+      padding: 108px 34px 0; text-align: center;
     }
     .flap-ornament-mid {
       width: 112px; height: 22px; margin: 18px auto 0; display: block; opacity: 0.82;
@@ -340,6 +340,35 @@
       box-shadow: 0 0 60px rgba(0, 0, 0, 0.5);
       overflow-x: clip;
     }
+    .page-inner-frame {
+      position: absolute; top: 288px; left: 10px; right: 10px; bottom: 84px;
+      border: 1px solid rgba(201, 161, 90, 0.34);
+      border-radius: 6px;
+      pointer-events: none; z-index: 2;
+    }
+    .page-inner-frame::before {
+      content: ""; position: absolute; inset: 4px;
+      border: 0.8px solid rgba(201, 161, 90, 0.16);
+      border-radius: 3px;
+    }
+    .margin-lantern {
+      position: absolute; top: 2px; width: 32px; height: 68px;
+      pointer-events: none; z-index: 4; opacity: 0.86;
+      transform-origin: top center;
+      animation: lanternSway 5.2s ease-in-out infinite;
+    }
+    .margin-lantern.left { left: 14px; animation-delay: 0s; }
+    .margin-lantern.right { right: 14px; animation-delay: -2.4s; }
+    @keyframes lanternSway {
+      0%, 100% { transform: rotate(-3.2deg); }
+      50% { transform: rotate(3.2deg); }
+    }
+    .margin-cloud {
+      position: absolute; width: 78px; height: 34px;
+      pointer-events: none; z-index: 2; opacity: 0.34;
+    }
+    .margin-cloud.left { left: 14px; top: 64px; }
+    .margin-cloud.right { right: 14px; top: 22px; transform: scaleX(-1); }
 
     /* FIXED IN BACKGROUND: Continuous SVG Silk Ribbons Embedded Behind Content (Like Before!) */
     .continuous-silk-layer {
@@ -382,12 +411,12 @@
       pointer-events: none; z-index: 3;
     }
     .hero-flower-l {
-      position: absolute; top: 38px; left: -24px; width: 112px; z-index: 5;
+      position: absolute; top: 10px; left: -34px; width: 176px; z-index: 5;
       pointer-events: none; transform-origin: top left;
       animation: flowerWindL 6s ease-in-out infinite;
     }
     .hero-flower-r {
-      position: absolute; top: 42px; right: -24px; width: 106px; z-index: 5;
+      position: absolute; top: 10px; right: -34px; width: 168px; z-index: 5;
       pointer-events: none; transform-origin: top right;
       animation: flowerWindR 6.4s ease-in-out infinite;
     }
@@ -418,11 +447,11 @@
     /* -------- PERSONALIZED LETTER -------- */
     .letter-section { position: relative; padding: 14px 28px 8px; text-align: center; }
     .margin-petal-l {
-      position: absolute; top: 10px; left: -26px; width: 92px; opacity: 0.45;
+      position: absolute; top: 8px; left: -24px; width: 124px; opacity: 0.62;
       pointer-events: none; transform-origin: top left; animation: flowerWindL 6.6s ease-in-out infinite;
     }
     .margin-petal-r {
-      position: absolute; top: 6px; right: -26px; width: 90px; opacity: 0.45;
+      position: absolute; top: 4px; right: -24px; width: 122px; opacity: 0.62;
       pointer-events: none; transform-origin: top right; animation: flowerWindR 7s ease-in-out infinite;
     }
     .salutation {
@@ -442,6 +471,29 @@
     .skip-hint {
       margin-top: 6px; font-size: 10.5px; font-style: italic;
       color: var(--ink-muted); min-height: 14px; transition: opacity 0.3s ease;
+    }
+
+    .epigraph-line {
+      display: inline-block; max-width: 316px;
+      margin: 0 auto 12px; padding: 4px 12px;
+      border-top: 1px solid rgba(201, 161, 90, 0.36);
+      border-bottom: 1px solid rgba(201, 161, 90, 0.36);
+      font-size: 11.4px; font-style: italic; letter-spacing: 0.4px;
+      color: var(--ink-muted);
+    }
+    .letter-head-row {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin-bottom: 2px;
+    }
+    .vermilion-seal {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; flex-shrink: 0;
+      border: 1.4px solid rgba(154, 24, 34, 0.72); border-radius: 4px;
+      box-shadow: inset 0 0 0 1.5px rgba(201, 161, 90, 0.28);
+      background: rgba(154, 24, 34, 0.05);
+      color: rgba(154, 24, 34, 0.86);
+      font-family: "Noto Serif SC", serif; font-size: 14.5px; font-weight: 500;
+      transform: rotate(-5deg); user-select: none;
     }
 
     .silk-divider {
@@ -512,14 +564,43 @@
       box-shadow: 0 8px 20px rgba(100, 16, 23, 0.22);
     }
     .btn-pill:active { transform: scale(0.96); }
+    .venue-sub-actions {
+      display: flex; justify-content: center; align-items: center;
+      flex-wrap: wrap; gap: 8px 14px; margin-top: 2px;
+    }
     .copy-link {
       border: none; background: transparent; color: var(--ink-muted);
       font-size: 11.5px; font-style: italic; cursor: pointer; font-family: inherit;
       text-decoration: underline dotted rgba(100, 16, 23, 0.32); padding: 4px 8px;
+      display: inline-flex; align-items: center; gap: 4px;
     }
 
-    /* -------- SECTION 3: KINETIC TIMELINE -------- */
+    /* -------- SECTION 3: KINETIC TIMELINE + CIRCULAR HIGHLIGHTS -------- */
     .timeline-section { position: relative; padding: 6px 26px 8px; text-align: center; }
+    .highlight-seals {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px; max-width: 344px; margin: 14px auto 4px;
+    }
+    .seal-badge {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .seal-ring {
+      width: 68px; height: 68px; border-radius: 50%;
+      border: 1px solid rgba(201, 161, 90, 0.72);
+      box-shadow: inset 0 0 0 3px rgba(201, 161, 90, 0.14), 0 6px 14px rgba(100, 16, 23, 0.06);
+      background: rgba(255, 253, 248, 0.9);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: var(--crimson); margin-bottom: 6px;
+      transition: transform 0.25s ease;
+    }
+    .seal-badge:hover .seal-ring { transform: translateY(-2px); }
+    .seal-ring svg { width: 24px; height: 24px; }
+    .seal-title {
+      font-size: 11.6px; font-weight: 500; line-height: 1.35; color: var(--ink);
+    }
+    .seal-sub {
+      font-size: 10.2px; font-style: italic; color: var(--ink-muted); margin-top: 1px;
+    }
     .flow-agenda {
       position: relative; max-width: 344px; margin: 16px auto 0; text-align: left;
       padding-left: 22px; border-left: 1.5px solid rgba(201, 161, 90, 0.6);
@@ -546,6 +627,122 @@
     .agenda-title { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 3px; }
     .agenda-desc { font-size: 12.6px; line-height: 1.7; color: var(--ink-body); margin: 0; }
 
+    /* -------- SECTION 3B: COMPACT SPOTLIGHT WISHES + POP-UP MODAL -------- */
+    .wishes-section { position: relative; padding: 6px 24px 8px; text-align: center; }
+    .wish-spotlight {
+      max-width: 344px; margin: 12px auto 12px; padding: 11px 14px 12px;
+      border: 1px solid rgba(201, 161, 90, 0.52); border-radius: 12px;
+      background: rgba(255, 253, 249, 0.88);
+      box-shadow: inset 0 0 0 3px rgba(201, 161, 90, 0.09), 0 6px 16px rgba(90, 14, 22, 0.05);
+      text-align: left;
+    }
+    .wish-spot-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 7px; margin-bottom: 7px;
+      border-bottom: 1px solid rgba(201, 161, 90, 0.24);
+    }
+    .wish-count-meta { font-size: 10.6px; color: var(--ink-muted); font-style: italic; }
+    .wish-nav-row { display: inline-flex; align-items: center; gap: 5px; }
+    .wish-index-meta { font-size: 10.4px; color: var(--crimson); min-width: 26px; text-align: center; }
+    .wish-nav-btn {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 1px solid rgba(201, 161, 90, 0.65); background: rgba(251, 246, 236, 0.9);
+      color: var(--crimson); font-size: 12px; line-height: 1; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; padding: 0;
+    }
+    .wish-spot-body {
+      min-height: 60px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: opacity 0.26s ease;
+    }
+    .wish-spot-body.fading { opacity: 0; }
+    .wish-msg {
+      font-size: 12.6px; line-height: 1.55; color: var(--ink-body);
+      margin: 0 0 7px; font-style: italic;
+    }
+    .wish-item-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .wish-author { font-size: 11.8px; font-weight: 500; color: var(--crimson); }
+    .wish-badge {
+      font-size: 9.8px; padding: 1px 7px; border-radius: 999px;
+      background: rgba(201, 161, 90, 0.18); color: var(--ink-muted);
+      border: 1px solid rgba(201, 161, 90, 0.42);
+    }
+    .open-wish-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 20px; border-radius: 999px;
+      border: 1px solid rgba(201, 161, 90, 0.78);
+      background: rgba(255, 253, 248, 0.94); color: var(--crimson);
+      font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer;
+      box-shadow: 0 5px 14px rgba(100, 16, 23, 0.08);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .open-wish-btn:active { transform: scale(0.97); }
+
+    .wish-modal {
+      position: fixed; inset: 0; z-index: 155;
+      background: rgba(26, 3, 6, 0.74); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .wish-modal.open { display: flex; }
+    .wish-modal-box {
+      position: relative; width: 100%; max-width: 368px;
+      padding: 20px 16px 16px; border-radius: 14px;
+      border: 1px solid rgba(201, 161, 90, 0.72);
+      background: linear-gradient(180deg, #fffdf9 0%, var(--ivory) 100%);
+      box-shadow: inset 0 0 0 3px rgba(201, 161, 90, 0.12), 0 18px 44px rgba(18, 2, 4, 0.45);
+      text-align: left;
+    }
+    .wish-modal-close {
+      position: absolute; top: 10px; right: 10px; width: 28px; height: 28px;
+      border-radius: 50%; border: 1px solid rgba(124, 18, 26, 0.22);
+      background: rgba(251, 246, 236, 0.9); color: var(--crimson);
+      font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .wish-modal-title {
+      font-family: "Charm", "Lora", "Noto Serif SC", serif;
+      font-size: 24px; color: var(--crimson); text-align: center;
+      margin: 0 0 12px;
+    }
+    .attend-switch {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px;
+    }
+    .attend-pill {
+      border: 1px solid rgba(124, 18, 26, 0.24); border-radius: 999px;
+      background: rgba(255, 252, 246, 0.9); color: var(--ink-muted);
+      font-size: 11.5px; padding: 6px 8px; cursor: pointer; font-family: inherit;
+      text-align: center; transition: all 0.2s ease;
+    }
+    .attend-pill.active {
+      background: var(--crimson); color: var(--ivory);
+      border-color: var(--crimson); font-weight: 500;
+    }
+    .wish-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
+    .wish-chip {
+      border: 1px dashed rgba(201, 161, 90, 0.72); border-radius: 999px;
+      background: rgba(251, 246, 236, 0.75); color: var(--ink-body);
+      font-size: 10.6px; font-style: italic; padding: 3px 9px; cursor: pointer; font-family: inherit;
+    }
+    .wish-chip:hover { border-color: var(--crimson); color: var(--crimson); }
+    .wish-input, .wish-textarea {
+      width: 100%; border: 1px solid rgba(201, 161, 90, 0.55); border-radius: 8px;
+      background: rgba(255, 255, 255, 0.96); color: var(--ink);
+      font-family: inherit; font-size: 12.6px; padding: 8px 10px;
+      outline: none; transition: border-color 0.2s ease;
+    }
+    .wish-input:focus, .wish-textarea:focus { border-color: var(--crimson); }
+    .wish-input { margin-bottom: 7px; }
+    .wish-textarea { resize: none; min-height: 62px; margin-bottom: 10px; line-height: 1.5; }
+    .wish-submit-btn {
+      width: 100%; padding: 9px 14px; border-radius: 999px;
+      border: 1px solid rgba(201, 161, 90, 0.85);
+      background: linear-gradient(135deg, var(--crimson) 0%, #5c0b12 100%);
+      color: var(--ivory); font-family: inherit; font-size: 12.4px; font-weight: 500;
+      cursor: pointer; letter-spacing: 0.4px;
+      box-shadow: 0 6px 14px rgba(100, 16, 23, 0.16);
+    }
+    .wish-submit-btn:disabled { opacity: 0.65; cursor: wait; }
+
     /* -------- SECTION 4: CURVED SILK WAVE CLOSING FOOTER -------- */
     .closing-silk-wave { position: relative; margin-top: 26px; padding-top: 46px; z-index: 4; }
     .closing-wave-svg {
@@ -553,9 +750,30 @@
       display: block; pointer-events: none;
     }
     .closing-body {
-      position: relative; padding: 20px 28px 54px; text-align: center;
+      position: relative; padding: 20px 28px 64px; text-align: center;
       background: linear-gradient(180deg, #741018 0%, #4d070d 100%);
-      color: var(--ivory);
+      color: var(--ivory); overflow: hidden;
+    }
+    .footer-chibi-l, .footer-chibi-r {
+      position: absolute; bottom: -4px; width: 82px; pointer-events: none; z-index: 2;
+      filter: drop-shadow(0 6px 14px rgba(18, 2, 4, 0.48));
+    }
+    .footer-chibi-l {
+      left: 6px; animation: footerChibiL 4.2s ease-in-out infinite;
+    }
+    .footer-chibi-r {
+      right: 6px; animation: footerChibiR 4.4s ease-in-out infinite;
+    }
+    @keyframes footerChibiL {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-5px) rotate(2deg); }
+    }
+    @keyframes footerChibiR {
+      0%, 100% { transform: translateY(0) rotate(2deg); }
+      50% { transform: translateY(-5px) rotate(-2deg); }
+    }
+    .closing-body > :not(.footer-chibi-l):not(.footer-chibi-r) {
+      position: relative; z-index: 3;
     }
     .closing-script {
       font-family: "Charm", "Lora", "Noto Serif SC", serif;
@@ -768,6 +986,9 @@
       </svg>
     </div>
 
+    <!-- Inner Double-Hairline Stationery Border -->
+    <div class="page-inner-frame" aria-hidden="true"></div>
+
     <div class="content-layer">
       <!-- Section 1: Silk-Draped Hero Photo + Soft Dissolve -->
       <section class="hero-top-canopy">
@@ -793,8 +1014,34 @@
 
       <!-- Personalized Typewriter Note -->
       <section class="letter-section reveal">
+        <svg class="margin-lantern left" viewBox="0 0 36 74" aria-hidden="true">
+          <line x1="18" y1="0" x2="18" y2="12" stroke="#c9a15a" stroke-width="1.3" />
+          <rect x="12" y="12" width="12" height="3.5" rx="1.5" fill="#c9a15a" />
+          <ellipse cx="18" cy="28" rx="11.5" ry="13.5" fill="#8b141e" stroke="#e5c17b" stroke-width="1.2" />
+          <path d="M18,14.5 Q12,28 18,41.5 M18,14.5 Q24,28 18,41.5 M7.2,28 H28.8" fill="none" stroke="rgba(244,223,180,0.55)" stroke-width="0.9" />
+          <rect x="12.5" y="40.5" width="11" height="3" rx="1.2" fill="#c9a15a" />
+          <path d="M18,43.5 L15.5,64 M18,43.5 L18,68 M18,43.5 L20.5,64" stroke="#b6222c" stroke-width="1.2" stroke-linecap="round" />
+        </svg>
+        <svg class="margin-lantern right" viewBox="0 0 36 74" aria-hidden="true">
+          <line x1="18" y1="0" x2="18" y2="12" stroke="#c9a15a" stroke-width="1.3" />
+          <rect x="12" y="12" width="12" height="3.5" rx="1.5" fill="#c9a15a" />
+          <ellipse cx="18" cy="28" rx="11.5" ry="13.5" fill="#8b141e" stroke="#e5c17b" stroke-width="1.2" />
+          <path d="M18,14.5 Q12,28 18,41.5 M18,14.5 Q24,28 18,41.5 M7.2,28 H28.8" fill="none" stroke="rgba(244,223,180,0.55)" stroke-width="0.9" />
+          <rect x="12.5" y="40.5" width="11" height="3" rx="1.2" fill="#c9a15a" />
+          <path d="M18,43.5 L15.5,64 M18,43.5 L18,68 M18,43.5 L20.5,64" stroke="#b6222c" stroke-width="1.2" stroke-linecap="round" />
+        </svg>
+        <svg class="margin-cloud left" viewBox="0 0 90 38" aria-hidden="true">
+          <path d="M12,28 C4,28 4,18 13,18 C16,10 29,9 35,15 C42,9 56,12 57,21 C66,21 67,29 58,29 Z" fill="none" stroke="rgba(201,161,90,0.65)" stroke-width="1.2" />
+        </svg>
+        <svg class="margin-cloud right" viewBox="0 0 90 38" aria-hidden="true">
+          <path d="M12,28 C4,28 4,18 13,18 C16,10 29,9 35,15 C42,9 56,12 57,21 C66,21 67,29 58,29 Z" fill="none" stroke="rgba(201,161,90,0.65)" stroke-width="1.2" />
+        </svg>
         <img class="margin-petal-l" src="/media/cut_pink.png" alt="" aria-hidden="true" />
-        <div id="salutation" class="salutation"></div>
+        <div class="epigraph-line" data-i18n="epigraph">Khép lại một năm tận tâm — Mở ra 2027 rực rỡ</div>
+        <div class="letter-head-row">
+          <div id="salutation" class="salutation"></div>
+          <span class="vermilion-seal" aria-hidden="true">福</span>
+        </div>
         <p id="noteStage" class="letter-body">
           <span id="typedText"></span><span id="typeCursor" class="type-cursor"></span>
         </p>
@@ -840,9 +1087,14 @@
           <a class="btn-pill primary" href="https://www.google.com/maps/search/?api=1&query=21.236320,106.111668" target="_blank" rel="noopener" data-i18n="btnGoogle">Mở Google Maps</a>
           <a class="btn-pill" href="https://maps.apple.com/place?address=P.%20N%E1%BA%BFnh,%20B%E1%BA%AFc%20Ninh,%20Vi%E1%BB%87t%20Nam&coordinate=21.236320,106.111668&name=Nh%C3%A0%20H%C3%A0ng%20H%C6%B0%C6%A1ng%20Qu%C3%AA&place-id=I9B545CF23205C5E&map=explore" target="_blank" rel="noopener" data-i18n="btnApple">Mở Apple Maps</a>
         </div>
-        <button id="copyAddrBtn" class="copy-link" type="button" data-i18n="copyAddr">
-          Sao chép địa chỉ Nhà Hàng Hương Quê
-        </button>
+        <div class="venue-sub-actions">
+          <button id="copyAddrBtn" class="copy-link" type="button" data-i18n="copyAddr">
+            Sao chép địa chỉ Nhà Hàng Hương Quê
+          </button>
+          <button id="saveCalBtn" class="copy-link" type="button" data-i18n="saveCal">
+            📅 Lưu vào Lịch (.ics)
+          </button>
+        </div>
       </section>
 
       <svg class="silk-divider reveal" viewBox="0 0 180 26" aria-hidden="true">
@@ -856,6 +1108,39 @@
         <img class="margin-petal-r" src="/media/cut_yellow.png" alt="" aria-hidden="true" />
         <div class="sec-kicker" data-i18n="progKicker">CHƯƠNG TRÌNH NGÀY HỘI</div>
         <h2 class="sec-title" data-i18n="progHeading">Hành Trình Tiệc Tất Niên</h2>
+
+        <div class="highlight-seals">
+          <div class="seal-badge">
+            <div class="seal-ring" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2.5" />
+                <path d="M8 9h8M8 12h8M9.5 15.5h5" />
+              </svg>
+            </div>
+            <div class="seal-title" data-i18n="hl1Title">Đua Dê &amp; Gieo Quẻ</div>
+            <div class="seal-sub" data-i18n="hl1Sub">Quét QR Sôi Động</div>
+          </div>
+          <div class="seal-badge">
+            <div class="seal-ring" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z" />
+                <path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v3M8.5 21h7" />
+              </svg>
+            </div>
+            <div class="seal-title" data-i18n="hl2Title">3 Trò Chơi</div>
+            <div class="seal-sub" data-i18n="hl2Sub">Sân Khấu Quà Nóng</div>
+          </div>
+          <div class="seal-badge">
+            <div class="seal-ring" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3.5" y="8" width="17" height="4" rx="1" />
+                <path d="M5 12v7.5h14V12M12 8v11.5M12 8c-1.5-2.8-5-2.8-5-.7 0 1.4 2.5.7 5 .7zm0 0c1.5-2.8 5-2.8 5-.7 0 1.4-2.5.7-5 .7z" />
+              </svg>
+            </div>
+            <div class="seal-title" data-i18n="hl3Title">3 Màn Bốc Thưởng</div>
+            <div class="seal-sub" data-i18n="hl3Sub">Giải Đặc Biệt 2027</div>
+          </div>
+        </div>
 
         <div class="flow-agenda">
           <div class="agenda-step">
@@ -881,6 +1166,40 @@
         </div>
       </section>
 
+      <svg class="silk-divider reveal" viewBox="0 0 180 26" aria-hidden="true">
+        <path d="M8,13 Q48,2 90,13 Q132,24 172,13" fill="none" stroke="rgba(142,20,30,0.42)" stroke-width="1.3" />
+        <path d="M8,13 Q48,24 90,13 Q132,2 172,13" fill="none" stroke="rgba(201,161,90,0.65)" stroke-width="1.1" />
+        <circle cx="90" cy="13" r="3" fill="#7c121a" />
+      </svg>
+
+      <!-- Section 3B: Compact Rotating Wishes + Pop-up RSVP Modal -->
+      <section id="wishesSection" class="wishes-section reveal">
+        <div class="sec-kicker" data-i18n="wishKicker">XÁC NHẬN &amp; LỜI CHÚC</div>
+        <h2 class="sec-title" data-i18n="wishHeading">Sổ Lưu Bút Đầu Xuân</h2>
+
+        <div id="wishSpotlight" class="wish-spotlight">
+          <div class="wish-spot-top">
+            <span id="wishCountMeta" class="wish-count-meta"></span>
+            <div class="wish-nav-row">
+              <button id="wishPrevBtn" class="wish-nav-btn" type="button" aria-label="Previous wish">‹</button>
+              <span id="wishIndexMeta" class="wish-index-meta">1/1</span>
+              <button id="wishNextBtn" class="wish-nav-btn" type="button" aria-label="Next wish">›</button>
+            </div>
+          </div>
+          <div id="wishSpotBody" class="wish-spot-body">
+            <p id="wishSpotMsg" class="wish-msg"></p>
+            <div class="wish-item-head">
+              <span id="wishSpotAuthor" class="wish-author"></span>
+              <span id="wishSpotBadge" class="wish-badge"></span>
+            </div>
+          </div>
+        </div>
+
+        <button id="openWishModalBtn" class="open-wish-btn" type="button" data-i18n="openWishBtn">
+          ✍️ Gửi lời chúc &amp; Xác nhận
+        </button>
+      </section>
+
       <!-- Section 4: Curved Silk Wave Footer -->
       <footer class="closing-silk-wave reveal">
         <svg class="closing-wave-svg" viewBox="0 0 480 68" preserveAspectRatio="none" aria-hidden="true">
@@ -888,6 +1207,8 @@
           <path d="M0,44 Q120,2 240,36 Q360,68 480,18" fill="none" stroke="rgba(244,223,180,0.75)" stroke-width="1.8" />
         </svg>
         <div class="closing-body">
+          <img class="footer-chibi-l" src="/media/chibi_0.png" alt="" aria-hidden="true" />
+          <img class="footer-chibi-r" src="/media/chibi_1.png" alt="" aria-hidden="true" />
           <h3 class="closing-script" data-i18n="closingTitle">Lời Cảm Ơn</h3>
           <p class="closing-quote" data-i18n="closingMsg">
             Sự hiện diện của bạn cùng những nụ cười rạng rỡ chính là món quà ý nghĩa nhất cho bữa tiệc cuối năm của đại gia đình chúng ta.
@@ -906,6 +1227,27 @@
     <div class="lb-text">
       <h4 id="lbTitle"></h4>
       <p id="lbCap"></p>
+    </div>
+  </div>
+
+  <div id="wishModal" class="wish-modal" role="dialog" aria-modal="true" aria-labelledby="wishModalHeading">
+    <div class="wish-modal-box">
+      <button id="closeWishModalBtn" class="wish-modal-close" type="button" aria-label="Close">✕</button>
+      <h3 id="wishModalHeading" class="wish-modal-title" data-i18n="wishModalTitle">Gửi Lời Chúc Đầu Xuân</h3>
+      <form id="wishForm">
+        <div class="attend-switch">
+          <button type="button" class="attend-pill active" data-attend="yes" data-i18n="attendYes">Sẽ tham dự 🎉</button>
+          <button type="button" class="attend-pill" data-attend="remote" data-i18n="attendRemote">Gửi lời chúc ✨</button>
+        </div>
+        <div class="wish-chips">
+          <button type="button" class="wish-chip" data-i18n="chip1">Chúc team 2027 bùng nổ!</button>
+          <button type="button" class="wish-chip" data-i18n="chip2">Rinh Giải Đặc Biệt 🎁</button>
+          <button type="button" class="wish-chip" data-i18n="chip3">Hẹn gặp tại Hương Quê 🥂</button>
+        </div>
+        <input id="wishName" class="wish-input" type="text" maxlength="48" required data-i18n-placeholder="wishNamePh" placeholder="Họ và tên của bạn..." />
+        <textarea id="wishText" class="wish-textarea" maxlength="260" required data-i18n-placeholder="wishTextPh" placeholder="Viết lời chúc tốt đẹp gửi tới đại gia đình FATP-PE-EMD..."></textarea>
+        <button id="wishSubmitBtn" class="wish-submit-btn" type="submit" data-i18n="wishSubmit">Gửi Xác Nhận &amp; Lời Chúc ✨</button>
+      </form>
     </div>
   </div>
 
@@ -938,6 +1280,7 @@
         heroTimePill: "09:00 SÁNG · CHỦ NHẬT · 03.01.2027",
         salutationDefault: "Thân gửi Anh/Chị/Em FATP-PE-EMD,",
         salutationNamed: (n) => `Trân trọng kính mời ${n},`,
+        epigraph: "Khép lại một năm tận tâm — Mở ra 2027 rực rỡ",
         noteBody: "Một năm đồng hành đầy nhiệt huyết sắp khép lại. Trân trọng kính mời bạn đến chung vui bữa tiệc tất niên ấm áp — cùng nâng ly tri ân, cười hết cỡ qua 3 trò chơi sân khấu và rinh lộc may mắn từ 3 lượt bốc thưởng đầu xuân 2027.",
         skipHint: "Chạm vào chữ để hiện trọn vẹn",
         venueKicker: "ĐỊA ĐIỂM HỘI NGỘ",
@@ -955,9 +1298,17 @@
         btnGoogle: "Mở Google Maps",
         btnApple: "Mở Apple Maps",
         copyAddr: "Sao chép địa chỉ Nhà Hàng Hương Quê",
+        saveCal: "📅 Lưu vào Lịch (.ics)",
+        calToast: "Đã tải tệp lịch hẹn 03.01.2027!",
         copyToast: "Đã sao chép địa chỉ quán",
         progKicker: "CHƯƠNG TRÌNH NGÀY HỘI",
         progHeading: "Hành Trình Tiệc Tất Niên",
+        hl1Title: "Đua Dê & Gieo Quẻ",
+        hl1Sub: "Quét QR Sôi Động",
+        hl2Title: "3 Trò Chơi",
+        hl2Sub: "Sân Khấu Quà Nóng",
+        hl3Title: "3 Màn Bốc Thưởng",
+        hl3Sub: "Giải Đặc Biệt 2027",
         p1Title: "Đón Khách · Đua Dê QR & Gieo Quẻ",
         p1Desc: "Quét QR nhấp tay cổ vũ Đua Dê sôi động & rút quẻ chúc Tết mang tên riêng.",
         p2Title: "Video Tri Ân & Phát Biểu Đầu Năm",
@@ -966,6 +1317,23 @@
         p3Desc: "Đoán Chữ, Đoán Bài Hát và Hát Chuyền Nhạc rộn ràng cùng loạt quà nóng.",
         p4Title: "3 Màn Bốc Thưởng May Mắn",
         p4Desc: "3 lượt rút thăm tay minh bạch săn loạt quà giá trị & Giải Đặc Biệt 2027.",
+        wishKicker: "XÁC NHẬN & LỜI CHÚC",
+        wishHeading: "Lời Chúc Từ Đồng Đội",
+        openWishBtn: "✍️ Gửi lời chúc & Xác nhận",
+        wishModalTitle: "Gửi Lời Chúc Đầu Xuân",
+        wishCountLine: (total, yesCnt) => `${total} lời chúc · ${yesCnt} người tham dự`,
+        attendYes: "Sẽ tham dự 🎉",
+        attendRemote: "Gửi lời chúc ✨",
+        badgeYes: "Tham dự",
+        badgeRemote: "Lời chúc",
+        chip1: "Chúc team 2027 bùng nổ!",
+        chip2: "Rinh Giải Đặc Biệt 🎁",
+        chip3: "Hẹn gặp tại Hương Quê 🥂",
+        wishNamePh: "Họ và tên của bạn...",
+        wishTextPh: "Viết lời chúc tốt đẹp gửi tới đại gia đình FATP-PE-EMD...",
+        wishSubmit: "Gửi Xác Nhận & Lời Chúc ✨",
+        wishSentToast: "Đã ghi lời chúc vào Sổ Lưu Bút ✨",
+        wishErrToast: "Vui lòng nhập tên và lời chúc nhé!",
 
         closingTitle: "Lời Cảm Ơn",
         closingMsg: "Sự hiện diện của bạn cùng những nụ cười rạng rỡ chính là món quà ý nghĩa nhất cho bữa tiệc cuối năm của đại gia đình chúng ta.",
@@ -988,6 +1356,7 @@
         heroTimePill: "上午 09:00 · 星期日 · 2027.01.03",
         salutationDefault: "敬呈 FATP-PE-EMD 全体同仁：",
         salutationNamed: (n) => `诚挚敬邀 ${n}：`,
+        epigraph: "感恩一载同行 — 共启 2027 璀璨新章",
         noteBody: "感恩过去一年每一位伙伴的并肩奋斗。诚挚邀请您出席 FATP-PE-EMD 2027年终盛典，让我们举杯共庆、畅玩三大舞台互动游戏，赢取三轮现场幸运大奖，共同开启红火顺遂的 2027 年。",
         skipHint: "轻触文字显示全文",
         venueKicker: "盛典地点",
@@ -1005,9 +1374,17 @@
         btnGoogle: "打开 Google 地图",
         btnApple: "打开 Apple 地图",
         copyAddr: "复制餐厅地址：Nhà Hàng Hương Quê",
+        saveCal: "📅 添加到日历 (.ics)",
+        calToast: "已下载 2027.01.03 日历提醒！",
         copyToast: "已复制餐厅地址",
         progKicker: "盛典流程",
         progHeading: "精彩环节抢先看",
+        hl1Title: "扫码赛羊&开运签",
+        hl1Sub: "全员互动赢彩头",
+        hl2Title: "3 大舞台游戏",
+        hl2Sub: "惊喜好礼现场领",
+        hl3Title: "3 轮幸运抽奖",
+        hl3Sub: "特等奖重磅揭晓",
         p1Title: "迎宾签到 · 扫码赛羊 & 抽开运签",
         p1Desc: "全场扫码点击赛羊冲刺，手机抽取带您姓名的趣味新年签。",
         p2Title: "团队感恩回顾 & 新春致辞",
@@ -1016,6 +1393,23 @@
         p3Desc: "猜词挑战、听歌识曲与音乐传唱接龙轮番上阵赢好礼。",
         p4Title: "三轮现场幸运大抽奖",
         p4Desc: "穿插三轮公开手抽大奖——惊喜好礼与特等奖等您带回家！",
+        wishKicker: "出席回复 & 新春祝福",
+        wishHeading: "同仁新春寄语",
+        openWishBtn: "✍️ 确认出席并送祝福",
+        wishModalTitle: "2027 新春祝福",
+        wishCountLine: (total, yesCnt) => `${total} 条祝福 · ${yesCnt} 人出席`,
+        attendYes: "准时出席 🎉",
+        attendRemote: "线上送祝福 ✨",
+        badgeYes: "出席",
+        badgeRemote: "祝福",
+        chip1: "祝团队2027红红火火！",
+        chip2: "冲刺特等奖 🎁",
+        chip3: "香村餐厅不见不散 🥂",
+        wishNamePh: "请输入您的姓名...",
+        wishTextPh: "写下您对 FATP-PE-EMD 大家庭的新春祝福...",
+        wishSubmit: "确认出席并送上祝福 ✨",
+        wishSentToast: "已将您的祝福存入祝福墙 ✨",
+        wishErrToast: "请填写您的姓名和祝福语！",
 
         closingTitle: "感恩致谢",
         closingMsg: "您的莅临与灿烂笑容，就是我们 FATP-PE-EMD 大家庭年终盛典最珍贵的礼物。",
@@ -1144,6 +1538,11 @@
         const key = el.getAttribute("data-i18n");
         if (typeof t[key] === "string") el.textContent = t[key];
       });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (typeof t[key] === "string") el.setAttribute("placeholder", t[key]);
+      });
+      if (typeof renderWishes === "function") renderWishes();
 
       document.getElementById("coverGuest").textContent = guestName ? t.guestNamed(guestName) : t.guestDefault;
       document.querySelector("[data-i18n='venueAddr']").innerHTML = t.venueAddrHtml;
@@ -1354,6 +1753,185 @@
       await copyTextSafely("Nhà Hàng Hương Quê, P. Nếnh, Bắc Ninh, Việt Nam");
       showToast(I18N[currentLang].copyToast);
     });
+
+    document.getElementById("saveCalBtn").addEventListener("click", () => {
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//FATP-PE-EMD//YEP2027//VI",
+        "BEGIN:VEVENT",
+        "UID:yep-2027-fatp-pe-emd@fukang",
+        "DTSTAMP:20261220T000000Z",
+        "DTSTART:20270103T020000Z",
+        "DTEND:20270103T063000Z",
+        "SUMMARY:Year End Party 2027 - FATP-PE-EMD",
+        "LOCATION:Nha Hang Huong Que, P. Nenh, Bac Ninh, Viet Nam",
+        "DESCRIPTION:Tiec Tat Nien FATP-PE-EMD 2027 - Dua De QR, 3 Tro Choi & 3 Man Boc Thuong.",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "YEP_2027_FATP_PE_EMD.ics";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(I18N[currentLang].calToast);
+    });
+
+    let wishAttend = "yes";
+    let wishesCache = [];
+    let wishIdx = 0;
+    let wishAutoTimer = null;
+    const wishModalEl = document.getElementById("wishModal");
+    const wishNameEl = document.getElementById("wishName");
+    const wishTextEl = document.getElementById("wishText");
+    const wishSpotBodyEl = document.getElementById("wishSpotBody");
+    const wishSpotMsgEl = document.getElementById("wishSpotMsg");
+    const wishSpotAuthorEl = document.getElementById("wishSpotAuthor");
+    const wishSpotBadgeEl = document.getElementById("wishSpotBadge");
+    const wishCountMetaEl = document.getElementById("wishCountMeta");
+    const wishIndexMetaEl = document.getElementById("wishIndexMeta");
+    if (guestName && !wishNameEl.value) wishNameEl.value = guestName;
+
+    function renderWishes(fade = false) {
+      const t = I18N[currentLang];
+      const total = wishesCache.length;
+      if (!total) {
+        wishCountMetaEl.textContent = t.wishCountLine(0, 0);
+        wishIndexMetaEl.textContent = "0/0";
+        wishSpotMsgEl.textContent = "";
+        wishSpotAuthorEl.textContent = "";
+        wishSpotBadgeEl.textContent = "";
+        return;
+      }
+      wishIdx = ((wishIdx % total) + total) % total;
+      const yesCnt = wishesCache.filter((w) => w.attend !== "remote").length;
+      wishCountMetaEl.textContent = t.wishCountLine(total, yesCnt);
+      wishIndexMetaEl.textContent = `${wishIdx + 1}/${total}`;
+
+      const applyItem = () => {
+        const item = wishesCache[wishIdx] || wishesCache[0];
+        wishSpotMsgEl.textContent = `“${item.text || ""}”`;
+        wishSpotAuthorEl.textContent = item.name || "FATP-PE-EMD";
+        wishSpotBadgeEl.textContent = item.attend === "remote" ? t.badgeRemote : t.badgeYes;
+      };
+
+      if (fade) {
+        wishSpotBodyEl.classList.add("fading");
+        setTimeout(() => {
+          applyItem();
+          wishSpotBodyEl.classList.remove("fading");
+        }, 180);
+      } else {
+        applyItem();
+      }
+    }
+
+    function stepWish(delta) {
+      if (wishesCache.length <= 1) return;
+      wishIdx = (wishIdx + delta + wishesCache.length) % wishesCache.length;
+      renderWishes(true);
+    }
+
+    function startWishAuto() {
+      clearInterval(wishAutoTimer);
+      wishAutoTimer = setInterval(() => {
+        if (!wishModalEl.classList.contains("open") && wishesCache.length > 1) {
+          stepWish(1);
+        }
+      }, 4200);
+    }
+
+    function openWishModal() {
+      wishModalEl.classList.add("open");
+      setTimeout(() => (wishNameEl.value ? wishTextEl : wishNameEl).focus(), 80);
+    }
+    function closeWishModal() {
+      wishModalEl.classList.remove("open");
+    }
+
+    document.getElementById("openWishModalBtn").addEventListener("click", openWishModal);
+    document.getElementById("closeWishModalBtn").addEventListener("click", closeWishModal);
+    wishModalEl.addEventListener("click", (e) => {
+      if (e.target === wishModalEl) closeWishModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && wishModalEl.classList.contains("open")) closeWishModal();
+    });
+    document.getElementById("wishPrevBtn").addEventListener("click", () => {
+      stepWish(-1);
+      startWishAuto();
+    });
+    document.getElementById("wishNextBtn").addEventListener("click", () => {
+      stepWish(1);
+      startWishAuto();
+    });
+
+    document.querySelectorAll(".attend-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        wishAttend = btn.dataset.attend || "yes";
+        document.querySelectorAll(".attend-pill").forEach((b) => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    document.querySelectorAll(".wish-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        wishTextEl.value = chip.textContent.trim();
+        wishTextEl.focus();
+      });
+    });
+
+    document.getElementById("wishForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = wishNameEl.value.trim();
+      const text = wishTextEl.value.trim();
+      if (!name || !text) {
+        showToast(I18N[currentLang].wishErrToast);
+        return;
+      }
+      const btn = document.getElementById("wishSubmitBtn");
+      btn.disabled = true;
+      try {
+        const res = await fetch("/api/wishes", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, attend: wishAttend, text })
+        });
+        const data = await res.json();
+        if (data && Array.isArray(data.wishes)) {
+          wishesCache = data.wishes;
+          wishIdx = 0;
+          renderWishes(false);
+          wishTextEl.value = "";
+          closeWishModal();
+          startWishAuto();
+          showToast(I18N[currentLang].wishSentToast);
+        }
+      } catch (_) {
+        wishesCache.unshift({ id: "local_" + Date.now(), name, attend: wishAttend, text });
+        wishIdx = 0;
+        renderWishes(false);
+        wishTextEl.value = "";
+        closeWishModal();
+        startWishAuto();
+        showToast(I18N[currentLang].wishSentToast);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    fetch("/api/wishes").then((r) => r.json()).then((d) => {
+      if (d && Array.isArray(d.wishes)) {
+        wishesCache = d.wishes;
+        wishIdx = 0;
+        renderWishes(false);
+        startWishAuto();
+      }
+    }).catch(() => {});
 
     document.getElementById("heartBtn").addEventListener("click", async (e) => {
       heartCount += 1;
