@@ -127,7 +127,7 @@ class GameState:
             "total_taps": self.total_taps,
             "leaderboard": [
                 {"id": p["id"], "name": p["name"], "taps": p["taps"]}
-                for p in ranked[: max(top_n, 10)]
+                for p in ranked[: max(top_n, 30)]
             ],
             "play_url": self.play_url(request_host, request_proto),
             "public_url": self.public_url,

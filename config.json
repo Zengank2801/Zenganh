@@ -422,121 +422,201 @@
   "fortunes": [
     {
       "code": "QUẺ SỐ 01 · ĐẠI CÁT",
+      "zhCode": "第 01 签 · 大吉",
       "title": "THẦN TÀI GÕ CỬA CẢ NĂM",
+      "zhTitle": "财神敲门 · 财源广进",
       "tag": "Tài Lộc Rủng Rỉnh",
+      "zhTag": "财运亨通",
       "message": "Chúc {name} năm 2027 tiền vào như nước sông Hồng, tiền ra nhỏ giọt như cà phê phin! Lương thưởng tăng vèo vèo còn nhanh hơn tốc độ nhấp tay vừa nãy, đi làm luôn gặp đồng nghiệp dễ thương, sếp nhìn là muốn tăng lương chứ không nỡ giao thêm việc!",
+      "zhMessage": "祝 {name} 2027 年财源滚滚如江水，花钱如滴漏咖啡般省心！工资奖金涨得比刚才手速还快，同事超可爱，领导一看你就想给你加薪而不是加活！",
       "action": "Chỉ thị vui: Quay sang chạm cốc hoặc đập tay với người ngồi bên phải 1 cái để nhân đôi tài lộc!",
-      "lucky": "Màu hợp vía: Đỏ – Vàng Gold · Số may mắn: 68"
+      "zhAction": "趣味指令：转身与右边的小伙伴碰杯或击掌一次，把2027的财运翻倍！",
+      "lucky": "Màu hợp vía: Đỏ – Vàng Gold · Số may mắn: 68",
+      "zhLucky": "幸运色：红配金 · 幸运数字：68"
     },
     {
       "code": "QUẺ SỐ 02 · THƯỢNG THƯỢNG",
+      "zhCode": "第 02 签 · 上上签",
       "title": "LINE CHẠY MƯỢT, KHÔNG LỖI VẶT",
+      "zhTitle": "产线顺畅 · 零异常",
       "tag": "Sự Nghiệp Hanh Thông",
+      "zhTag": "事业顺遂",
       "message": "Chúc {name} sang năm mới làm đâu thắng đó, bấm máy nào chạy êm máy nấy, tuyệt đối không bao giờ gặp cảnh 'hỏng đúng lúc 4h55 chiều thứ Sáu'! Cả năm nhẹ nhàng đạt KPI xuất sắc, về đúng giờ đi ăn lẩu mà ví vẫn dày cộp!",
+      "zhMessage": "祝 {name} 新的一年干啥成啥，机器一按就稳，绝对不遇“周五下班前5分钟出故障”！全年轻松拿满分KPI，准点下班吃火锅，钱包鼓鼓！",
       "action": "Chỉ thị vui: Cười thật tươi một cái giữ vía máy chạy êm suốt cả năm 2027 nha!",
-      "lucky": "Màu hợp vía: Vàng Ánh Kim · Số may mắn: 88"
+      "zhAction": "趣味指令：露出一记灿烂微笑，保佑2027一整年工作顺顺利利！",
+      "lucky": "Màu hợp vía: Vàng Ánh Kim · Số may mắn: 88",
+      "zhLucky": "幸运色：鎏金色 · 幸运数字：88"
     },
     {
       "code": "QUẺ SỐ 03 · NHƯ Ý",
+      "zhCode": "第 03 签 · 如意签",
       "title": "VÍA NHẸ NHÀNG, BỚT TĂNG CA",
+      "zhTitle": "轻松自在 · 少加班",
       "tag": "Cân Bằng Cuộc Sống",
+      "zhTag": "工作生活平衡",
       "message": "Chúc {name} năm 2027 tạm biệt những đêm thức khuya canh báo cáo, chào đón những buổi tối thảnh thơi đi trà sữa dạo phố! Nghe đồn năm nay {name} có số 'làm ít hưởng nhiều', sáng ngủ dậy thấy tinh thần phơi phới, tối ngủ ngon không mơ thấy deadline!",
+      "zhMessage": "祝 {name} 2027 年告别熬夜赶报表，天天准时下班喝奶茶逛街！听说今年 {name} 自带“事少钱多”体质，早起神清气爽，晚上睡觉绝不梦见KPI！",
       "action": "Chỉ thị vui: Việc cần kiêng tối nay là ai rủ 'nốt 5 phút nữa thôi' thì né gấp nhé!",
-      "lucky": "Màu hợp vía: Xanh Ngọc · Số may mắn: 27"
+      "zhAction": "趣味指令：今晚忌讳听人说“再加5分钟就好”，听到赶紧闪！",
+      "lucky": "Màu hợp vía: Xanh Ngọc · Số may mắn: 27",
+      "zhLucky": "幸运色：翡翠绿 · 幸运数字：27"
     },
     {
       "code": "QUẺ SỐ 04 · TẤN TÀI",
+      "zhCode": "第 04 签 · 进财签",
       "title": "TRÚNG THƯỞNG LIỀN TAY",
+      "zhTitle": "手气爆棚 · 抽中大奖",
       "tag": "Bàn Tay Vàng",
+      "zhTag": "黄金手气",
       "message": "Quẻ báo {name} năm nay sở hữu 'bàn tay hái ra lộc' cực kỳ đáng gờm! Không chỉ nhấp tay sung sức mà lát nữa bốc thăm cuối tiệc dễ ẵm quà to lắm nha. Chúc {name} năm 2027 mua gì cũng được giảm giá, đầu tư gì cũng sinh lời!",
+      "zhMessage": "签文显示 {name} 今年自带“黄金招财手”！不仅刚才手速惊人，待会儿年会抽奖也很有机会抱走大奖哦！祝 2027 买啥都打折，干啥都赚钱！",
       "action": "Chỉ thị vui: Ngồi thẳng lưng giữ thần thái, lát bốc thăm nhớ giơ tay thật cao!",
-      "lucky": "Màu hợp vía: Đỏ Son · Số may mắn: 79"
+      "zhAction": "趣味指令：坐直保持主角气场，等会儿抽奖记得高高举手！",
+      "lucky": "Màu hợp vía: Đỏ Son · Số may mắn: 79",
+      "zhLucky": "幸运色：朱砂红 · 幸运数字：79"
     },
     {
       "code": "QUẺ SỐ 05 · ĐÀO HOA",
+      "zhCode": "第 05 签 · 桃花签",
       "title": "TÌNH DUYÊN NỞ RỘ",
+      "zhTitle": "桃花朵朵 · 幸福满满",
       "tag": "Hạnh Phúc Ngập Tràn",
+      "zhTag": "甜蜜美满",
       "message": "Chúc {name} năm 2027 nếu đang 'lẻ bóng' thì ra Tết có người rước đi ăn ốc ngay lập tức, còn nếu đã có đôi thì tình cảm ngọt ngào hơn trà sữa full topping — bớt giận dỗi vu vơ, chỉ giữ lại yêu thương và những chuyến du lịch để đời!",
+      "zhMessage": "祝 {name} 2027 年单身的话年后立刻脱单有人约吃大餐，有伴的话感情比全糖满料奶茶还甜——少吵架多旅游，甜甜蜜蜜一整年！",
       "action": "Chỉ thị vui: Nháy mắt với một người cùng bàn — biết đâu duyên tới từ bàn tiệc này!",
-      "lucky": "Màu hợp vía: Hồng Đào · Số may mắn: 14"
+      "zhAction": "趣味指令：朝同桌的一位伙伴眨眨眼——说不定缘分就在这桌！",
+      "lucky": "Màu hợp vía: Hồng Đào · Số may mắn: 14",
+      "zhLucky": "幸运色：蜜桃粉 · 幸运数字：14"
     },
     {
       "code": "QUẺ SỐ 06 · BÌNH AN",
+      "zhCode": "第 06 签 · 平安签",
       "title": "SỨC KHỎE VÔ ĐỊCH, ĂN NGON NGỦ KỸ",
+      "zhTitle": "健康满分 · 吃好睡香",
       "tag": "An Khang Thịnh Vượng",
+      "zhTag": "安康顺遂",
       "message": "Quẻ nhắc nhẹ {name}: kiếm tiền giỏi rồi nhưng nhớ uống đủ nước và đừng bỏ bữa trưa nha! Chúc {name} cả năm 2027 da dẻ hồng hào, lưng không mỏi, cổ không đau, ăn bao nhiêu cũng vào đúng chỗ đẹp chứ không vào vòng hai!",
+      "zhMessage": "签文温馨提醒 {name}：赚钱厉害的同时记得多喝水、别忘吃午饭！祝 2027 气色红润、腰不酸颈不痛，吃再多美味也只长颜值不长胖！",
       "action": "Chỉ thị vui: Đêm nay được phép ăn hết mình, chuyện giảm cân để mùng 10 tính sau!",
-      "lucky": "Màu hợp vía: Cam San Hô · Số may mắn: 39"
+      "zhAction": "趣味指令：今晚放开吃喝开心最重要，减肥的事年后初十再说！",
+      "lucky": "Màu hợp vía: Cam San Hô · Số may mắn: 39",
+      "zhLucky": "幸运色：珊瑚橙 · 幸运数字：39"
     },
     {
       "code": "QUẺ SỐ 07 · PHÚ QUÝ",
+      "zhCode": "第 07 签 · 富贵签",
       "title": "CƠ HỘI THĂNG TIẾN RỘNG MỞ",
+      "zhTitle": "步步高升 · 大展宏图",
       "tag": "Bứt Phá 2027",
+      "zhTag": "升职加薪",
       "message": "Chúc {name} năm 2027 bước lên một nấc thang mới rực rỡ hơn ở Fukang Technology! Ý tưởng vừa nêu ra đã được duyệt cái rụp, làm việc với ai cũng ăn ý như tri kỷ, cuối năm tổng kết nhìn lại chỉ thấy toàn thành tích đáng tự hào!",
+      "zhMessage": "祝 {name} 2027 年在福康事业再上一个新台阶！提出的点子秒通过，和谁搭档都默契十足，年底复盘满屏都是亮眼成绩！",
       "action": "Chỉ thị vui: Chúc mừng trước! Lát nhớ selfie một tấm với đồng đội cùng bàn nhé!",
-      "lucky": "Màu hợp vía: Vàng Chanh · Số may mắn: 99"
+      "zhAction": "趣味指令：提前道喜！待会儿记得和同桌战友合拍一张自拍留念！",
+      "lucky": "Màu hợp vía: Vàng Chanh · Số may mắn: 99",
+      "zhLucky": "幸运色：柠檬金 · 幸运数字：99"
     },
     {
       "code": "QUẺ SỐ 08 · HOAN HỈ",
+      "zhCode": "第 08 签 · 欢喜签",
       "title": "CƯỜI TƯƠI MỖI NGÀY, PHIỀN LO BAY BIẾN",
+      "zhTitle": "天天开心 · 烦恼退散",
       "tag": "Năng Lượng Tích Cực",
+      "zhTag": "元气满满",
       "message": "Nhìn cách {name} nhấp điện thoại vừa rồi là biết năm 2027 nhiệt huyết cỡ nào rồi! Chúc {name} luôn giữ mãi nụ cười tươi roi rói, gặp chuyện khó có quý nhân đỡ ngay, ra đường gặp toàn đèn xanh, về nhà gặp toàn niềm vui!",
+      "zhMessage": "看刚才 {name} 点击屏幕的热情就知道 2027 有多拼啦！祝你天天笑口常开，遇难有贵人相助，出门一路绿灯，回家满屋欢笑！",
       "action": "Chỉ thị vui: Nói 'Chúc mừng năm mới!' thật to với người ngồi đối diện bạn!",
-      "lucky": "Màu hợp vía: Đỏ Rực · Số may mắn: 55"
+      "zhAction": "趣味指令：大声对坐在你对面的人说一句“新年快乐！”",
+      "lucky": "Màu hợp vía: Đỏ Rực · Số may mắn: 55",
+      "zhLucky": "幸运色：中国红 · 幸运数字：55"
     },
     {
       "code": "QUẺ SỐ 09 · CÁT TƯỜNG",
+      "zhCode": "第 09 签 · 吉祥签",
       "title": "CHUYẾN XE MAY MẮN ĐÓN TẬN CỬA",
+      "zhTitle": "幸运专车 · 好运连连",
       "tag": "May Mắn Bất Ngờ",
+      "zhTag": "惊喜不断",
       "message": "Năm 2027 của {name} chuẩn bị đón hàng loạt bất ngờ siêu dễ thương: từ những ly trà sữa đồng nghiệp mời bất chợt đến khoản thưởng nóng cuối quý! Chúc {name} đi đâu cũng được thương, làm gì cũng suôn sẻ gấp bội năm cũ!",
+      "zhMessage": "2027 年有一大波可爱惊喜正在向 {name} 奔来：从同事突然请喝的奶茶到季度惊喜奖金！祝你走哪都受欢迎，干啥都比去年顺十倍！",
       "action": "Chỉ thị vui: Ai đọc được quẻ này của {name} nhớ mời một ly trà sữa đầu tuần sau nha!",
-      "lucky": "Màu hợp vía: Tím Pastel · Số may mắn: 18"
+      "zhAction": "趣味指令：看到 {name} 这张签的小伙伴，下周一记得请喝杯奶茶哦！",
+      "lucky": "Màu hợp vía: Tím Pastel · Số may mắn: 18",
+      "zhLucky": "幸运色：浅紫色 · 幸运数字：18"
     },
     {
       "code": "QUẺ SỐ 10 · ĐẮC LỘC",
+      "zhCode": "第 10 签 · 得禄签",
       "title": "LƯƠNG THƯỞNG NỞ HOA, ĐỔI XE ĐỔI NHÀ",
+      "zhTitle": "财禄双全 · 买车买房",
       "tag": "Giàu Sang Phú Quý",
+      "zhTag": "富贵盈门",
       "message": "Quẻ này linh lắm nè {name} ơi! Chúc {name} năm 2027 tài khoản ting-ting liên tục không kịp đọc tin nhắn, sổ tiết kiệm nhảy số đều tăm tắp, thích món gì chốt đơn món đó mà chẳng cần đợi đến ngày sale 12/12!",
+      "zhMessage": "{name} 抽到的这签超灵！祝 2027 银行到账提示音叮叮响不停，存款数字稳稳飙升，喜欢啥直接下单不用等双十一！",
       "action": "Chỉ thị vui: Bấm nút Lưu Thiệp Quẻ về máy làm hình nền hút tài lộc cả tuần luôn!",
-      "lucky": "Màu hợp vía: Vàng Đồng · Số may mắn: 86"
+      "zhAction": "趣味指令：点击保存这张好运签当壁纸，吸满一整周的好财运！",
+      "lucky": "Màu hợp vía: Vàng Đồng · Số may mắn: 86",
+      "zhLucky": "幸运色：古铜金 · 幸运数字：86"
     },
     {
       "code": "QUẺ SỐ 11 · THÔNG THÁI",
+      "zhCode": "第 11 签 · 智慧签",
       "title": "TRÍ TUỆ SÁNG SUỐT, GIẢI BÀI TOÁN KHÓ",
+      "zhTitle": "思路清晰 · 难题秒解",
       "tag": "Bản Lĩnh Chuyên Gia",
+      "zhTag": "实力担当",
       "message": "Chúc {name} năm 2027 đầu óc lúc nào cũng minh mẫn như mới uống hai ly cà phê sữa đá! Gặp ca khó mấy cũng xử lý gọn ơ trong một nốt nhạc, làm chỗ dựa vững chắc cho cả team FATP-PE-EMD và luôn được mọi người nể phục!",
+      "zhMessage": "祝 {name} 2027 年头脑时刻清醒，再棘手的问题也能一秒搞定，成为 FATP-PE-EMD 团队最靠谱的核心支柱，赢得大家满满佩服！",
       "action": "Chỉ thị vui: Hôm nay cho phép não nghỉ phép hoàn toàn, chỉ việc vui hết mình thôi!",
-      "lucky": "Màu hợp vía: Xanh Dương · Số may mắn: 11"
+      "zhAction": "趣味指令：今晚允许大脑彻底放假，只管尽情吃喝玩乐！",
+      "lucky": "Màu hợp vía: Xanh Dương · Số may mắn: 11",
+      "zhLucky": "幸运色：天蓝色 · 幸运数字：11"
     },
     {
       "code": "QUẺ SỐ 12 · VIÊN MÃN",
+      "zhCode": "第 12 签 · 圆满签",
       "title": "GIA ĐÌNH HẠNH PHÚC, VẠN SỰ AN LÒNG",
+      "zhTitle": "阖家幸福 · 万事顺心",
       "tag": "Sum Vầy Ấm Áp",
+      "zhTag": "温馨团圆",
       "message": "Chúc {name} và gia đình một năm 2027 thật nhiều tiếng cười, cha mẹ mạnh khỏe, người thân bình an! Công việc dù bận rộn đến đâu thì về đến nhà vẫn luôn ngập tràn ấm áp, cuối tuần có thật nhiều bữa cơm ngon và kỷ niệm đẹp!",
+      "zhMessage": "祝 {name} 与家人 2027 年欢声笑语不断，父母健康安康！无论工作多忙，回到家永远温暖安心，周末常伴美食与美好时光！",
       "action": "Chỉ thị vui: Lướt xuống dưới ngắm lại ảnh đại gia đình FATP-PE-EMD và thả tim nhé!",
-      "lucky": "Màu hợp vía: Đỏ Đô · Số may mắn: 20"
+      "zhAction": "趣味指令：往下滑重温 FATP-PE-EMD 大家庭相册，记得点亮爱心哦！",
+      "lucky": "Màu hợp vía: Đỏ Đô · Số may mắn: 20",
+      "zhLucky": "幸运色：酒红色 · 幸运数字：20"
     }
   ],
   "memories": [
     {
       "image": "/media/mem_1.jpg",
       "title": "Sum Vầy Dưới Tán Hoa Đào",
-      "caption": "Những buổi liên hoan ấm áp tiếng cười của anh chị em Fukang Technology."
+      "zhTitle": "桃花树下 · 欢聚一堂",
+      "caption": "Những buổi liên hoan ấm áp tiếng cười của anh chị em Fukang Technology.",
+      "zhCaption": "福康大家庭欢声笑语、温暖相聚的美好聚餐时光。"
     },
     {
       "image": "/media/mem_2.jpg",
       "title": "Đồng Đội Gắn Kết Một Nhà",
-      "caption": "Giơ ngón tay cái tự tin — cùng nhau vượt mọi thử thách và deadline!"
+      "zhTitle": "同心同行 · 凝聚一心",
+      "caption": "Giơ ngón tay cái tự tin — cùng nhau vượt mọi thử thách và deadline!",
+      "zhCaption": "自信点赞——携手并肩，攻克每一个挑战与目标！"
     },
     {
       "image": "/media/mem_3.jpg",
       "title": "Chung Vui Khoảnh Khắc Hạnh Phúc",
-      "caption": "Không chỉ là đồng nghiệp, chúng ta còn là người một nhà trong mọi ngày vui."
+      "zhTitle": "共享喜悦 · 幸福时刻",
+      "caption": "Không chỉ là đồng nghiệp, chúng ta còn là người một nhà trong mọi ngày vui.",
+      "zhCaption": "不仅是并肩作战的同事，更是每一个快乐时刻相伴的一家人。"
     },
     {
       "image": "/media/mem_4.jpg",
       "title": "Đại Gia Đình FATP-PE-EMD",
-      "caption": "Một tập thể đoàn kết, bứt phá và cùng nhau viết tiếp hành trình rực rỡ 2027!"
+      "zhTitle": "FATP-PE-EMD 大家庭",
+      "caption": "Một tập thể đoàn kết, bứt phá và cùng nhau viết tiếp hành trình rực rỡ 2027!",
+      "zhCaption": "团结奋进、勇敢突破，共同书写更加闪耀的 2027 新篇章！"
     }
   ]
 }

@@ -584,48 +584,69 @@
       box-shadow: 0 10px 24px rgba(99, 12, 19, 0.22);
     }
 
-    /* Clean 2x4 Arched Royal Silk Envelopes On Ivory Paper */
-    .fan-deck-stage { width: 100%; margin-top: 16px; }
-    .fan-arc {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 13px 14px; width: 100%; margin-bottom: 13px; padding: 2px 4px;
+    /* Horizontal Swipeable Fortune Cards + Cute Hugging Chibi Goat */
+    .fan-deck-stage { width: 100%; margin-top: 12px; position: relative; }
+    .fan-swipe-hint {
+      font-family: "Lora", "Noto Serif SC", serif; font-style: italic;
+      font-size: 12.5px; color: #7c121a; margin-bottom: 6px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
     }
-    .fan-arc .que-card {
-      min-height: 116px; padding: 16px 10px 14px;
-      border-radius: 64px 64px 16px 16px;
-      --fan-rot: -1.4deg; --fan-y: 0px;
-      animation: fanCardSpread 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards, queFloat 5.4s ease-in-out infinite;
+    .fan-swipe-nav {
+      display: flex; align-items: center; gap: 6px; position: relative;
     }
-    .fan-arc .que-card:nth-child(even) { --fan-rot: 1.4deg; }
-    .fan-arc .que-card::before { border-radius: 58px 58px 11px 11px; inset: 5px; }
-    .fan-arc .que-card:nth-child(1) { animation-delay: 0.04s, 0.2s; }
-    .fan-arc .que-card:nth-child(2) { animation-delay: 0.10s, 0.7s; }
-    .fan-arc .que-card:nth-child(3) { animation-delay: 0.16s, 1.2s; }
-    .fan-arc .que-card:nth-child(4) { animation-delay: 0.22s, 1.7s; }
-    .fan-arc .que-title { font-size: 21px; }
-    .fan-arc .que-sub { font-size: 11.5px; line-height: 1.3; }
-    .fan-arc .que-seal-icon { width: 32px; height: 32px; font-size: 13px; margin-bottom: 6px; }
-    .fan-arc .que-zh-watermark { font-size: 30px; right: 11px; bottom: 5px; }
-    .fan-arc .que-twinkle { top: 18px; right: 18px; width: 10px; height: 10px; }
-    @keyframes fanCardSpread {
-      0% { opacity: 0; transform: translateY(22px) scale(0.88) rotate(0deg); }
-      100% { opacity: 1; transform: translateY(var(--fan-y)) scale(1) rotate(var(--fan-rot)); }
+    .fan-arrow-btn {
+      flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid rgba(201, 161, 90, 0.65);
+      background: rgba(124, 18, 26, 0.85); color: #fbf6ec;
+      font-size: 18px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 5; box-shadow: 0 4px 12px rgba(100, 16, 23, 0.18);
+    }
+    .fan-swipe-track {
+      flex: 1; display: flex; gap: 20px; overflow-x: auto;
+      scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+      padding: 14px 28px 22px; scrollbar-width: none;
+    }
+    .fan-swipe-track::-webkit-scrollbar { display: none; }
+    .que-slide {
+      flex: 0 0 182px; scroll-snap-align: center;
+      position: relative; padding-right: 12px;
+    }
+    .que-slide .que-card {
+      min-height: 190px; padding: 24px 12px 20px;
+      border-radius: 92px 92px 18px 18px;
+      animation: queCardIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards, queFloat 5.2s ease-in-out infinite;
+    }
+    .que-slide .que-card::before { border-radius: 84px 84px 13px 13px; inset: 6px; }
+    .que-slide .que-title { font-size: 24px; }
+    .que-slide .que-sub { font-size: 12px; line-height: 1.35; margin-top: 2px; }
+    .que-slide .que-seal-icon { width: 40px; height: 40px; font-size: 16px; margin-bottom: 10px; }
+    .que-slide .que-zh-watermark { font-size: 38px; left: 12px; right: auto; bottom: 8px; }
+    .que-slide .que-twinkle { top: 22px; right: 24px; width: 12px; height: 12px; }
+    .que-chibi-hug {
+      position: absolute; right: -4px; bottom: -6px; z-index: 6;
+      width: 78px; height: 78px; object-fit: contain; pointer-events: none;
+      filter: drop-shadow(0 8px 14px rgba(84, 8, 14, 0.32));
+      animation: chibiHugBob 3.2s ease-in-out infinite;
+    }
+    @keyframes chibiHugBob {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-4px) rotate(3deg); }
     }
     .que-card {
       background:
         radial-gradient(circle at 50% 24%, rgba(244, 223, 180, 0.16), transparent 62%),
         linear-gradient(160deg, #981822 0%, #640c14 100%);
       border: 1px solid rgba(201, 161, 90, 0.72);
-      border-radius: 64px 64px 16px 16px; padding: 16px 10px 14px;
+      border-radius: 92px 92px 18px 18px; padding: 20px 12px 16px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      cursor: pointer; position: relative; overflow: hidden; min-height: 116px;
-      box-shadow: 0 12px 26px rgba(100, 16, 23, 0.18), inset 0 0 18px rgba(244, 223, 180, 0.1);
+      cursor: pointer; position: relative; overflow: hidden; min-height: 185px;
+      box-shadow: 0 14px 30px rgba(100, 16, 23, 0.22), inset 0 0 18px rgba(244, 223, 180, 0.1);
       opacity: 0; transform: translateY(16px);
-      animation: queCardIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards, queFloat 5.4s ease-in-out infinite;
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, box-shadow 0.45s ease;
     }
     .que-card::before {
-      content: ""; position: absolute; inset: 6px; border-radius: 50px 50px 13px 13px;
+      content: ""; position: absolute; inset: 6px; border-radius: 84px 84px 13px 13px;
       border: 1px solid rgba(244, 223, 180, 0.24); pointer-events: none;
     }
     .que-card::after {
@@ -634,24 +655,13 @@
       transform: rotate(24deg); animation: shimmer 5.4s ease-in-out infinite;
       pointer-events: none;
     }
-    .que-card:nth-child(odd) { --tilt: -1.4deg; }
-    .que-card:nth-child(even) { --tilt: 1.4deg; }
-    .que-card:nth-child(1) { animation-delay: 0.05s, 0.2s; }
-    .que-card:nth-child(2) { animation-delay: 0.13s, 0.8s; }
-    .que-card:nth-child(3) { animation-delay: 0.21s, 1.4s; }
-    .que-card:nth-child(4) { animation-delay: 0.29s, 2.0s; }
-    .que-card:nth-child(5) { animation-delay: 0.37s, 2.6s; }
-    .que-card:nth-child(6) { animation-delay: 0.45s, 3.2s; }
-    .que-card:nth-child(7) { animation-delay: 0.53s, 3.8s; }
-    .que-card:nth-child(8) { animation-delay: 0.61s, 4.4s; }
-    .que-card:nth-child(even)::after { animation-delay: 2.2s; }
     @keyframes queCardIn {
-      0% { opacity: 0; transform: translateY(18px) scale(0.94) rotate(0deg); }
-      100% { opacity: 1; transform: translateY(0) scale(1) rotate(var(--tilt, 0deg)); }
+      0% { opacity: 0; transform: translateY(18px) scale(0.94); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
     @keyframes queFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
     @keyframes shimmer { 0% { left: -95%; } 45%, 100% { left: 155%; } }
-    .que-card:active { transform: scale(0.96) rotate(0deg); }
+    .que-card:active { transform: scale(0.96); }
     .que-card.chosen {
       transform: scale(1.07) translateY(-6px) rotate(0deg) !important;
       border-color: #fffdf8;
@@ -1276,10 +1286,14 @@
               </button>
             </div>
 
-            <!-- Step 2: 2 Graceful Fanned Arcs (8 Cards) -->
+            <!-- Step 2: Horizontal Swipeable Fortune Cards with Hugging Chibi Goat -->
             <div id="fanDeckStage" class="fan-deck-stage hidden">
-              <div id="fanArcTop" class="fan-arc"></div>
-              <div id="fanArcBot" class="fan-arc"></div>
+              <div class="fan-swipe-hint" data-i18n="fanSwipeHint">← Lướt ngang chọn 1 quẻ may mắn →</div>
+              <div class="fan-swipe-nav">
+                <button class="fan-arrow-btn" type="button" onclick="scrollFanDeck(-1)" aria-label="Previous">‹</button>
+                <div id="fanSwipeTrack" class="fan-swipe-track"></div>
+                <button class="fan-arrow-btn" type="button" onclick="scrollFanDeck(1)" aria-label="Next">›</button>
+              </div>
             </div>
           </div>
         </div>
@@ -1362,7 +1376,7 @@
             <div data-i18n="galSub" style="font-family:'Lora',serif; font-style:italic; font-size:12.5px; color:#8b5c60;">Vuốt ngang hoặc chạm vào từng ảnh kỷ niệm để phóng to</div>
           </div>
 
-          <!-- 1. 3D Coverflow Carousel -->
+          <!-- 1. Single 3D Coverflow Carousel (Compact, No Long Vertical Stack) -->
           <div id="carouselWrap" class="carousel-wrap">
             <div class="carousel-glow"></div>
           </div>
@@ -1372,10 +1386,7 @@
             <button class="car-btn" onclick="moveCarousel(1)">›</button>
           </div>
 
-          <!-- 2. Golden Polaroid Scrapbook -->
-          <div id="polaroidStack" class="polaroid-stack"></div>
-
-          <!-- 3. Heart Storm + Closing Tribute -->
+          <!-- 2. Heart Storm + Closing Tribute -->
           <div class="heart-box">
             <div data-i18n="heartHeading" style="font-family:'Charm','Lora',serif; font-size: 22px; color: #641017; margin-bottom: 10px;">
               Gửi Trái Tim Đến Đại Gia Đình FATP-PE-EMD
@@ -1407,18 +1418,24 @@
     const FALLBACK_FORTUNES = [
       {
         code: "QUẺ SỐ 01 · ĐẠI CÁT",
+        zhCode: "第 01 签 · 大吉",
         title: "THẦN TÀI GÕ CỬA CẢ NĂM",
+        zhTitle: "财神敲门 · 财源广进",
         tag: "Tài Lộc Rủng Rỉnh",
+        zhTag: "财运亨通",
         message: "Chúc {name} năm 2027 tiền vào như nước sông Hồng, tiền ra nhỏ giọt như cà phê phin! Lương thưởng tăng vèo vèo còn nhanh hơn tốc độ nhấp tay vừa nãy, đi làm luôn gặp đồng nghiệp dễ thương, sếp nhìn là muốn tăng lương chứ không nỡ giao thêm việc!",
+        zhMessage: "祝 {name} 2027 年财源滚滚如江水，花钱如滴漏咖啡般省心！工资奖金涨得比刚才手速还快，同事超可爱，领导一看你就想给你加薪而不是加活！",
         action: "Chỉ thị vui: Quay sang chạm cốc hoặc đập tay với người ngồi bên phải 1 cái để nhân đôi tài lộc!",
-        lucky: "Màu hợp vía: Đỏ – Vàng Gold · Số may mắn: 68"
+        zhAction: "趣味指令：转身与右边的小伙伴碰杯或击掌一次，把2027的财运翻倍！",
+        lucky: "Màu hợp vía: Đỏ – Vàng Gold · Số may mắn: 68",
+        zhLucky: "幸运色：红配金 · 幸运数字：68"
       }
     ];
     const FALLBACK_MEMORIES = [
-      { image: "/media/mem_1.jpg", title: "Sum Vầy Dưới Tán Hoa Đào", caption: "Những buổi liên hoan ấm áp tiếng cười của anh chị em Fukang Technology." },
-      { image: "/media/mem_2.jpg", title: "Đồng Đội Gắn Kết Một Nhà", caption: "Giơ ngón tay cái tự tin — cùng nhau vượt mọi thử thách và deadline!" },
-      { image: "/media/mem_3.jpg", title: "Chung Vui Khoảnh Khắc Hạnh Phúc", caption: "Không chỉ là đồng nghiệp, chúng ta còn là người một nhà trong mọi ngày vui." },
-      { image: "/media/mem_4.jpg", title: "Đại Gia Đình FATP-PE-EMD", caption: "Một tập thể đoàn kết, bứt phá và cùng nhau viết tiếp hành trình rực rỡ 2027!" }
+      { image: "/media/mem_1.jpg", title: "Sum Vầy Dưới Tán Hoa Đào", zhTitle: "桃花树下 · 欢聚一堂", caption: "Những buổi liên hoan ấm áp tiếng cười của anh chị em Fukang Technology.", zhCaption: "福康大家庭欢声笑语、温暖相聚的美好聚餐时光。" },
+      { image: "/media/mem_2.jpg", title: "Đồng Đội Gắn Kết Một Nhà", zhTitle: "同心同行 · 凝聚一心", caption: "Giơ ngón tay cái tự tin — cùng nhau vượt mọi thử thách và deadline!", zhCaption: "自信点赞——携手并肩，攻克每一个挑战与目标！" },
+      { image: "/media/mem_3.jpg", title: "Chung Vui Khoảnh Khắc Hạnh Phúc", zhTitle: "共享喜悦 · 幸福时刻", caption: "Không chỉ là đồng nghiệp, chúng ta còn là người một nhà trong mọi ngày vui.", zhCaption: "不仅是并肩作战的同事，更是每一个快乐时刻相伴的一家人。" },
+      { image: "/media/mem_4.jpg", title: "Đại Gia Đình FATP-PE-EMD", zhTitle: "FATP-PE-EMD 大家庭", caption: "Một tập thể đoàn kết, bứt phá và cùng nhau viết tiếp hành trình rực rỡ 2027!", zhCaption: "团结奋进、勇敢突破，共同书写更加闪耀的 2027 新篇章！" }
     ];
 
     const pidKey = "yep2027_pid";
@@ -1484,6 +1501,7 @@
         pickHeading: "Gieo Quẻ Đầu Năm",
         pickFor: "Dành riêng cho",
         ongCta: "✦ Chạm hoặc lắc nhẹ để rút quẻ ✦",
+        fanSwipeHint: "← Lướt ngang chọn 1 quẻ may mắn →",
         skipType: "Hiện trọn lời chúc",
         scratchKicker: "LỘC BÍ MẬT BÀN TIỆC",
         scratchHint: "✦ Vuốt nhẹ hoặc chạm để bóc lộc bí mật ✦",
@@ -1550,6 +1568,7 @@
         pickHeading: "抽取新年上上签",
         pickFor: "专属寄语 ·",
         ongCta: "✦ 点击或轻摇手机抽签 ✦",
+        fanSwipeHint: "← 左右滑动选择您的好运签 →",
         skipType: "显示全部祝福",
         scratchKicker: "宴会专属惊喜",
         scratchHint: "✦ 轻划或点击刮开新年惊喜 ✦",
@@ -1605,17 +1624,26 @@
       buildFortuneGrid(true);
       updateStatusUI(raceStatus);
       if (activeFortune && !resultFortuneArena.classList.contains("hidden")) {
-        const rankTxt = myRank ? myRank : null;
-        document.getElementById("fScoreChip").textContent = t.scoreFmt(localDisplayTaps.toLocaleString("vi-VN"), rankTxt);
-        renderFortuneMeters(activeChibiIdx);
-        if (!scratchDone && !document.getElementById("scratchCard").classList.contains("hidden")) {
-          initScratchCard();
-        }
+        showFortuneResult(activeFortune, activeChibiIdx, false);
       }
       if (galleryBuilt) {
-        document.getElementById("tributeClosing").innerHTML = t.tributeFmt(escapeHtml(playerName));
-        document.querySelectorAll(".polaroid-zoom-hint").forEach(el => { el.textContent = t.zoomHint; });
+        refreshGalleryLang();
       }
+    }
+
+    function getFortuneText(f, key, zhKey, fallback = "") {
+      if (currentLang === "zh" && f && f[zhKey]) return f[zhKey];
+      return (f && f[key]) || fallback;
+    }
+
+    function getMemoryText(m, key, zhKey) {
+      if (currentLang === "zh" && m && m[zhKey]) return m[zhKey];
+      return (m && m[key]) || "";
+    }
+
+    function scrollFanDeck(dir) {
+      const track = document.getElementById("fanSwipeTrack");
+      if (track) track.scrollBy({ left: dir * 200, behavior: "smooth" });
     }
 
     let fortuneGridBuilt = false;
@@ -1623,21 +1651,22 @@
       if (fortuneGridBuilt && !force) return;
       fortuneGridBuilt = true;
       const defs = PLAY_I18N[currentLang].queDefs;
-      const topArc = document.getElementById("fanArcTop");
-      const botArc = document.getElementById("fanArcBot");
-      const renderCard = (q, idx) => `
-        <div class="que-card" data-qidx="${idx}" onclick="openFortune(${idx})">
-          <svg class="que-twinkle" viewBox="0 0 24 24" fill="#fffdf8" aria-hidden="true">
-            <path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/>
-          </svg>
-          <div class="que-zh-watermark">${q.zh}</div>
-          <div class="que-seal-icon">${q.zh}</div>
-          <div class="que-title">${q.title}</div>
-          <div class="que-sub">${q.sub}</div>
+      const track = document.getElementById("fanSwipeTrack");
+      if (!track) return;
+      track.innerHTML = defs.map((q, idx) => `
+        <div class="que-slide">
+          <div class="que-card" data-qidx="${idx}" onclick="openFortune(${idx})">
+            <svg class="que-twinkle" viewBox="0 0 24 24" fill="#fffdf8" aria-hidden="true">
+              <path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/>
+            </svg>
+            <div class="que-zh-watermark">${q.zh}</div>
+            <div class="que-seal-icon">${q.zh}</div>
+            <div class="que-title">${q.title}</div>
+            <div class="que-sub">${q.sub}</div>
+          </div>
+          <img class="que-chibi-hug" src="/media/chibi_${idx % 4}.png" alt="" />
         </div>
-      `;
-      topArc.innerHTML = defs.slice(0, 4).map((q, i) => renderCard(q, i)).join("");
-      botArc.innerHTML = defs.slice(4, 8).map((q, i) => renderCard(q, i + 4)).join("");
+      `).join("");
     }
     buildFortuneGrid();
 
@@ -1964,22 +1993,25 @@
       resultFortuneArena.classList.remove("hidden");
 
       document.getElementById("fChibiImg").src = `/media/chibi_${activeChibiIdx}.png`;
-      document.getElementById("fCode").textContent = f.code || "QUẺ LỘC 2027";
-      document.getElementById("fTitle").textContent = toSoftTitleCase(f.title || "Vạn Sự Như Ý");
-      document.getElementById("fTag").textContent = f.tag || "May Mắn";
+      document.getElementById("fCode").textContent = getFortuneText(f, "code", "zhCode", "QUẺ LỘC 2027");
+      const rawTitle = getFortuneText(f, "title", "zhTitle", "Vạn Sự Như Ý");
+      document.getElementById("fTitle").textContent = currentLang === "zh" ? rawTitle : toSoftTitleCase(rawTitle);
+      document.getElementById("fTag").textContent = getFortuneText(f, "tag", "zhTag", "May Mắn");
+      const actTxt = getFortuneText(f, "action", "zhAction", "Chỉ thị vui: Chạm cốc cùng đồng đội chúc mừng năm mới!");
       document.getElementById("fAction").innerHTML =
-        escapeHtml(f.action || "Chỉ thị vui: Chạm cốc cùng đồng đội chúc mừng năm mới!").replace(/\{name\}/g, `<strong>${escapeHtml(playerName)}</strong>`);
-      document.getElementById("fLucky").textContent = f.lucky || "Màu hợp vía: Đỏ – Vàng Gold";
+        escapeHtml(actTxt).replace(/\{name\}/g, `<strong>${escapeHtml(playerName)}</strong>`);
+      document.getElementById("fLucky").textContent = getFortuneText(f, "lucky", "zhLucky", "Màu hợp vía: Đỏ – Vàng Gold");
 
       document.getElementById("fScoreChip").textContent =
         PLAY_I18N[currentLang].scoreFmt(localDisplayTaps.toLocaleString("vi-VN"), myRank);
       renderFortuneMeters(cardIdx);
 
+      const msgTemplate = getFortuneText(f, "message", "zhMessage", "");
       if (animateTyping) {
-        startTypewriter(f.message || "");
+        startTypewriter(msgTemplate);
         setTimeout(playYearSwap, 220);
       } else {
-        fullSegments = prepareSegments(f.message || "", playerName);
+        fullSegments = prepareSegments(msgTemplate, playerName);
         typeTotalLen = fullSegments.reduce((s, x) => s + x.text.length, 0);
         finishTypewriter();
       }
@@ -2011,6 +2043,16 @@
     let carIdx = 0;
     let carAutoTimer = null;
 
+    function refreshGalleryLang() {
+      document.getElementById("tributeClosing").innerHTML =
+        PLAY_I18N[currentLang].tributeFmt(escapeHtml(playerName));
+      document.querySelectorAll(".car-slide").forEach((el, i) => {
+        const m = memories[i];
+        const bar = el.querySelector(".car-caption-bar");
+        if (m && bar) bar.textContent = getMemoryText(m, "title", "zhTitle");
+      });
+    }
+
     function buildGalleryOnce() {
       if (galleryBuilt) return;
       galleryBuilt = true;
@@ -2018,15 +2060,15 @@
       document.getElementById("tributeClosing").innerHTML =
         PLAY_I18N[currentLang].tributeFmt(escapeHtml(playerName));
 
-      // 1. Build 3D Coverflow Carousel
+      // Build single sleek 3D Coverflow Carousel
       const wrap = document.getElementById("carouselWrap");
       const dots = document.getElementById("carDots");
       memories.forEach((m, i) => {
         const s = document.createElement("div");
         s.className = "car-slide";
-        s.innerHTML = `<img src="${m.image}" alt="" /><div class="car-caption-bar">${escapeHtml(m.title)}</div>`;
+        s.innerHTML = `<img src="${m.image}" alt="" /><div class="car-caption-bar">${escapeHtml(getMemoryText(m, "title", "zhTitle"))}</div>`;
         s.onclick = () => {
-          if (i === carIdx) openLightbox(m.image, `${m.title} — ${m.caption}`);
+          if (i === carIdx) openLightbox(m.image, `${getMemoryText(m, "title", "zhTitle")} — ${getMemoryText(m, "caption", "zhCaption")}`);
           else { carIdx = i; updateCarousel(); }
         };
         wrap.appendChild(s);
@@ -2049,31 +2091,6 @@
       carAutoTimer = setInterval(() => {
         if (document.getElementById("lightbox").classList.contains("hidden")) moveCarousel(1);
       }, 4200);
-
-      // 2. Build Golden Polaroid Stack + Scroll Reveal
-      const stack = document.getElementById("polaroidStack");
-      memories.forEach((m, i) => {
-        const card = document.createElement("div");
-        card.className = `polaroid ${i % 2 === 0 ? "tilt-l" : "tilt-r"}`;
-        card.innerHTML = `
-          <div class="polaroid-pin"></div>
-          <div class="polaroid-img-wrap">
-            <img src="${m.image}" alt="${escapeHtml(m.title)}" />
-            <span class="polaroid-zoom-hint">${PLAY_I18N[currentLang].zoomHint}</span>
-          </div>
-          <div class="polaroid-title">${escapeHtml(m.title)}</div>
-          <div class="polaroid-cap">${escapeHtml(m.caption)}</div>
-        `;
-        card.onclick = () => openLightbox(m.image, `${m.title} — ${m.caption}`);
-        stack.appendChild(card);
-      });
-
-      const obs = new IntersectionObserver(entries => {
-        entries.forEach(en => {
-          if (en.isIntersecting) en.target.classList.add("visible");
-        });
-      }, { threshold: 0.16 });
-      stack.querySelectorAll(".polaroid").forEach(el => obs.observe(el));
     }
 
     function updateCarousel() {
@@ -2230,10 +2247,11 @@
       // Code + Title
       ctx.fillStyle = "#7c121a";
       ctx.font = "600 24px Lora, Georgia, serif";
-      ctx.fillText(activeFortune.code || "QUẺ LỘC 2027", 540, 505);
+      ctx.fillText(getFortuneText(activeFortune, "code", "zhCode", "QUẺ LỘC 2027"), 540, 505);
       ctx.fillStyle = "#641017";
       ctx.font = "bold 46px Charm, Lora, Georgia, serif";
-      ctx.fillText(toSoftTitleCase(activeFortune.title || "Vạn Sự Như Ý"), 540, 574);
+      const dlTitle = getFortuneText(activeFortune, "title", "zhTitle", "Vạn Sự Như Ý");
+      ctx.fillText(currentLang === "zh" ? dlTitle : toSoftTitleCase(dlTitle), 540, 574);
 
       // Translucent Blush-Cream Message Box
       ctx.fillStyle = "rgba(255,249,244,0.68)";
@@ -2242,7 +2260,7 @@
       ctx.lineWidth = 2;
       ctx.strokeRect(96, 625, 888, 460);
 
-      const fullMsg = (activeFortune.message || "").replace(/\{name\}/g, playerName);
+      const fullMsg = getFortuneText(activeFortune, "message", "zhMessage", "").replace(/\{name\}/g, playerName);
       ctx.fillStyle = "#522429";
       ctx.font = "400 31px Lora, Georgia, serif";
       ctx.textAlign = "left";
@@ -2252,12 +2270,12 @@
       ctx.textAlign = "center";
       ctx.fillStyle = "#7c121a";
       ctx.font = "italic 25px Lora, Georgia, serif";
-      wrapCanvasTextCenter(ctx, activeFortune.action || "", 540, 1152, 860, 38);
+      wrapCanvasTextCenter(ctx, getFortuneText(activeFortune, "action", "zhAction", ""), 540, 1152, 860, 38);
 
       ctx.fillStyle = "#8b5c60";
       ctx.font = "600 23px Lora, Georgia, serif";
-      ctx.fillText(activeFortune.lucky || "", 540, 1265);
-      ctx.fillText(`Thành tích: ${localDisplayTaps} lượt nhấp${myRank ? ` · Hạng #${myRank}` : ""}`, 540, 1320);
+      ctx.fillText(getFortuneText(activeFortune, "lucky", "zhLucky", ""), 540, 1265);
+      ctx.fillText(PLAY_I18N[currentLang].scoreFmt(localDisplayTaps, myRank), 540, 1320);
 
       const a = document.createElement("a");
       a.download = `Thiep_Que_YEP2027_${playerName.replace(/\s+/g, "_")}.png`;
@@ -2266,26 +2284,28 @@
     }
 
     function wrapCanvasText(ctx, text, x, y, maxW, lineH) {
-      const words = text.split(" ");
+      const tokens = String(text).includes(" ") ? String(text).split(" ") : Array.from(String(text));
+      const joiner = String(text).includes(" ") ? " " : "";
       let line = "";
-      for (const w of words) {
-        const test = line + w + " ";
+      for (const w of tokens) {
+        const test = line ? line + joiner + w : w;
         if (ctx.measureText(test).width > maxW && line) {
           ctx.fillText(line.trim(), x, y);
-          line = w + " ";
+          line = w;
           y += lineH;
         } else line = test;
       }
       if (line) ctx.fillText(line.trim(), x, y);
     }
     function wrapCanvasTextCenter(ctx, text, cx, y, maxW, lineH) {
-      const words = text.split(" ");
+      const tokens = String(text).includes(" ") ? String(text).split(" ") : Array.from(String(text));
+      const joiner = String(text).includes(" ") ? " " : "";
       let line = "";
-      for (const w of words) {
-        const test = line + w + " ";
+      for (const w of tokens) {
+        const test = line ? line + joiner + w : w;
         if (ctx.measureText(test).width > maxW && line) {
           ctx.fillText(line.trim(), cx, y);
-          line = w + " ";
+          line = w;
           y += lineH;
         } else line = test;
       }

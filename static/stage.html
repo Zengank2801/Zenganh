@@ -279,62 +279,191 @@
       .lobby-body-split { grid-template-columns: 1fr; gap: 20px; }
     }
 
-    /* Live Race HUD */
+    /* Minimal Translucent Race HUD (Unobstructed Goat Video!) */
     #raceHud {
-      position: absolute; top: 20px; right: 24px; z-index: 15;
-      width: 315px; padding: 16px 18px;
+      position: absolute; top: 14px; right: 16px; z-index: 15;
+      width: 222px; padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(18, 2, 4, 0.36);
+      border: 1px solid rgba(244, 223, 180, 0.24);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
     .hud-total {
       display: flex; justify-content: space-between; align-items: baseline;
-      border-bottom: 1px solid rgba(253,224,71,0.28); padding-bottom: 8px; margin-bottom: 10px;
+      border-bottom: 1px solid rgba(244, 223, 180, 0.2); padding-bottom: 6px; margin-bottom: 6px;
     }
     .hud-num {
-      font-size: 32px; font-weight: 900; color: #fde047;
-      text-shadow: 0 0 16px rgba(245,158,11,0.65);
+      font-family: "Charm", "Lora", serif;
+      font-size: 24px; font-weight: 700; color: #faecc6;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
     }
     .lb-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 6px 10px; border-radius: 10px; margin-bottom: 5px;
-      background: rgba(255,255,255,0.06); font-size: 13.5px; font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 4px 8px; border-radius: 8px; margin-bottom: 4px;
+      background: rgba(255, 255, 255, 0.05); font-size: 12px; font-weight: 600;
+      color: #fbf6ec;
     }
     .lb-row:first-child {
-      background: linear-gradient(90deg, rgba(245,158,11,0.48), rgba(220,38,38,0.35));
-      border: 1px solid rgba(254,240,138,0.55);
+      background: rgba(201, 161, 90, 0.28);
+      border: 1px solid rgba(244, 223, 180, 0.42);
     }
     .race-bottom-bar {
-      position: absolute; left: 24px; right: 24px; bottom: 18px; z-index: 15;
-      display: flex; align-items: center; gap: 14px;
-      background: rgba(20,4,4,0.72); padding: 10px 18px; border-radius: 999px;
-      border: 1px solid rgba(253,224,71,0.32); backdrop-filter: blur(10px);
+      position: absolute; left: 50%; transform: translateX(-50%); bottom: 12px; z-index: 15;
+      width: min(680px, 88vw);
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(18, 2, 4, 0.40); padding: 6px 14px; border-radius: 999px;
+      border: 1px solid rgba(244, 223, 180, 0.25); backdrop-filter: blur(6px);
     }
-    .progress-track { flex: 1; height: 9px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f59e0b, #fef08a); transition: width 0.25s linear; }
+    .progress-track { flex: 1; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #e5b864, #fef08a); transition: width 0.25s linear; }
     #countdownOverlay {
       position: absolute; inset: 0; z-index: 18;
       display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none;
     }
     .cd-num {
-      font-size: 140px; font-weight: 900; color: #fef08a;
-      text-shadow: 0 0 45px rgba(245,158,11,0.95), 0 8px 25px rgba(0,0,0,0.85);
+      font-family: "Charm", "Lora", serif;
+      font-size: 146px; font-weight: 700; color: #fbf6ec;
+      text-shadow: 0 0 45px rgba(244,223,180,0.85), 0 8px 25px rgba(0,0,0,0.85);
       animation: pulsePop 0.9s ease infinite;
     }
     @keyframes pulsePop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 
-    /* Podium */
+    /* Banner Freeze Floating CTA (Does NOT block banner!) */
+    .banner-honors-bar {
+      position: absolute; right: 24px; bottom: 22px; z-index: 22;
+      display: flex; align-items: center; gap: 10px;
+      animation: softRiseIn 0.55s ease forwards;
+    }
+    @keyframes softRiseIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .banner-honors-cta {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 12px 24px; border-radius: 999px;
+      background: rgba(58, 6, 10, 0.78);
+      border: 1.5px solid rgba(244, 223, 180, 0.78);
+      backdrop-filter: blur(12px);
+      color: #fbf6ec; font-family: "Lora", "Noto Serif SC", serif;
+      font-size: 14.5px; font-weight: 600; cursor: pointer;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(244, 223, 180, 0.25);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .banner-honors-cta:hover { transform: translateY(-2px); background: rgba(124, 18, 26, 0.92); }
+    .banner-mini-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(24, 3, 5, 0.68); border: 1px solid rgba(244, 223, 180, 0.42);
+      color: #f4dfb4; font-size: 15px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Dedicated Fullscreen Bilingual Honors Page */
     #racePodium {
-      position: relative; z-index: 20;
-      width: min(820px, 90vw); padding: 30px 36px; text-align: center;
+      position: absolute; inset: 0; z-index: 25;
+      background: radial-gradient(ellipse at 50% 20%, #5b0b12 0%, #240306 58%, #100103 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px 32px; overflow: hidden;
     }
-    .podium-item {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 13px 20px; border-radius: 14px; margin-bottom: 9px;
-      background: rgba(255,255,255,0.07); border: 1px solid rgba(253,224,71,0.28);
-      font-size: 18px; font-weight: 700;
+    .honors-shell {
+      position: relative; z-index: 3; width: min(1140px, 94vw);
+      display: flex; flex-direction: column; align-items: center;
     }
-    .podium-item.top1 {
-      background: linear-gradient(90deg, rgba(245,158,11,0.55), rgba(185,28,28,0.65));
-      border: 2px solid #fef08a; font-size: 22px; font-weight: 900;
-      box-shadow: 0 8px 28px rgba(245,158,11,0.35);
+    .honors-kicker {
+      font-family: "Lora", "Noto Serif SC", serif; font-size: 12px; letter-spacing: 3px;
+      text-transform: uppercase; color: rgba(244, 223, 180, 0.88);
+    }
+    .honors-title {
+      font-family: "Charm", "Lora", serif;
+      font-size: clamp(36px, 3.8vw, 52px); font-weight: 400; color: #fbf6ec;
+      margin: 4px 0 4px; text-shadow: 0 4px 22px rgba(244, 223, 180, 0.38);
+    }
+    .honors-sub {
+      font-family: "Lora", "Noto Serif SC", serif; font-style: italic;
+      font-size: 15px; color: rgba(244, 223, 180, 0.9); margin: 0 0 20px;
+    }
+    .honors-grid {
+      width: 100%; display: grid; grid-template-columns: 1.05fr 1fr; gap: 26px; align-items: stretch;
+    }
+    @media (max-width: 900px) { .honors-grid { grid-template-columns: 1fr; } }
+
+    .honors-podium-stage {
+      display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 14px; align-items: end;
+      padding: 18px 18px 22px; border-radius: 22px;
+      background: linear-gradient(165deg, rgba(64, 8, 13, 0.72), rgba(22, 3, 5, 0.86));
+      border: 1px solid rgba(244, 223, 180, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      min-height: 390px;
+    }
+    .pedestal {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .pedestal-avatar {
+      width: 84px; height: 84px; object-fit: contain;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
+      margin-bottom: 8px;
+    }
+    .pedestal.rank1 .pedestal-avatar { width: 108px; height: 108px; }
+    .pedestal-name {
+      font-family: "Lora", "Be Vietnam Pro", serif;
+      font-size: 15px; font-weight: 700; color: #fbf6ec;
+      margin-bottom: 4px; word-break: break-word; line-height: 1.25;
+    }
+    .pedestal.rank1 .pedestal-name { font-size: 18px; color: #fef08a; }
+    .pedestal-taps {
+      font-size: 12.5px; font-weight: 700; color: #f4dfb4; margin-bottom: 10px;
+    }
+    .pedestal-block {
+      width: 100%; border-radius: 14px 14px 8px 8px;
+      padding: 14px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      border: 1px solid rgba(244, 223, 180, 0.45);
+    }
+    .pedestal.rank1 .pedestal-block {
+      height: 164px;
+      background: linear-gradient(180deg, rgba(229, 184, 100, 0.42), rgba(140, 20, 30, 0.65));
+      border-color: #fef08a; box-shadow: 0 0 28px rgba(244, 223, 180, 0.25);
+    }
+    .pedestal.rank2 .pedestal-block {
+      height: 124px;
+      background: linear-gradient(180deg, rgba(226, 232, 240, 0.22), rgba(68, 8, 13, 0.65));
+    }
+    .pedestal.rank3 .pedestal-block {
+      height: 98px;
+      background: linear-gradient(180deg, rgba(217, 119, 6, 0.28), rgba(58, 6, 10, 0.65));
+    }
+    .pedestal-rank-num {
+      font-family: "Charm", "Lora", serif; font-size: 32px; font-weight: 700; color: #fbf6ec; line-height: 1;
+    }
+
+    .honors-list-panel {
+      border-radius: 22px; padding: 16px 20px;
+      background: linear-gradient(165deg, rgba(44, 6, 9, 0.78), rgba(18, 2, 4, 0.88));
+      border: 1px solid rgba(244, 223, 180, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      display: flex; flex-direction: column;
+    }
+    .honors-table-head {
+      display: grid; grid-template-columns: 68px 1fr 110px; gap: 10px;
+      padding: 6px 12px 10px;
+      border-bottom: 1px solid rgba(244, 223, 180, 0.24);
+      font-family: "Lora", "Noto Serif SC", serif; font-size: 12px; font-weight: 700;
+      color: #f4dfb4; text-transform: uppercase; letter-spacing: 0.8px;
+    }
+    .honors-table-scroll {
+      max-height: 330px; overflow-y: auto; padding-top: 8px; padding-right: 4px;
+    }
+    .honors-row {
+      display: grid; grid-template-columns: 68px 1fr 110px; gap: 10px; align-items: center;
+      padding: 8px 12px; border-radius: 10px; margin-bottom: 6px;
+      background: rgba(255, 255, 255, 0.045);
+      font-size: 14.5px; font-weight: 600; color: #fbf6ec;
+    }
+    .honors-row.top5 {
+      background: rgba(201, 161, 90, 0.16);
+      border: 1px solid rgba(244, 223, 180, 0.32);
+    }
+    .honors-stt {
+      font-family: "Lora", serif; font-weight: 700; color: #f4dfb4;
+    }
+    .honors-actions {
+      margin-top: 20px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
     }
 
     /* ================= SCENE 1: OFFICIAL BANNER ================= */
@@ -1039,39 +1168,60 @@
       <!-- Countdown Overlay (00:00 - 00:05) -->
       <div id="countdownOverlay" class="hidden">
         <div id="cdText" class="cd-num">5</div>
-        <div class="pill" style="font-size: 16px; margin-top: 8px;">CHUẨN BỊ NGÓN TAY · SẮP MỞ KHÓA NÚT NHẤP</div>
+        <div class="pill" style="font-size: 15px; margin-top: 8px;">CHUẨN BỊ NGÓN TAY · 准备倒计时</div>
       </div>
 
-      <!-- Live Glass HUD during Race -->
-      <div id="raceHud" class="gala-frame hidden" style="position:absolute; top:20px; right:24px; z-index:15; width:315px; padding:16px 18px;">
+      <!-- Minimal Translucent HUD during Race (keeps >92% of Goat Video clear!) -->
+      <div id="raceHud" class="hidden">
         <div class="hud-total">
-          <span style="font-size: 12px; font-weight: 800; color: #fde68a; letter-spacing:1px;">TỔNG LƯỢT CỔ VŨ</span>
+          <span style="font-size: 11px; font-weight: 700; color: #f4dfb4; letter-spacing:0.6px;">TỔNG · 总点击</span>
           <span id="hudTotalTaps" class="hud-num">0</span>
         </div>
-        <div style="font-size: 11px; font-weight: 800; color: #fef08a; margin-bottom: 6px; letter-spacing: 1px;">TOP 5 DẪN ĐẦU</div>
         <div id="hudLeaderboard"></div>
       </div>
 
       <div id="raceBottomBar" class="race-bottom-bar hidden">
-        <span id="racePhaseLabel" style="font-size: 13px; font-weight: 800; color: #fef08a; white-space: nowrap;">ĐANG ĐUA · NHẤP LIÊN TỤC!</span>
+        <span id="racePhaseLabel" style="font-size: 12px; font-weight: 700; color: #f4dfb4; white-space: nowrap;">ĐANG ĐUA · 比赛进行中</span>
         <div class="progress-track"><div id="raceProgressFill" class="progress-fill"></div></div>
-        <span id="raceTimerText" style="font-size: 15px; font-weight: 900; color: #fff; min-width: 54px; text-align:right;">01:10</span>
-        <button class="btn btn-gold" style="padding: 6px 14px; font-size: 12px;" onclick="finishRaceEarly()">Chốt & Vinh Danh</button>
+        <span id="raceTimerText" style="font-size: 14px; font-weight: 800; color: #fbf6ec; min-width: 48px; text-align:right;">01:07</span>
+        <button class="btn btn-gold" style="padding: 5px 12px; font-size: 11.5px; border-radius: 999px;" onclick="finishRaceEarly()">Chốt · 结束</button>
       </div>
 
-      <!-- Podium Overlay over Frozen Banner -->
-      <div id="racePodium" class="gala-frame hidden">
-        <div class="corner c-tl"></div><div class="corner c-tr"></div>
-        <div class="corner c-bl"></div><div class="corner c-br"></div>
-        <div class="pill">KẾT QUẢ CHUNG CUỘC · VUA TỐC ĐỘ TAY</div>
-        <h1 class="gold-text serif-title" style="font-size: 38px; margin: 12px 0 6px;">VINH DANH TOP 5 XUẤT SẮC</h1>
-        <p style="margin: 0 0 18px; color: #fde68a; font-size: 15px;">
-          Tổng sức mạnh cả hội trường: <strong id="podiumTotal" style="color:#fff;">0</strong> lượt cổ vũ
-        </p>
-        <div id="podiumList"></div>
-        <div style="margin-top: 20px; display:flex; justify-content:center; gap: 12px;">
-          <button class="btn" onclick="resetRace()">Chơi lại</button>
-          <button class="btn btn-gold" onclick="goScene(1)">Tiếp tục: Banner MC Mở màn ➡</button>
+      <!-- Sleek Corner CTA on Frozen Banner (NO overlay blocking the banner!) -->
+      <div id="bannerHonorsBar" class="banner-honors-bar hidden">
+        <button class="banner-mini-btn" title="Chơi lại · 再玩一次" onclick="resetRace()">↺</button>
+        <button class="banner-honors-cta" onclick="openHonorsPage()">
+          <span>🏆 Xem Trang Vinh Danh · 查看荣耀榜 →</span>
+        </button>
+      </div>
+
+      <!-- Dedicated Fullscreen Bilingual Honors Page (Click CTA to enter) -->
+      <div id="racePodium" class="hidden">
+        <div class="gala-bg"><img class="gala-bg-img" src="/media/banner_yep2027.jpg" alt="" /><div class="gala-spotlight"></div></div>
+        <div class="honors-shell">
+          <div class="honors-kicker">KẾT QUẢ CHUNG CUỘC · 助力冲刺荣耀榜</div>
+          <h1 class="honors-title">Bảng Vinh Danh Tiếp Sức Linh Dê</h1>
+          <p class="honors-sub">
+            Tổng sức mạnh toàn hội trường · 全场总助力: <strong id="podiumTotal" style="color:#fff;">0</strong> lượt · 次
+          </p>
+
+          <div class="honors-grid">
+            <div id="honorsTop3" class="honors-podium-stage"></div>
+            <div class="honors-list-panel">
+              <div class="honors-table-head">
+                <span>STT · 序号</span>
+                <span>Thành viên · 姓名</span>
+                <span style="text-align:right;">Lượt · 点击</span>
+              </div>
+              <div id="honorsTableBody" class="honors-table-scroll"></div>
+            </div>
+          </div>
+
+          <div class="honors-actions">
+            <button class="btn" onclick="closeHonorsPage()">‹ Quay lại Banner · 返回海报</button>
+            <button class="btn" onclick="resetRace()">↺ Chơi lại · 再玩一次</button>
+            <button class="btn btn-gold" onclick="goScene(1)">Tiếp tục: Banner MC · 下一环节 ➡</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1085,8 +1235,8 @@
     <section id="scene_2" class="scene">
       <div class="gala-bg"><img class="gala-bg-img" src="/media/banner_yep2027.jpg" alt="" /><div class="gala-spotlight"></div></div>
       <div style="position:relative; z-index:5; text-align:center;">
-        <div class="pill" style="margin-bottom: 10px;">KHOẢNH KHẮC ĐÁNG NHỚ · 2026</div>
-        <h2 class="gold-text serif-title" style="font-size: 36px; margin: 0 0 16px;">VIDEO TRI ÂN TẬP THỂ FATP-PE-EMD</h2>
+        <div class="pill" style="margin-bottom: 10px;">KHOẢNH KHẮC ĐÁNG NHỚ · 2026 温情回顾</div>
+        <h2 class="gold-text serif-title" style="font-size: 36px; margin: 0 0 16px;">VIDEO TRI ÂN TẬP THỂ · 感恩回眸视频</h2>
         <div class="gala-frame" style="width: min(1040px, 88vw); height: 64vh; padding: 12px; display:flex; align-items:center; justify-content:center;">
           <div class="corner c-tl"></div><div class="corner c-tr"></div>
           <div class="corner c-bl"></div><div class="corner c-br"></div>
@@ -1115,7 +1265,7 @@
           <div id="spOrder" class="gold-text serif-title" style="font-size: 46px; font-weight: 900; margin-top: 6px;">01</div>
         </div>
         <div>
-          <div class="pill" style="margin-bottom: 14px;">PHÁT BIỂU & CHIA SẺ ĐẦU XUÂN</div>
+          <div class="pill" style="margin-bottom: 14px;">PHÁT BIỂU &amp; CHIA SẺ ĐẦU XUÂN · 新春致辞</div>
           <h1 id="spName" class="gold-text serif-title" style="font-size: 52px; margin: 6px 0 8px;">NGUYỄN VĂN A</h1>
           <div id="spRole" style="font-size: 22px; font-weight: 700; color: #fef08a; margin-bottom: 18px;">Trưởng Bộ Phận FATP-PE-EMD</div>
           <div id="spTopic" style="font-size: 17px; color: #fde68a; padding: 14px 20px; background: rgba(0,0,0,0.4); border-left: 3px solid #fde047; border-radius: 10px;">
@@ -1176,7 +1326,7 @@
         <div class="corner c-tl"></div><div class="corner c-tr"></div>
         <div class="corner c-bl"></div><div class="corner c-br"></div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px;">
-          <span class="pill">MINIGAME 01 · GIẢI MÃ TỪ KHÓA</span>
+          <span class="pill">MINIGAME 01 · GIẢI MÃ TỪ KHÓA · 猜词大挑战</span>
           <span id="wordCounter" class="pill">CÂU 1 / 3</span>
         </div>
         <div id="wordCategory" style="font-size: 18px; font-weight: 700; color: #fde68a; letter-spacing:0.4px;">Chủ đề: ...</div>
@@ -1200,10 +1350,10 @@
         <div class="lucky-halo">
           <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="1.8"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
         </div>
-        <div class="pill">GIAO LƯU & MAY MẮN · FUKANG 2027</div>
-        <h1 class="gold-text serif-title" style="font-size: 56px; margin: 14px 0 8px;">BỐC THƯỞNG MAY MẮN · LẦN I</h1>
-        <div style="font-size: 22px; font-weight: 800; color: #fef08a; letter-spacing: 1.5px; margin-bottom: 24px;">
-          GIẢI KHUYẾN KHÍCH & QUÀ KHỞI ĐỘNG
+        <div class="pill">GIAO LƯU &amp; MAY MẮN · 幸运抽奖时刻</div>
+        <h1 class="gold-text serif-title" style="font-size: 52px; margin: 14px 0 8px;">BỐC THƯỞNG MAY MẮN · LẦN I</h1>
+        <div style="font-size: 20px; font-weight: 800; color: #fef08a; letter-spacing: 1.5px; margin-bottom: 24px;">
+          GIẢI KHUYẾN KHÍCH &amp; QUÀ KHỞI ĐỘNG · 幸运鼓励奖
         </div>
         <div style="display:flex; justify-content:center; gap: 12px;">
           <button class="btn" onclick="sfxDrumroll()">Nhạc Hồi Hộp</button>
@@ -1522,10 +1672,12 @@
       document.getElementById("lobbyPetals").classList.add("hidden");
       document.getElementById("lobbyBlossomTL").classList.add("hidden");
       document.getElementById("lobbyBlossomBR").classList.add("hidden");
+      document.getElementById("bannerHonorsBar").classList.add("hidden");
       racePodium.classList.add("hidden");
       countdownOverlay.classList.remove("hidden");
       raceHud.classList.remove("hidden");
       raceBottomBar.classList.remove("hidden");
+      document.getElementById("racePhaseLabel").textContent = "ĐANG ĐUA · 比赛进行中";
       raceVideo.style.objectPosition = "center center";
 
       await fetch("/api/race/status", {
@@ -1565,7 +1717,7 @@
           raceLockedAtTarget = true;
           document.getElementById("raceProgressFill").style.width = "100%";
           document.getElementById("raceTimerText").textContent = "00:00";
-          document.getElementById("racePhaseLabel").textContent = "ĐÃ KHÓA ĐIỂM · CHỜ CÔNG BỐ TOP 5";
+          document.getElementById("racePhaseLabel").textContent = "ĐÃ KHÓA ĐIỂM · 成绩已锁定";
           await fetch("/api/race/status", {
             method: "POST", headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ status: "locked" })
@@ -1575,7 +1727,7 @@
           raceFrozenBanner = true;
           raceVideo.pause();
           clearInterval(raceTickTimer);
-          showPodium();
+          await freezeOnBanner();
         }
       }, 150);
     }
@@ -1587,10 +1739,10 @@
       const freezeAt = (CFG.race && CFG.race.freezeBannerTimeSec) || 77.5;
       if (raceVideo.duration >= freezeAt) raceVideo.currentTime = freezeAt;
       raceVideo.pause();
-      await showPodium();
+      await freezeOnBanner();
     }
 
-    async function showPodium() {
+    async function freezeOnBanner() {
       countdownOverlay.classList.add("hidden");
       raceHud.classList.add("hidden");
       raceBottomBar.classList.add("hidden");
@@ -1600,24 +1752,66 @@
       });
       const data = await res.json();
       renderPodium(data.state);
+      // Keep the ending banner 100% unobstructed; show only the corner CTA button!
+      document.getElementById("bannerHonorsBar").classList.remove("hidden");
+      sfxWin();
+      launchConfetti();
+    }
+
+    async function openHonorsPage() {
+      try {
+        const res = await fetch("/api/state");
+        const st = await res.json();
+        renderPodium(st);
+      } catch (_) {}
+      document.getElementById("bannerHonorsBar").classList.add("hidden");
       racePodium.classList.remove("hidden");
       sfxWin();
       launchConfetti();
     }
 
+    function closeHonorsPage() {
+      racePodium.classList.add("hidden");
+      document.getElementById("bannerHonorsBar").classList.remove("hidden");
+    }
+
     function renderPodium(st) {
       document.getElementById("podiumTotal").textContent = (st.total_taps || 0).toLocaleString("vi-VN");
-      const list = document.getElementById("podiumList");
-      const topN = (CFG.race && CFG.race.topCount) || 5;
-      const rows = (st.leaderboard || []).slice(0, topN);
+      const rows = (st.leaderboard || []);
+      const top3Box = document.getElementById("honorsTop3");
+      const tableBody = document.getElementById("honorsTableBody");
+
       if (!rows.length) {
-        list.innerHTML = `<div class="podium-item">Chưa có người chơi nào ghi điểm</div>`;
+        top3Box.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:#f4dfb4; align-self:center;">Chưa có người chơi nào ghi điểm · 暂无得分记录</div>`;
+        tableBody.innerHTML = `<div style="padding:18px; text-align:center; color:#f4dfb4;">—</div>`;
         return;
       }
-      list.innerHTML = rows.map((p, i) => `
-        <div class="podium-item ${i === 0 ? "top1" : ""}">
-          <span>Hạng ${i + 1} · ${escapeHtml(p.name)}</span>
-          <span style="color:#fef08a;">${p.taps.toLocaleString("vi-VN")} lượt</span>
+
+      // Podium visual order: Rank 2 (left), Rank 1 (center tallest), Rank 3 (right)
+      const order = [1, 0, 2];
+      const chibis = ["/media/chibi_0.png", "/media/chibi_1.png", "/media/chibi_2.png"];
+      const medals = ["🥇", "🥈", "🥉"];
+      top3Box.innerHTML = order.map(idx => {
+        const p = rows[idx];
+        if (!p) return `<div></div>`;
+        const rankNum = idx + 1;
+        return `
+          <div class="pedestal rank${rankNum}">
+            <img class="pedestal-avatar" src="${chibis[idx]}" alt="" />
+            <div class="pedestal-name">${escapeHtml(p.name)}</div>
+            <div class="pedestal-taps">${p.taps.toLocaleString("vi-VN")} lượt</div>
+            <div class="pedestal-block">
+              <div class="pedestal-rank-num">${medals[idx]} ${String(rankNum).padStart(2, "0")}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      tableBody.innerHTML = rows.map((p, i) => `
+        <div class="honors-row ${i < 5 ? "top5" : ""}">
+          <span class="honors-stt">${String(i + 1).padStart(2, "0")}</span>
+          <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(p.name)}</span>
+          <span style="text-align:right; color:#fde68a;">${p.taps.toLocaleString("vi-VN")}</span>
         </div>
       `).join("");
     }
@@ -1630,6 +1824,7 @@
       countdownOverlay.classList.add("hidden");
       raceHud.classList.add("hidden");
       raceBottomBar.classList.add("hidden");
+      document.getElementById("bannerHonorsBar").classList.add("hidden");
       racePodium.classList.add("hidden");
       raceLobby.classList.remove("hidden");
       lobbyScrim.classList.remove("hidden");
@@ -2007,11 +2202,11 @@
       }
 
       const lb = document.getElementById("hudLeaderboard");
-      const top5 = (st.leaderboard || []).slice(0, 5);
-      lb.innerHTML = top5.map((p, i) => `
+      const top3 = (st.leaderboard || []).slice(0, 3);
+      lb.innerHTML = top3.map((p, i) => `
         <div class="lb-row">
-          <span>${i + 1}. ${escapeHtml(p.name)}</span>
-          <span style="color:#fde047;">${p.taps.toLocaleString("vi-VN")}</span>
+          <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${i + 1}. ${escapeHtml(p.name)}</span>
+          <span style="color:#faecc6;">${p.taps.toLocaleString("vi-VN")}</span>
         </div>
       `).join("");
 
@@ -2021,6 +2216,7 @@
         if (c && c.cmd === "goto_scene") goScene(st.scene_index, false);
         else if (c && c.cmd === "race_start") { goScene(SC_RACE, false); startRaceSequence(); }
         else if (c && c.cmd === "race_finish") finishRaceEarly();
+        else if (c && c.cmd === "race_honors") { goScene(SC_RACE, false); openHonorsPage(); }
         else if (c && c.cmd === "toast_countdown") { goScene(SC_TOAST, false); startToastCountdown(); }
         else if (c && c.cmd === "toast_clink") { goScene(SC_TOAST, false); triggerToastClink(); }
         else if (c && c.cmd === "toast_reset") { goScene(SC_TOAST, false); resetToastScene(); }
