@@ -228,59 +228,233 @@
     .c-bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; border-bottom-left-radius: 4px; }
     .c-br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; border-bottom-right-radius: 4px; }
 
-    input[type="text"] {
-      width: 100%; padding: 14px 16px; border-radius: 14px;
-      border: 2px solid rgba(253, 224, 71, 0.5);
-      background: rgba(0, 0, 0, 0.38); color: #fff;
-      font-size: 16px; font-weight: 600; text-align: center;
-      outline: none; user-select: text; margin: 14px 0;
+    /* ================= REFINED JOIN & RACE ARENA ================= */
+    .card.join-card {
+      width: 100%; overflow: hidden; padding: 28px 20px 22px;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(244, 223, 180, 0.16), transparent 52%),
+        linear-gradient(168deg, rgba(84, 11, 18, 0.88) 0%, rgba(34, 4, 7, 0.94) 100%);
+      border: 1px solid rgba(244, 223, 180, 0.45);
+      box-shadow: 0 22px 54px rgba(10, 1, 2, 0.62), inset 0 1px 0 rgba(255, 248, 232, 0.14);
     }
-    input[type="text"]::placeholder { color: rgba(255, 251, 235, 0.5); }
+    .card.join-card::after {
+      content: ""; position: absolute; inset: 9px; border-radius: 19px;
+      border: 1px solid rgba(244, 223, 180, 0.18); pointer-events: none; z-index: 2;
+    }
+    .join-floral-l, .join-floral-r {
+      position: absolute; top: -18px; pointer-events: none; z-index: 1; opacity: 0.78;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+    }
+    .join-floral-l { left: -24px; width: 104px; transform-origin: top left; animation: flowerSwayL 6s ease-in-out infinite; }
+    .join-floral-r { right: -24px; width: 98px; transform-origin: top right; animation: flowerSwayR 6.4s ease-in-out infinite; }
+    .join-inner { position: relative; z-index: 3; }
+    .join-medallion {
+      width: 122px; height: 122px; margin: 2px auto 12px; border-radius: 50%;
+      position: relative; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle, rgba(244, 223, 180, 0.25) 0%, rgba(140, 20, 30, 0.22) 60%, transparent 74%);
+    }
+    .join-medallion::before {
+      content: ""; position: absolute; inset: 2px; border-radius: 50%;
+      border: 1.2px dashed rgba(244, 223, 180, 0.56);
+      animation: spinSlow 20s linear infinite;
+    }
+    .join-chibi-img {
+      width: 104px; height: 104px; object-fit: contain;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+      animation: chibiFloat 3.6s ease-in-out infinite;
+    }
+    @keyframes chibiFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .join-kicker {
+      display: inline-block; padding: 3px 12px; border-radius: 999px;
+      border: 1px solid rgba(244, 223, 180, 0.36);
+      background: rgba(20, 2, 4, 0.38);
+      font-family: "Lora", serif; font-size: 10px; font-weight: 600;
+      letter-spacing: 1.8px; text-transform: uppercase; color: #f4dfb4;
+      margin-bottom: 8px;
+    }
+    .join-title {
+      font-family: "Charm", "Lora", serif;
+      font-size: 29px; font-weight: 400; line-height: 1.15;
+      color: #fbf6ec; margin: 0 0 6px;
+      text-shadow: 0 2px 16px rgba(244, 223, 180, 0.35);
+    }
+    .join-sub {
+      font-family: "Lora", "Noto Serif SC", serif; font-style: italic;
+      font-size: 13px; line-height: 1.5; color: rgba(244, 223, 180, 0.88);
+      margin: 0 auto 2px; max-width: 310px;
+    }
+    .join-perks {
+      margin-top: 14px; padding-top: 12px;
+      border-top: 1px solid rgba(244, 223, 180, 0.16);
+      font-family: "Lora", "Noto Serif SC", serif;
+      font-size: 11.5px; color: rgba(244, 223, 180, 0.8); letter-spacing: 0.3px;
+    }
+
+    input[type="text"] {
+      width: 100%; padding: 13px 18px; border-radius: 999px;
+      border: 1.5px solid rgba(244, 223, 180, 0.45);
+      background: rgba(16, 2, 4, 0.48); color: #fbf6ec;
+      font-family: "Lora", "Segoe UI", serif; font-size: 15.5px; font-weight: 600; text-align: center;
+      outline: none; user-select: text; margin: 14px 0 12px;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    input[type="text"]:focus {
+      border-color: #f4dfb4;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 16px rgba(244, 223, 180, 0.22);
+    }
+    input[type="text"]::placeholder { color: rgba(244, 223, 180, 0.52); font-style: italic; }
     .btn-primary {
-      width: 100%; padding: 14px; border-radius: 14px; border: 1px solid #fef9c3;
-      background: linear-gradient(135deg, #fef08a, #f59e0b);
-      color: #450a0a; font-size: 16px; font-weight: 900;
-      box-shadow: 0 6px 22px rgba(245, 158, 11, 0.45);
-      cursor: pointer;
+      width: 100%; padding: 14px 20px; border-radius: 999px;
+      border: 1px solid rgba(255, 250, 232, 0.85);
+      background: linear-gradient(135deg, #faecc6 0%, #e5b864 52%, #cf9232 100%);
+      color: #450a0a; font-family: "Lora", "Segoe UI", serif;
+      font-size: 15.5px; font-weight: 800; letter-spacing: 0.8px;
+      box-shadow: 0 10px 28px rgba(229, 184, 100, 0.36);
+      cursor: pointer; position: relative; overflow: hidden;
+      transition: transform 0.12s ease;
+    }
+    .btn-primary::after {
+      content: ""; position: absolute; top: 0; left: -120%; width: 55%; height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      animation: btnShimmer 3.8s ease-in-out infinite;
+    }
+    @keyframes btnShimmer {
+      0% { left: -120%; }
+      45%, 100% { left: 160%; }
     }
     .btn-primary:active { transform: scale(0.97); }
 
-    .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; transition: all 0.5s ease; }
+    .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 8px; transition: all 0.5s ease; }
     body.blush-scroll-mode .stats-row { display: none; }
     .stat-box {
-      background: rgba(0, 0, 0, 0.34);
-      border: 1px solid rgba(253, 224, 71, 0.25);
-      border-radius: 14px; padding: 9px 8px; text-align: center;
+      background: linear-gradient(160deg, rgba(72, 9, 15, 0.72), rgba(24, 3, 5, 0.86));
+      border: 1px solid rgba(244, 223, 180, 0.34);
+      border-radius: 16px; padding: 10px 10px 9px; text-align: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 248, 232, 0.1);
+      position: relative; overflow: hidden;
     }
-    .stat-label { font-size: 10.5px; color: #fde68a; opacity: 0.85; text-transform: uppercase; }
-    .stat-val { font-size: 24px; font-weight: 900; color: #fff; margin-top: 2px; }
+    .stat-box::before {
+      content: ""; position: absolute; left: 18%; right: 18%; top: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(244, 223, 180, 0.65), transparent);
+    }
+    .stat-label {
+      font-family: "Lora", serif; font-size: 10.5px; color: #f4dfb4;
+      opacity: 0.9; letter-spacing: 0.6px; text-transform: uppercase;
+    }
+    .stat-val {
+      font-family: "Charm", "Lora", serif; font-size: 29px; font-weight: 700;
+      color: #fbf6ec; margin-top: 2px; line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 2px 12px rgba(244, 223, 180, 0.35);
+    }
 
     .arena {
       flex: 1; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; position: relative; padding: 8px 0;
+      align-items: center; justify-content: center; position: relative; padding: 6px 0;
     }
+    .energy-wrap {
+      width: 100%; max-width: 320px; margin: 0 auto 14px;
+      padding: 8px 12px; border-radius: 14px;
+      background: rgba(20, 3, 5, 0.54);
+      border: 1px solid rgba(244, 223, 180, 0.25);
+    }
+    .energy-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: "Lora", serif; font-size: 11px; color: #f4dfb4; margin-bottom: 5px;
+    }
+    .energy-combo {
+      font-weight: 700; color: #fde68a; padding: 1px 8px; border-radius: 999px;
+      background: rgba(180, 45, 35, 0.45); border: 1px solid rgba(244, 223, 180, 0.3);
+    }
+    .energy-track {
+      width: 100%; height: 7px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1); overflow: hidden;
+    }
+    .energy-fill {
+      width: 0%; height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #e5b864, #fde68a, #fff6d6);
+      box-shadow: 0 0 12px rgba(253, 230, 138, 0.65);
+      transition: width 0.18s ease-out;
+    }
+
+    .tap-stage {
+      position: relative; width: 268px; height: 268px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .tap-halo-outer {
+      position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+      border: 1.5px dashed rgba(244, 223, 180, 0.38);
+      animation: spinSlow 24s linear infinite;
+    }
+    .tap-halo-pulse {
+      position: absolute; inset: 12px; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, rgba(244, 223, 180, 0.2), transparent 68%);
+      border: 1px solid rgba(244, 223, 180, 0.25);
+      opacity: 0.45; transition: opacity 0.25s ease;
+    }
+    .tap-stage.active .tap-halo-outer {
+      border-color: rgba(253, 230, 138, 0.72);
+      animation-duration: 9s;
+    }
+    .tap-stage.active .tap-halo-pulse {
+      opacity: 1;
+      animation: tapAuraPulse 1.5s ease-in-out infinite;
+    }
+    @keyframes tapAuraPulse {
+      0%, 100% { transform: scale(0.98); opacity: 0.65; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+    .tap-ripple {
+      position: absolute; inset: 24px; border-radius: 50%; pointer-events: none;
+      border: 2px solid rgba(254, 240, 138, 0.85);
+      animation: tapRippleOut 0.55s ease-out forwards;
+    }
+    @keyframes tapRippleOut {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      100% { transform: scale(1.32); opacity: 0; }
+    }
+
     .tap-btn {
-      width: 225px; height: 225px; border-radius: 50%;
-      border: 6px solid #fef08a;
-      background: radial-gradient(circle at 32% 28%, #fde047, #f59e0b 45%, #dc2626 95%);
+      position: relative; z-index: 2;
+      width: 216px; height: 216px; border-radius: 50%;
+      border: 4px solid #faecc6;
+      background: radial-gradient(circle at 32% 24%, #fce7a2 0%, #e6a947 42%, #a81d25 88%, #6d0b12 100%);
       color: #450a0a;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      box-shadow: 0 0 45px rgba(251, 191, 36, 0.55), inset 0 -8px 18px rgba(127, 29, 29, 0.45);
+      box-shadow: 0 14px 42px rgba(229, 184, 100, 0.42), inset 0 -10px 22px rgba(84, 6, 12, 0.48), inset 0 2px 6px rgba(255, 255, 255, 0.5);
       cursor: pointer; transition: transform 0.05s ease, filter 0.15s ease;
     }
-    .tap-btn:active, .tap-btn.pressed { transform: scale(0.92); box-shadow: 0 0 65px rgba(254, 240, 138, 0.9); }
-    .tap-btn.disabled { filter: grayscale(0.75) brightness(0.7); border-color: rgba(255,255,255,0.3); box-shadow: none; }
-    .tap-text { font-size: 22px; font-weight: 900; margin-top: 6px; }
-    .tap-sub { font-size: 12px; font-weight: 700; opacity: 0.85; margin-top: 4px; }
+    .tap-btn::before {
+      content: ""; position: absolute; inset: 7px; border-radius: 50%;
+      border: 1px solid rgba(255, 252, 240, 0.45); pointer-events: none;
+    }
+    .tap-btn:active, .tap-btn.pressed {
+      transform: scale(0.93);
+      box-shadow: 0 0 56px rgba(254, 240, 138, 0.85), inset 0 -6px 14px rgba(84, 6, 12, 0.45);
+    }
+    .tap-btn.disabled {
+      filter: grayscale(0.55) brightness(0.76);
+      border-color: rgba(244, 223, 180, 0.35);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+    .tap-text { font-family: "Lora", "Segoe UI", serif; font-size: 21px; font-weight: 900; margin-top: 4px; color: #3d060a; }
+    .tap-sub { font-size: 11.5px; font-weight: 700; opacity: 0.88; margin-top: 3px; color: #4f0a0e; }
 
     .status-pill {
-      padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
-      background: rgba(0, 0, 0, 0.38); border: 1px solid rgba(253, 224, 71, 0.38);
-      color: #fef08a; margin-bottom: 14px; text-align: center;
+      padding: 8px 18px; border-radius: 999px;
+      font-family: "Lora", "Segoe UI", serif; font-size: 13px; font-weight: 600;
+      background: rgba(34, 4, 7, 0.68); border: 1px solid rgba(244, 223, 180, 0.42);
+      color: #fbf6ec; margin-bottom: 12px; text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
     }
     .float-plus {
-      position: fixed; pointer-events: none; font-size: 24px; font-weight: 900; color: #fef08a;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.6); animation: floatUp 0.65s ease-out forwards; z-index: 99;
+      position: fixed; pointer-events: none; font-size: 22px; font-weight: 900; color: #faecc6;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.65); animation: floatUp 0.65s ease-out forwards; z-index: 99;
     }
     @keyframes floatUp {
       0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
@@ -973,15 +1147,21 @@
 
     <!-- 1. Join Screen -->
     <div id="joinScreen" class="arena">
-      <div class="card" style="width: 100%;">
-        <div class="corner c-tl"></div><div class="corner c-tr"></div>
-        <div class="corner c-bl"></div><div class="corner c-br"></div>
-        <img src="/media/chibi_0.png" alt="Linh Dê" style="width:110px; height:110px; object-fit:contain; filter:drop-shadow(0 6px 14px rgba(0,0,0,0.5));" />
-        <h2 data-i18n="joinTitle" style="margin: 6px 0 4px; font-size: 19px; color: #fef08a;">CỔ VŨ LINH DÊ VỀ ĐÍCH</h2>
-        <p data-i18n="joinSub" style="margin: 0; font-size: 13px; color: #fde68a;">Nhập tên của bạn để đua Top tốc độ tay, hái quẻ đầu năm & xem Album kỷ niệm!</p>
-        <input id="nameInput" type="text" maxlength="28" data-i18n-placeholder="namePh" placeholder="VD: Minh Anh - PE" />
-        <button id="joinBtn" class="btn-primary" data-i18n="joinBtn">THAM GIA NGAY</button>
-        <div id="joinErr" style="color: #fca5a5; font-size: 13px; margin-top: 8px;"></div>
+      <div class="card join-card">
+        <img class="join-floral-l" src="/media/cut_pink.png" alt="" aria-hidden="true" />
+        <img class="join-floral-r" src="/media/cut_yellow.png" alt="" aria-hidden="true" />
+        <div class="join-inner">
+          <div class="join-medallion">
+            <img class="join-chibi-img" src="/media/chibi_0.png" alt="Linh Dê" />
+          </div>
+          <div class="join-kicker" data-i18n="joinKicker">XUÂN ĐINH MÙI · 2027</div>
+          <h2 class="join-title" data-i18n="joinTitle">Cổ Vũ Linh Dê Về Đích</h2>
+          <p class="join-sub" data-i18n="joinSub">Nhập tên của bạn để đua Top tốc độ tay, hái quẻ đầu năm & xem Album kỷ niệm!</p>
+          <input id="nameInput" type="text" maxlength="28" data-i18n-placeholder="namePh" placeholder="VD: Minh Anh - PE" />
+          <button id="joinBtn" class="btn-primary" data-i18n="joinBtn">THAM GIA NGAY</button>
+          <div id="joinErr" style="color: #fca5a5; font-size: 13px; margin-top: 8px;"></div>
+          <div class="join-perks" data-i18n="joinPerks">🏆 Đua Top 5 · 🧧 Rút Quẻ Đầu Năm · 📸 Album Kỷ Niệm</div>
+        </div>
       </div>
     </div>
 
@@ -1001,11 +1181,24 @@
       <!-- 2A. Active Tapping -->
       <div id="tapArena" class="arena">
         <div id="statusPill" class="status-pill">⏳ Chờ MC bấm Bắt đầu...</div>
-        <button id="tapBtn" class="tap-btn disabled">
-          <img src="/media/chibi_1.png" alt="" style="width:82px; height:82px; object-fit:contain; pointer-events:none;" />
-          <span id="tapLabel" class="tap-text">CHỜ LỆNH</span>
-          <span id="tapSub" class="tap-sub">Sẵn sàng ngón tay nhé!</span>
-        </button>
+
+        <div class="energy-wrap">
+          <div class="energy-top">
+            <span data-i18n="energyLabel">⚡ Khí thế cổ vũ</span>
+            <span id="comboBadge" class="energy-combo">Combo ×0</span>
+          </div>
+          <div class="energy-track"><div id="energyFill" class="energy-fill"></div></div>
+        </div>
+
+        <div id="tapStage" class="tap-stage">
+          <div class="tap-halo-outer"></div>
+          <div class="tap-halo-pulse"></div>
+          <button id="tapBtn" class="tap-btn disabled">
+            <img src="/media/chibi_1.png" alt="" style="width:80px; height:80px; object-fit:contain; pointer-events:none; filter:drop-shadow(0 4px 10px rgba(0,0,0,0.28));" />
+            <span id="tapLabel" class="tap-text">CHỜ LỆNH</span>
+            <span id="tapSub" class="tap-sub">Sẵn sàng ngón tay nhé!</span>
+          </button>
+        </div>
       </div>
 
       <!-- 2A-Pause. Post-Race 3.5s Pause Screen (Open & Soft) -->
@@ -1262,8 +1455,11 @@
     let currentLang = localStorage.getItem("yep2027_lang") === "zh" ? "zh" : "vi";
     const PLAY_I18N = {
       vi: {
-        joinTitle: "CỔ VŨ LINH DÊ VỀ ĐÍCH",
+        joinKicker: "XUÂN ĐINH MÙI · 2027",
+        joinTitle: "Cổ Vũ Linh Dê Về Đích",
         joinSub: "Nhập tên của bạn để đua Top tốc độ tay, hái quẻ đầu năm & xem Album kỷ niệm!",
+        joinPerks: "🏆 Đua Top 5 · 🧧 Rút Quẻ Đầu Năm · 📸 Album Kỷ Niệm",
+        energyLabel: "⚡ Khí thế cổ vũ",
         namePh: "VD: Minh Anh - PE",
         joinBtn: "THAM GIA NGAY",
         errMissing: "Vui lòng nhập tên của bạn!",
@@ -1325,8 +1521,11 @@
         ]
       },
       zh: {
+        joinKicker: "2027 丁未羊年盛典",
         joinTitle: "助力灵羊冲刺终点",
         joinSub: "输入您的姓名参与手速争霸、抽取新年好运签并查看精彩相册！",
+        joinPerks: "🏆 冲刺前五 · 🧧 抽新年好运签 · 📸 精彩回忆相册",
+        energyLabel: "⚡ 助力能量条",
         namePh: "例如：张伟 - PE",
         joinBtn: "立即加入",
         errMissing: "请输入您的姓名！",
@@ -2128,7 +2327,9 @@
     function updateStatusUI(st) {
       raceStatus = st;
       const t = PLAY_I18N[currentLang];
+      const tapStageEl = document.getElementById("tapStage");
       if (st === "waiting") {
+        if (tapStageEl) tapStageEl.classList.remove("active");
         if (finishPauseTimer) { clearInterval(finishPauseTimer); finishPauseTimer = null; }
         finishPauseStartedRound = null;
         finishPauseDoneRound = null;
@@ -2142,6 +2343,7 @@
         tapLabel.textContent = t.waitLabel;
         tapSub.textContent = t.waitSub;
       } else if (st === "countdown") {
+        if (tapStageEl) tapStageEl.classList.remove("active");
         tapArena.classList.remove("hidden");
         pauseFortuneArena.classList.add("hidden");
         pickFortuneArena.classList.add("hidden");
@@ -2151,6 +2353,7 @@
         tapLabel.textContent = t.cdLabel;
         tapSub.textContent = t.cdSub;
       } else if (st === "running") {
+        if (tapStageEl) tapStageEl.classList.add("active");
         tapArena.classList.remove("hidden");
         pauseFortuneArena.classList.add("hidden");
         pickFortuneArena.classList.add("hidden");
@@ -2201,6 +2404,15 @@
       setTimeout(() => el.remove(), 650);
     }
 
+    let tapCombo = 0;
+    let comboDecayTimer = null;
+    function updateEnergyHUD() {
+      const fill = document.getElementById("energyFill");
+      const badge = document.getElementById("comboBadge");
+      if (fill) fill.style.width = Math.min(100, tapCombo * 4) + "%";
+      if (badge) badge.textContent = `Combo ×${tapCombo}`;
+    }
+
     tapBtn.addEventListener("pointerdown", (e) => {
       e.preventDefault();
       if (!joined || raceStatus !== "running") return;
@@ -2209,9 +2421,22 @@
       lastTapTs = now;
       localDisplayTaps += 1;
       pendingBatch += 1;
+      tapCombo = Math.min(99, tapCombo + 1);
+      updateEnergyHUD();
+      if (comboDecayTimer) clearTimeout(comboDecayTimer);
+      comboDecayTimer = setTimeout(() => { tapCombo = 0; updateEnergyHUD(); }, 1100);
+
       myTapsEl.textContent = localDisplayTaps;
       tapBtn.classList.add("pressed");
       setTimeout(() => tapBtn.classList.remove("pressed"), 70);
+
+      const stage = document.getElementById("tapStage");
+      if (stage) {
+        const rip = document.createElement("div");
+        rip.className = "tap-ripple";
+        stage.appendChild(rip);
+        setTimeout(() => rip.remove(), 560);
+      }
       spawnFloat(e.clientX, e.clientY);
       if (navigator.vibrate) navigator.vibrate(8);
     });
