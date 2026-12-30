@@ -329,141 +329,79 @@
     }
     @keyframes pulsePop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 
-    /* Banner Freeze Floating CTA (Does NOT block banner!) */
-    .banner-honors-bar {
-      position: absolute; right: 24px; bottom: 22px; z-index: 22;
-      display: flex; align-items: center; gap: 10px;
-      animation: softRiseIn 0.55s ease forwards;
-    }
-    @keyframes softRiseIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    .banner-honors-cta {
-      display: inline-flex; align-items: center; gap: 9px;
-      padding: 12px 24px; border-radius: 999px;
-      background: rgba(58, 6, 10, 0.78);
-      border: 1.5px solid rgba(244, 223, 180, 0.78);
-      backdrop-filter: blur(12px);
-      color: #fbf6ec; font-family: "Lora", "Noto Serif SC", serif;
-      font-size: 14.5px; font-weight: 600; cursor: pointer;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(244, 223, 180, 0.25);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-    .banner-honors-cta:hover { transform: translateY(-2px); background: rgba(124, 18, 26, 0.92); }
-    .banner-mini-btn {
-      width: 38px; height: 38px; border-radius: 50%;
-      background: rgba(24, 3, 5, 0.68); border: 1px solid rgba(244, 223, 180, 0.42);
-      color: #f4dfb4; font-size: 15px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-    }
-
-    /* Dedicated Fullscreen Bilingual Honors Page */
+    /* Dedicated Fullscreen Bilingual Top 5 Honors Page (No podium blocks, no scroll, no buttons) */
     #racePodium {
       position: absolute; inset: 0; z-index: 25;
       background: radial-gradient(ellipse at 50% 20%, #5b0b12 0%, #240306 58%, #100103 100%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 24px 32px; overflow: hidden;
+      padding: 28px 32px; overflow: hidden;
     }
     .honors-shell {
-      position: relative; z-index: 3; width: min(1140px, 94vw);
+      position: relative; z-index: 3; width: min(860px, 92vw);
       display: flex; flex-direction: column; align-items: center;
     }
     .honors-kicker {
-      font-family: "Lora", "Noto Serif SC", serif; font-size: 12px; letter-spacing: 3px;
+      font-family: "Lora", "Noto Serif SC", serif; font-size: 13px; letter-spacing: 3.2px;
       text-transform: uppercase; color: rgba(244, 223, 180, 0.88);
     }
     .honors-title {
       font-family: "Charm", "Lora", serif;
-      font-size: clamp(36px, 3.8vw, 52px); font-weight: 400; color: #fbf6ec;
-      margin: 4px 0 4px; text-shadow: 0 4px 22px rgba(244, 223, 180, 0.38);
+      font-size: clamp(38px, 4.2vw, 56px); font-weight: 400; color: #fbf6ec;
+      margin: 4px 0 6px; text-shadow: 0 4px 22px rgba(244, 223, 180, 0.42);
+      text-align: center;
     }
     .honors-sub {
       font-family: "Lora", "Noto Serif SC", serif; font-style: italic;
-      font-size: 15px; color: rgba(244, 223, 180, 0.9); margin: 0 0 20px;
+      font-size: 15.5px; color: rgba(244, 223, 180, 0.9); margin: 0 0 24px;
+      text-align: center;
     }
-    .honors-grid {
-      width: 100%; display: grid; grid-template-columns: 1.05fr 1fr; gap: 26px; align-items: stretch;
+    .honors-top5-list {
+      width: 100%; display: flex; flex-direction: column; gap: 12px;
     }
-    @media (max-width: 900px) { .honors-grid { grid-template-columns: 1fr; } }
-
-    .honors-podium-stage {
-      display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 14px; align-items: end;
-      padding: 18px 18px 22px; border-radius: 22px;
-      background: linear-gradient(165deg, rgba(64, 8, 13, 0.72), rgba(22, 3, 5, 0.86));
-      border: 1px solid rgba(244, 223, 180, 0.35);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      min-height: 390px;
+    .honors-top5-card {
+      display: grid; grid-template-columns: 96px 56px 1fr auto; gap: 16px; align-items: center;
+      padding: 13px 24px; border-radius: 18px;
+      background: linear-gradient(135deg, rgba(64, 8, 13, 0.78), rgba(24, 3, 5, 0.88));
+      border: 1px solid rgba(244, 223, 180, 0.34);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
     }
-    .pedestal {
-      display: flex; flex-direction: column; align-items: center; text-align: center;
+    .honors-top5-card.rank1 {
+      padding: 16px 26px;
+      background: linear-gradient(135deg, rgba(168, 108, 28, 0.38), rgba(74, 9, 14, 0.92));
+      border: 1.5px solid rgba(254, 240, 138, 0.78);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55), 0 0 32px rgba(244, 223, 180, 0.22);
     }
-    .pedestal-avatar {
-      width: 84px; height: 84px; object-fit: contain;
-      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
-      margin-bottom: 8px;
+    .honors-rank-badge {
+      font-family: "Charm", "Lora", serif; font-size: 28px; font-weight: 700;
+      color: #f4dfb4; letter-spacing: 0.5px; white-space: nowrap;
     }
-    .pedestal.rank1 .pedestal-avatar { width: 108px; height: 108px; }
-    .pedestal-name {
-      font-family: "Lora", "Be Vietnam Pro", serif;
-      font-size: 15px; font-weight: 700; color: #fbf6ec;
-      margin-bottom: 4px; word-break: break-word; line-height: 1.25;
+    .honors-top5-card.rank1 .honors-rank-badge {
+      font-size: 32px; color: #fef08a;
     }
-    .pedestal.rank1 .pedestal-name { font-size: 18px; color: #fef08a; }
-    .pedestal-taps {
-      font-size: 12.5px; font-weight: 700; color: #f4dfb4; margin-bottom: 10px;
+    .honors-chibi-chip {
+      width: 50px; height: 50px; object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
     }
-    .pedestal-block {
-      width: 100%; border-radius: 14px 14px 8px 8px;
-      padding: 14px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      border: 1px solid rgba(244, 223, 180, 0.45);
+    .honors-top5-card.rank1 .honors-chibi-chip { width: 58px; height: 58px; }
+    .honors-player-meta { min-width: 0; }
+    .honors-player-name {
+      font-family: "Lora", "Be Vietnam Pro", "Noto Serif SC", serif;
+      font-size: 22px; font-weight: 700; color: #fbf6ec;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
-    .pedestal.rank1 .pedestal-block {
-      height: 164px;
-      background: linear-gradient(180deg, rgba(229, 184, 100, 0.42), rgba(140, 20, 30, 0.65));
-      border-color: #fef08a; box-shadow: 0 0 28px rgba(244, 223, 180, 0.25);
+    .honors-top5-card.rank1 .honors-player-name { font-size: 26px; color: #fef08a; }
+    .honors-player-tag {
+      font-family: "Lora", "Noto Serif SC", serif; font-size: 12px;
+      color: rgba(244, 223, 180, 0.78); margin-top: 2px; letter-spacing: 0.6px;
     }
-    .pedestal.rank2 .pedestal-block {
-      height: 124px;
-      background: linear-gradient(180deg, rgba(226, 232, 240, 0.22), rgba(68, 8, 13, 0.65));
+    .honors-player-score {
+      text-align: right; font-family: "Lora", "Noto Serif SC", serif;
+      font-size: 22px; font-weight: 700; color: #fde68a; white-space: nowrap;
     }
-    .pedestal.rank3 .pedestal-block {
-      height: 98px;
-      background: linear-gradient(180deg, rgba(217, 119, 6, 0.28), rgba(58, 6, 10, 0.65));
-    }
-    .pedestal-rank-num {
-      font-family: "Charm", "Lora", serif; font-size: 32px; font-weight: 700; color: #fbf6ec; line-height: 1;
-    }
-
-    .honors-list-panel {
-      border-radius: 22px; padding: 16px 20px;
-      background: linear-gradient(165deg, rgba(44, 6, 9, 0.78), rgba(18, 2, 4, 0.88));
-      border: 1px solid rgba(244, 223, 180, 0.35);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      display: flex; flex-direction: column;
-    }
-    .honors-table-head {
-      display: grid; grid-template-columns: 68px 1fr 110px; gap: 10px;
-      padding: 6px 12px 10px;
-      border-bottom: 1px solid rgba(244, 223, 180, 0.24);
-      font-family: "Lora", "Noto Serif SC", serif; font-size: 12px; font-weight: 700;
-      color: #f4dfb4; text-transform: uppercase; letter-spacing: 0.8px;
-    }
-    .honors-table-scroll {
-      max-height: 330px; overflow-y: auto; padding-top: 8px; padding-right: 4px;
-    }
-    .honors-row {
-      display: grid; grid-template-columns: 68px 1fr 110px; gap: 10px; align-items: center;
-      padding: 8px 12px; border-radius: 10px; margin-bottom: 6px;
-      background: rgba(255, 255, 255, 0.045);
-      font-size: 14.5px; font-weight: 600; color: #fbf6ec;
-    }
-    .honors-row.top5 {
-      background: rgba(201, 161, 90, 0.16);
-      border: 1px solid rgba(244, 223, 180, 0.32);
-    }
-    .honors-stt {
-      font-family: "Lora", serif; font-weight: 700; color: #f4dfb4;
-    }
-    .honors-actions {
-      margin-top: 20px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+    .honors-player-score span {
+      display: block; font-size: 11.5px; font-weight: 500;
+      color: rgba(244, 223, 180, 0.78); letter-spacing: 0.8px;
     }
 
     /* ================= SCENE 1: OFFICIAL BANNER ================= */
@@ -990,23 +928,6 @@
       box-shadow: 0 0 40px rgba(245,158,11,0.45);
     }
 
-    /* ================= AUTO-HIDE DOCK ================= */
-    .dock-hotspot { position: fixed; left: 0; right: 0; bottom: 0; height: 44px; z-index: 95; }
-    .bottom-dock {
-      position: fixed; left: 50%; bottom: 14px; z-index: 98;
-      transform: translate(-50%, 140%); transition: transform 0.25s ease;
-      display: flex; align-items: center; gap: 6px; padding: 8px 12px;
-      border-radius: 16px; background: rgba(15, 3, 3, 0.94);
-      border: 1px solid rgba(253, 224, 71, 0.42); backdrop-filter: blur(12px);
-      box-shadow: 0 12px 35px rgba(0,0,0,0.75); max-width: 96vw; overflow-x: auto;
-    }
-    .dock-hotspot:hover + .bottom-dock, .bottom-dock:hover, .bottom-dock.pinned { transform: translate(-50%, 0); }
-    .dock-btn {
-      padding: 7px 11px; border-radius: 9px; border: none;
-      background: rgba(255,255,255,0.08); color: #fde68a;
-      font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
-    .dock-btn.active { background: linear-gradient(135deg, #fde047, #f59e0b); color: #450a0a; font-weight: 800; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1187,41 +1108,16 @@
         <button class="btn btn-gold" style="padding: 5px 12px; font-size: 11.5px; border-radius: 999px;" onclick="finishRaceEarly()">Chốt · 结束</button>
       </div>
 
-      <!-- Sleek Corner CTA on Frozen Banner (NO overlay blocking the banner!) -->
-      <div id="bannerHonorsBar" class="banner-honors-bar hidden">
-        <button class="banner-mini-btn" title="Chơi lại · 再玩一次" onclick="resetRace()">↺</button>
-        <button class="banner-honors-cta" onclick="openHonorsPage()">
-          <span>🏆 Xem Trang Vinh Danh · 查看荣耀榜 →</span>
-        </button>
-      </div>
-
-      <!-- Dedicated Fullscreen Bilingual Honors Page (Click CTA to enter) -->
+      <!-- Dedicated Fullscreen Bilingual Top 5 Honors Page (Keyboard < / > navigation) -->
       <div id="racePodium" class="hidden">
         <div class="gala-bg"><img class="gala-bg-img" src="/media/banner_yep2027.jpg" alt="" /><div class="gala-spotlight"></div></div>
         <div class="honors-shell">
-          <div class="honors-kicker">KẾT QUẢ CHUNG CUỘC · 助力冲刺荣耀榜</div>
+          <div class="honors-kicker">VINH DANH TOP 5 · 荣耀前五强</div>
           <h1 class="honors-title">Bảng Vinh Danh Tiếp Sức Linh Dê</h1>
           <p class="honors-sub">
             Tổng sức mạnh toàn hội trường · 全场总助力: <strong id="podiumTotal" style="color:#fff;">0</strong> lượt · 次
           </p>
-
-          <div class="honors-grid">
-            <div id="honorsTop3" class="honors-podium-stage"></div>
-            <div class="honors-list-panel">
-              <div class="honors-table-head">
-                <span>STT · 序号</span>
-                <span>Thành viên · 姓名</span>
-                <span style="text-align:right;">Lượt · 点击</span>
-              </div>
-              <div id="honorsTableBody" class="honors-table-scroll"></div>
-            </div>
-          </div>
-
-          <div class="honors-actions">
-            <button class="btn" onclick="closeHonorsPage()">‹ Quay lại Banner · 返回海报</button>
-            <button class="btn" onclick="resetRace()">↺ Chơi lại · 再玩一次</button>
-            <button class="btn btn-gold" onclick="goScene(1)">Tiếp tục: Banner MC · 下一环节 ➡</button>
-          </div>
+          <div id="honorsTop5List" class="honors-top5-list"></div>
         </div>
       </div>
     </section>
@@ -1503,10 +1399,6 @@
 
   </div>
 
-  <!-- Auto-hide Bottom Dock -->
-  <div class="dock-hotspot" title="Rê chuột vào mép dưới để chuyển cảnh nhanh"></div>
-  <div id="bottomDock" class="bottom-dock"></div>
-
   <script>
     const SC_RACE = 0, SC_BANNER = 1, SC_TRIBUTE = 2, SC_SPEAKERS = 3, SC_TOAST = 4,
           SC_WORD = 5, SC_LUCKY1 = 6, SC_QUIZ = 7, SC_LUCKY2 = 8, SC_PASSMIC = 9, SC_LUCKY3 = 10;
@@ -1532,16 +1424,7 @@
     let raceTickTimer = null;
     let raceLockedAtTarget = false;
     let raceFrozenBanner = false;
-
-    const dock = document.getElementById("bottomDock");
-    SCENE_LABELS.forEach((lbl, idx) => {
-      const b = document.createElement("button");
-      b.className = "dock-btn" + (idx === 0 ? " active" : "");
-      b.textContent = lbl;
-      b.id = "dock_" + idx;
-      b.onclick = () => goScene(idx, true);
-      dock.appendChild(b);
-    });
+    let raceBannerReady = false;
 
     function toggleGear() {
       document.getElementById("gearDrawer").classList.toggle("hidden");
@@ -1551,7 +1434,9 @@
       idx = Math.max(0, Math.min(SCENE_LABELS.length - 1, idx));
       currentScene = idx;
       document.querySelectorAll(".scene").forEach((el, i) => el.classList.toggle("active", i === idx));
-      document.querySelectorAll(".dock-btn").forEach((el, i) => el.classList.toggle("active", i === idx));
+      if (idx !== SC_RACE && !racePodium.classList.contains("hidden")) {
+        racePodium.classList.add("hidden");
+      }
       if (idx !== SC_QUIZ) stopQuizAudio();
       if (idx !== SC_PASSMIC) {
         stopPassMicAudio();
@@ -1579,10 +1464,19 @@
     }
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") goScene(currentScene + 1);
-      else if (e.key === "ArrowLeft") goScene(currentScene - 1);
-      else if (e.key === "m" || e.key === "M") dock.classList.toggle("pinned");
-      else if (e.key === "f" || e.key === "F") launchConfetti();
+      if (e.key === "ArrowRight") {
+        if (currentScene === SC_RACE && raceBannerReady && racePodium.classList.contains("hidden")) {
+          openHonorsPage();
+        } else {
+          goScene(currentScene + 1);
+        }
+      } else if (e.key === "ArrowLeft") {
+        if (currentScene === SC_RACE && !racePodium.classList.contains("hidden")) {
+          closeHonorsPage();
+        } else {
+          goScene(currentScene - 1);
+        }
+      } else if (e.key === "f" || e.key === "F") launchConfetti();
       else if (e.key === " ") {
         e.preventDefault();
         if (currentScene === SC_TOAST) triggerToastClink();
@@ -1665,6 +1559,7 @@
     async function startRaceSequence() {
       raceLockedAtTarget = false;
       raceFrozenBanner = false;
+      raceBannerReady = false;
       document.getElementById("gearDrawer").classList.add("hidden");
       raceLobby.classList.add("hidden");
       lobbyScrim.classList.add("hidden");
@@ -1672,7 +1567,6 @@
       document.getElementById("lobbyPetals").classList.add("hidden");
       document.getElementById("lobbyBlossomTL").classList.add("hidden");
       document.getElementById("lobbyBlossomBR").classList.add("hidden");
-      document.getElementById("bannerHonorsBar").classList.add("hidden");
       racePodium.classList.add("hidden");
       countdownOverlay.classList.remove("hidden");
       raceHud.classList.remove("hidden");
@@ -1752,8 +1646,7 @@
       });
       const data = await res.json();
       renderPodium(data.state);
-      // Keep the ending banner 100% unobstructed; show only the corner CTA button!
-      document.getElementById("bannerHonorsBar").classList.remove("hidden");
+      raceBannerReady = true;
       sfxWin();
       launchConfetti();
     }
@@ -1764,7 +1657,6 @@
         const st = await res.json();
         renderPodium(st);
       } catch (_) {}
-      document.getElementById("bannerHonorsBar").classList.add("hidden");
       racePodium.classList.remove("hidden");
       sfxWin();
       launchConfetti();
@@ -1772,46 +1664,46 @@
 
     function closeHonorsPage() {
       racePodium.classList.add("hidden");
-      document.getElementById("bannerHonorsBar").classList.remove("hidden");
     }
 
     function renderPodium(st) {
       document.getElementById("podiumTotal").textContent = (st.total_taps || 0).toLocaleString("vi-VN");
-      const rows = (st.leaderboard || []);
-      const top3Box = document.getElementById("honorsTop3");
-      const tableBody = document.getElementById("honorsTableBody");
+      const top5 = (st.leaderboard || []).slice(0, 5);
+      const listEl = document.getElementById("honorsTop5List");
 
-      if (!rows.length) {
-        top3Box.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:#f4dfb4; align-self:center;">Chưa có người chơi nào ghi điểm · 暂无得分记录</div>`;
-        tableBody.innerHTML = `<div style="padding:18px; text-align:center; color:#f4dfb4;">—</div>`;
+      if (!top5.length) {
+        listEl.innerHTML = `<div class="honors-top5-card" style="grid-template-columns:1fr; text-align:center; color:#f4dfb4;">Chưa có người chơi nào ghi điểm · 暂无得分记录</div>`;
         return;
       }
 
-      // Podium visual order: Rank 2 (left), Rank 1 (center tallest), Rank 3 (right)
-      const order = [1, 0, 2];
-      const chibis = ["/media/chibi_0.png", "/media/chibi_1.png", "/media/chibi_2.png"];
-      const medals = ["🥇", "🥈", "🥉"];
-      top3Box.innerHTML = order.map(idx => {
-        const p = rows[idx];
-        if (!p) return `<div></div>`;
-        const rankNum = idx + 1;
-        return `
-          <div class="pedestal rank${rankNum}">
-            <img class="pedestal-avatar" src="${chibis[idx]}" alt="" />
-            <div class="pedestal-name">${escapeHtml(p.name)}</div>
-            <div class="pedestal-taps">${p.taps.toLocaleString("vi-VN")} lượt</div>
-            <div class="pedestal-block">
-              <div class="pedestal-rank-num">${medals[idx]} ${String(rankNum).padStart(2, "0")}</div>
-            </div>
-          </div>
-        `;
-      }).join("");
+      const badges = ["🥇 01", "🥈 02", "🥉 03", "✦ 04", "✦ 05"];
+      const titles = [
+        "Quán Quân Tiếp Sức · 冲刺冠军",
+        "Á Quân Bứt Phá · 冲刺亚军",
+        "Quý Quân Tỏa Sáng · 冲刺季军",
+        "Top 4 Vinh Danh · 荣耀第四名",
+        "Top 5 Vinh Danh · 荣耀第五名"
+      ];
+      const chibis = [
+        "/media/chibi_0.png",
+        "/media/chibi_1.png",
+        "/media/chibi_2.png",
+        "/media/chibi_3.png",
+        "/media/chibi_4.png"
+      ];
 
-      tableBody.innerHTML = rows.map((p, i) => `
-        <div class="honors-row ${i < 5 ? "top5" : ""}">
-          <span class="honors-stt">${String(i + 1).padStart(2, "0")}</span>
-          <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(p.name)}</span>
-          <span style="text-align:right; color:#fde68a;">${p.taps.toLocaleString("vi-VN")}</span>
+      listEl.innerHTML = top5.map((p, i) => `
+        <div class="honors-top5-card ${i === 0 ? "rank1" : ""}">
+          <div class="honors-rank-badge">${badges[i]}</div>
+          <img class="honors-chibi-chip" src="${chibis[i]}" alt="" />
+          <div class="honors-player-meta">
+            <div class="honors-player-name">${escapeHtml(p.name)}</div>
+            <div class="honors-player-tag">${titles[i]}</div>
+          </div>
+          <div class="honors-player-score">
+            ${p.taps.toLocaleString("vi-VN")}
+            <span>lượt chạm · 点击次数</span>
+          </div>
         </div>
       `).join("");
     }
@@ -1821,10 +1713,10 @@
       raceVideo.pause();
       raceVideo.currentTime = 0;
       raceVideo.style.objectPosition = "center center";
+      raceBannerReady = false;
       countdownOverlay.classList.add("hidden");
       raceHud.classList.add("hidden");
       raceBottomBar.classList.add("hidden");
-      document.getElementById("bannerHonorsBar").classList.add("hidden");
       racePodium.classList.add("hidden");
       raceLobby.classList.remove("hidden");
       lobbyScrim.classList.remove("hidden");
