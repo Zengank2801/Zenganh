@@ -165,14 +165,41 @@
     }
     #fxConfetti { z-index: 98; }
 
-    /* Swaying Top Lanterns */
+    /* Swaying Top Lanterns & Language Pill */
+    .top-lang-bar {
+      position: fixed; top: 10px; right: 12px; z-index: 95;
+      display: flex; align-items: center;
+    }
+    .soft-pill {
+      background: rgba(58, 6, 10, 0.64);
+      border: 1px solid rgba(244, 223, 180, 0.48);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(20, 2, 4, 0.24);
+      transition: background 0.5s ease, border-color 0.5s ease;
+    }
+    body.blush-scroll-mode .soft-pill {
+      background: rgba(100, 16, 23, 0.78);
+      border-color: rgba(201, 161, 90, 0.6);
+    }
+    .lang-pill { display: inline-flex; padding: 3px; gap: 2px; }
+    .lang-btn {
+      border: none; background: transparent;
+      color: rgba(251, 246, 236, 0.85);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.8px;
+      padding: 5px 11px; border-radius: 999px; cursor: pointer;
+      font-family: inherit; transition: all 0.22s ease;
+    }
+    .lang-btn.active { background: #fbf6ec; color: #48060c; }
+
     .lantern {
-      position: fixed; top: -6px; z-index: 6; pointer-events: none;
-      width: 44px; transform-origin: top center;
+      position: fixed; top: 40px; z-index: 6; pointer-events: none;
+      width: 36px; transform-origin: top center;
       animation: lanternSway 3.4s ease-in-out infinite;
     }
-    .lantern-l { left: 8px; }
-    .lantern-r { right: 8px; animation-delay: 1.4s; }
+    .lantern-l { left: 6px; }
+    .lantern-r { right: 6px; animation-delay: 1.4s; }
     @keyframes lanternSway {
       0%, 100% { transform: rotate(-4deg); }
       50% { transform: rotate(4deg); }
@@ -181,7 +208,7 @@
     .wrap {
       width: 100%; min-height: 100dvh; max-width: 460px; margin: 0 auto;
       display: flex; flex-direction: column; justify-content: space-between;
-      padding: 14px 16px 26px; position: relative; z-index: 5; min-width: 0;
+      padding: 36px 16px 26px; position: relative; z-index: 5; min-width: 0;
       overflow-x: clip;
     }
     .card {
@@ -907,6 +934,13 @@
   <canvas id="fxPetals"></canvas>
   <canvas id="fxConfetti"></canvas>
 
+  <div class="top-lang-bar">
+    <div class="soft-pill lang-pill" role="group" aria-label="Language">
+      <button id="btnVi" class="lang-btn active" type="button" onclick="setLang('vi')">VN</button>
+      <button id="btnCn" class="lang-btn" type="button" onclick="setLang('zh')">CN</button>
+    </div>
+  </div>
+
   <!-- Swaying Lanterns SVG -->
   <svg class="lantern lantern-l" viewBox="0 0 64 90">
     <line x1="32" y1="0" x2="32" y2="16" stroke="#fde047" stroke-width="2.5"/>
@@ -943,10 +977,10 @@
         <div class="corner c-tl"></div><div class="corner c-tr"></div>
         <div class="corner c-bl"></div><div class="corner c-br"></div>
         <img src="/media/chibi_0.png" alt="Linh Dê" style="width:110px; height:110px; object-fit:contain; filter:drop-shadow(0 6px 14px rgba(0,0,0,0.5));" />
-        <h2 style="margin: 6px 0 4px; font-size: 19px; color: #fef08a;">CỔ VŨ LINH DÊ VỀ ĐÍCH</h2>
-        <p style="margin: 0; font-size: 13px; color: #fde68a;">Nhập tên của bạn để đua Top tốc độ tay, hái quẻ đầu năm & xem Album kỷ niệm!</p>
-        <input id="nameInput" type="text" maxlength="28" placeholder="VD: Minh Anh - PE" />
-        <button id="joinBtn" class="btn-primary">THAM GIA NGAY</button>
+        <h2 data-i18n="joinTitle" style="margin: 6px 0 4px; font-size: 19px; color: #fef08a;">CỔ VŨ LINH DÊ VỀ ĐÍCH</h2>
+        <p data-i18n="joinSub" style="margin: 0; font-size: 13px; color: #fde68a;">Nhập tên của bạn để đua Top tốc độ tay, hái quẻ đầu năm & xem Album kỷ niệm!</p>
+        <input id="nameInput" type="text" maxlength="28" data-i18n-placeholder="namePh" placeholder="VD: Minh Anh - PE" />
+        <button id="joinBtn" class="btn-primary" data-i18n="joinBtn">THAM GIA NGAY</button>
         <div id="joinErr" style="color: #fca5a5; font-size: 13px; margin-top: 8px;"></div>
       </div>
     </div>
@@ -955,11 +989,11 @@
     <div id="playScreen" class="hidden" style="flex: 1; display: flex; flex-direction: column;">
       <div class="stats-row">
         <div class="stat-box">
-          <div class="stat-label">Lượt nhấp của bạn</div>
+          <div class="stat-label" data-i18n="statTaps">Lượt nhấp của bạn</div>
           <div id="myTaps" class="stat-val">0</div>
         </div>
         <div class="stat-box">
-          <div class="stat-label">Xếp hạng hiện tại</div>
+          <div class="stat-label" data-i18n="statRank">Xếp hạng hiện tại</div>
           <div id="myRank" class="stat-val">—</div>
         </div>
       </div>
@@ -977,7 +1011,7 @@
       <!-- 2A-Pause. Post-Race 3.5s Pause Screen (Open & Soft) -->
       <div id="pauseFortuneArena" class="arena hidden">
         <div class="pause-card">
-          <div class="pick-kicker">KẾT THÚC ĐƯỜNG ĐUA · FUKANG 2027</div>
+          <div class="pick-kicker" data-i18n="pauseKicker">KẾT THÚC ĐƯỜNG ĐUA · FUKANG 2027</div>
           <div id="pauseRingVal" class="pause-ring">4</div>
           <h2 id="pauseTitle" class="pause-title">Đã Chốt Kết Quả!</h2>
           <p id="pauseSub" class="pause-sub">
@@ -992,10 +1026,10 @@
           <img class="pick-floral-top left" src="/media/cut_pink.png" alt="" aria-hidden="true" />
           <img class="pick-floral-top right" src="/media/cut_yellow.png" alt="" aria-hidden="true" />
           <div class="pick-inner-content">
-            <div class="pick-kicker">HÁI LỘC ĐẦU XUÂN · 2027</div>
-            <h2 class="pick-heading">Gieo Quẻ Đầu Năm</h2>
+            <div class="pick-kicker" data-i18n="pickKicker">HÁI LỘC ĐẦU XUÂN · 2027</div>
+            <h2 class="pick-heading" data-i18n="pickHeading">Gieo Quẻ Đầu Năm</h2>
             <p class="pick-sub">
-              Dành riêng cho <strong id="pickUserName" style="color:#7c121a; font-weight:600;">bạn</strong>
+              <span data-i18n="pickFor">Dành riêng cho</span> <strong id="pickUserName" style="color:#7c121a; font-weight:600;">bạn</strong>
             </p>
 
             <!-- Step 1: Artisan Ống Lộc Medallion -->
@@ -1045,7 +1079,7 @@
                     <line x1="70" y1="152" x2="74" y2="167" stroke="#9a1822" stroke-width="2" stroke-linecap="round"/>
                   </svg>
                 </div>
-                <span class="ong-cta-pill">✦ Chạm hoặc lắc nhẹ để rút quẻ ✦</span>
+                <span class="ong-cta-pill" data-i18n="ongCta">✦ Chạm hoặc lắc nhẹ để rút quẻ ✦</span>
               </button>
             </div>
 
@@ -1084,7 +1118,7 @@
             <div class="fortune-letter-flow">
               <span id="fMessage"></span><span id="fCursor" class="typing-cursor"></span>
               <div style="text-align:center;">
-                <button id="skipTypeBtn" class="skip-type-btn" onclick="finishTypewriter()">Hiện trọn lời chúc</button>
+                <button id="skipTypeBtn" class="skip-type-btn" onclick="finishTypewriter()" data-i18n="skipType">Hiện trọn lời chúc</button>
               </div>
             </div>
 
@@ -1094,7 +1128,7 @@
 
               <div id="scratchCard" class="scratch-wrap hidden">
                 <div class="scratch-secret">
-                  <div class="scratch-kicker">LỘC BÍ MẬT BÀN TIỆC</div>
+                  <div class="scratch-kicker" data-i18n="scratchKicker">LỘC BÍ MẬT BÀN TIỆC</div>
                   <div id="fAction" class="scratch-action"></div>
                   <div id="fLucky" class="scratch-lucky"></div>
                 </div>
@@ -1106,15 +1140,15 @@
 
             <button class="save-card-btn" onclick="downloadFortuneCard()">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>Lưu Thiệp Quẻ Về Máy</span>
+              <span data-i18n="saveCard">Lưu Thiệp Quẻ Về Máy</span>
             </button>
 
             <!-- Inline Gửi Lời Chúc Lên Thiệp Chung -->
             <div class="wish-share-card">
-              <div class="wish-share-title">Gửi Lời Chúc Lên Sổ Lưu Bút Chung</div>
+              <div class="wish-share-title" data-i18n="wishTitle">Gửi Lời Chúc Lên Sổ Lưu Bút Chung</div>
               <div id="wishShareForm" class="wish-share-row">
-                <input id="wishShareInput" class="wish-share-input" type="text" maxlength="120" placeholder="Viết lời chúc gửi team..." />
-                <button class="wish-share-btn" onclick="submitQuickWish()">Gửi lên thiệp</button>
+                <input id="wishShareInput" class="wish-share-input" type="text" maxlength="120" data-i18n-placeholder="wishPh" placeholder="Viết lời chúc gửi team..." />
+                <button class="wish-share-btn" onclick="submitQuickWish()" data-i18n="wishSend">Gửi lên thiệp</button>
               </div>
               <div id="wishShareDone" class="wish-share-done hidden"></div>
             </div>
@@ -1123,16 +1157,16 @@
 
         <!-- Scroll Cue -->
         <div class="scroll-cue">
-          <span>Lướt nhẹ xuống mở Album Kỷ Niệm 2026</span>
+          <span data-i18n="scrollCue">Lướt nhẹ xuống mở Album Kỷ Niệm 2026</span>
           <span class="scroll-arrow">⌄</span>
         </div>
 
         <!-- 3-IN-1 MEMORY GALLERY -->
         <div class="gallery-section">
           <div class="gallery-header">
-            <div class="seal-badge">KÝ ỨC RỰC RỠ · FUKANG TECHNOLOGY</div>
-            <div class="gallery-title">Album Gia Đình FATP-PE-EMD</div>
-            <div style="font-family:'Lora',serif; font-style:italic; font-size:12.5px; color:#8b5c60;">Vuốt ngang hoặc chạm vào từng ảnh kỷ niệm để phóng to</div>
+            <div class="seal-badge" data-i18n="galKicker">KÝ ỨC RỰC RỠ · FUKANG TECHNOLOGY</div>
+            <div class="gallery-title" data-i18n="galTitle">Album Gia Đình FATP-PE-EMD</div>
+            <div data-i18n="galSub" style="font-family:'Lora',serif; font-style:italic; font-size:12.5px; color:#8b5c60;">Vuốt ngang hoặc chạm vào từng ảnh kỷ niệm để phóng to</div>
           </div>
 
           <!-- 1. 3D Coverflow Carousel -->
@@ -1150,11 +1184,11 @@
 
           <!-- 3. Heart Storm + Closing Tribute -->
           <div class="heart-box">
-            <div style="font-family:'Charm','Lora',serif; font-size: 22px; color: #641017; margin-bottom: 10px;">
+            <div data-i18n="heartHeading" style="font-family:'Charm','Lora',serif; font-size: 22px; color: #641017; margin-bottom: 10px;">
               Gửi Trái Tim Đến Đại Gia Đình FATP-PE-EMD
             </div>
             <button class="heart-btn" onclick="sendHeart(event)">
-              <span>❤️ THẢ TIM KỶ NIỆM</span>
+              <span data-i18n="heartBtn">❤️ THẢ TIM KỶ NIỆM</span>
               <span id="heartCountBadge" style="background:rgba(0,0,0,0.22); padding:2px 9px; border-radius:999px; font-size:13px;">0</span>
             </button>
             <p id="tributeClosing" style="margin: 14px 0 0; font-family:'Lora',serif; font-style:italic; font-size: 13.5px; line-height: 1.6; color: #522429;"></p>
@@ -1163,8 +1197,8 @@
       </div>
 
       <div class="footer-note">
-        Người chơi: <strong id="playerNameDisplay" style="color:#fef08a;"></strong> ·
-        Tổng hội trường: <strong id="hallTotal">0</strong>
+        <span data-i18n="footerPlayer">Người chơi:</span> <strong id="playerNameDisplay" style="color:#fef08a;"></strong> ·
+        <span data-i18n="footerHall">Tổng hội trường:</span> <strong id="hallTotal">0</strong>
       </div>
     </div>
   </div>
@@ -1173,7 +1207,7 @@
   <div id="lightbox" class="lightbox hidden" onclick="closeLightbox()">
     <img id="lbImg" src="" alt="" />
     <div id="lbCap" class="lightbox-cap"></div>
-    <button class="lightbox-close" onclick="closeLightbox()">Đóng ảnh ✕</button>
+    <button class="lightbox-close" onclick="closeLightbox()" data-i18n="lbClose">Đóng ảnh ✕</button>
   </div>
 
   <script>
@@ -1225,20 +1259,171 @@
     const pickFortuneArena = document.getElementById("pickFortuneArena");
     const resultFortuneArena = document.getElementById("resultFortuneArena");
 
-    const QUE_DEFS = [
-      { title: "Quẻ Phúc", zh: "福", sub: "Phúc lộc an khang" },
-      { title: "Quẻ Lộc",  zh: "禄", sub: "Tài lộc rủng rỉnh" },
-      { title: "Quẻ Thọ",  zh: "寿", sub: "Sức khỏe dồi dào" },
-      { title: "Quẻ An",   zh: "安", sub: "Bình an thư thái" },
-      { title: "Quẻ Tài",  zh: "财", sub: "Tiền vào như nước" },
-      { title: "Quẻ Hỷ",   zh: "喜", sub: "Niềm vui ngập tràn" },
-      { title: "Quẻ Duyên",zh: "缘", sub: "Gắn kết yêu thương" },
-      { title: "Quẻ Trí",  zh: "智", sub: "Sáng suốt bứt phá" }
-    ];
+    let currentLang = localStorage.getItem("yep2027_lang") === "zh" ? "zh" : "vi";
+    const PLAY_I18N = {
+      vi: {
+        joinTitle: "CỔ VŨ LINH DÊ VỀ ĐÍCH",
+        joinSub: "Nhập tên của bạn để đua Top tốc độ tay, hái quẻ đầu năm & xem Album kỷ niệm!",
+        namePh: "VD: Minh Anh - PE",
+        joinBtn: "THAM GIA NGAY",
+        errMissing: "Vui lòng nhập tên của bạn!",
+        errJoin: "Không thể tham gia",
+        statTaps: "Lượt nhấp của bạn",
+        statRank: "Xếp hạng hiện tại",
+        waitPill: "⏳ Chờ MC bấm Bắt đầu...",
+        waitLabel: "CHỜ LỆNH",
+        waitSub: "Sẵn sàng ngón tay nhé!",
+        cdPill: "🔥 CHUẨN BỊ... 3 - 2 - 1!",
+        cdLabel: "CHUẨN BỊ",
+        cdSub: "Đợi mở khóa nút bấm!",
+        runPill: "⚡ ĐANG ĐUA! NHẤP LIÊN TỤC!",
+        runLabel: "NHẤP NGAY!",
+        runSub: "Cổ vũ Linh Dê hết tốc lực!",
+        lockTitle: "Đã Chốt Kết Quả!",
+        lockSub: "Mời bạn hướng mắt lên sân khấu đón xem các chú dê về đích & Top 5!",
+        finTitle: "Vinh Danh Top 5 Đua Dê!",
+        finSub: "Cùng hướng mắt lên sân khấu chúc mừng Top 5... Sắp mở Vườn Lộc!",
+        pauseKicker: "KẾT THÚC ĐƯỜNG ĐUA · FUKANG 2027",
+        pickKicker: "HÁI LỘC ĐẦU XUÂN · 2027",
+        pickHeading: "Gieo Quẻ Đầu Năm",
+        pickFor: "Dành riêng cho",
+        ongCta: "✦ Chạm hoặc lắc nhẹ để rút quẻ ✦",
+        skipType: "Hiện trọn lời chúc",
+        scratchKicker: "LỘC BÍ MẬT BÀN TIỆC",
+        scratchHint: "✦ Vuốt nhẹ hoặc chạm để bóc lộc bí mật ✦",
+        saveCard: "Lưu Thiệp Quẻ Về Máy",
+        wishTitle: "Gửi Lời Chúc Lên Sổ Lưu Bút Chung",
+        wishPh: "Viết lời chúc gửi team...",
+        wishSend: "Gửi lên thiệp",
+        wishDone: "✓ Đã gửi lời chúc của bạn lên Sổ Lưu Bút Thiệp Mời chung!",
+        scrollCue: "Lướt nhẹ xuống mở Album Kỷ Niệm 2026",
+        galKicker: "KÝ ỨC RỰC RỠ · FUKANG TECHNOLOGY",
+        galTitle: "Album Gia Đình FATP-PE-EMD",
+        galSub: "Vuốt ngang hoặc chạm vào từng ảnh kỷ niệm để phóng to",
+        heartHeading: "Gửi Trái Tim Đến Đại Gia Đình FATP-PE-EMD",
+        heartBtn: "❤️ THẢ TIM KỶ NIỆM",
+        footerPlayer: "Người chơi:",
+        footerHall: "Tổng hội trường:",
+        lbClose: "Đóng ảnh ✕",
+        zoomHint: "🔍 Chạm phóng to",
+        scoreFmt: (taps, rank) => `Thành tích của bạn: ${taps} lượt nhấp${rank ? ` · Hạng #${rank}` : ""}`,
+        tributeFmt: (nm) => `Cảm ơn <strong style="color:#7c121a;">${nm}</strong> đã là một mảnh ghép tuyệt vời của đại gia đình <strong>FATP-PE-EMD</strong> trong năm 2026. Chúc năm mới 2027 rực rỡ &amp; bứt phá!`,
+        meters: [
+          { label: "Tài Lộc", notes: ["Lộc về đầy ví", "Chốt đơn không ngại", "Tiền vào như nước"] },
+          { label: "Sự Nghiệp", notes: ["Sếp quý đồng đội thương", "Ý tưởng duyệt rụp", "KPI vượt chuẩn"] },
+          { label: "Sức Khỏe", notes: ["Tràn đầy năng lượng", "Duyên nở rộ xuân", "Sum vầy ấm áp"] }
+        ],
+        queDefs: [
+          { title: "Quẻ Phúc", zh: "福", sub: "Phúc lộc an khang" },
+          { title: "Quẻ Lộc",  zh: "禄", sub: "Tài lộc rủng rỉnh" },
+          { title: "Quẻ Thọ",  zh: "寿", sub: "Sức khỏe dồi dào" },
+          { title: "Quẻ An",   zh: "安", sub: "Bình an thư thái" },
+          { title: "Quẻ Tài",  zh: "财", sub: "Tiền vào như nước" },
+          { title: "Quẻ Hỷ",   zh: "喜", sub: "Niềm vui ngập tràn" },
+          { title: "Quẻ Duyên",zh: "缘", sub: "Gắn kết yêu thương" },
+          { title: "Quẻ Trí",  zh: "智", sub: "Sáng suốt bứt phá" }
+        ]
+      },
+      zh: {
+        joinTitle: "助力灵羊冲刺终点",
+        joinSub: "输入您的姓名参与手速争霸、抽取新年好运签并查看精彩相册！",
+        namePh: "例如：张伟 - PE",
+        joinBtn: "立即加入",
+        errMissing: "请输入您的姓名！",
+        errJoin: "暂时无法加入",
+        statTaps: "您的点击次数",
+        statRank: "当前排名",
+        waitPill: "⏳ 等待主持人点击开始...",
+        waitLabel: "等待开始",
+        waitSub: "请准备好您的手指！",
+        cdPill: "🔥 准备倒计时... 3 - 2 - 1！",
+        cdLabel: "准备",
+        cdSub: "即将解锁点击按钮！",
+        runPill: "⚡ 比赛进行中！疯狂点击！",
+        runLabel: "立即点击！",
+        runSub: "全力助力灵羊冲刺！",
+        lockTitle: "成绩已锁定！",
+        lockSub: "请抬头看大屏幕，共同见证灵羊冲线与前五名诞生！",
+        finTitle: "荣耀揭晓前五名！",
+        finSub: "请看向主舞台祝贺前五名... 即将开启新年抽签！",
+        pauseKicker: "冲刺结束 · FUKANG 2027",
+        pickKicker: "2027 新春求签祈福",
+        pickHeading: "抽取新年上上签",
+        pickFor: "专属寄语 ·",
+        ongCta: "✦ 点击或轻摇手机抽签 ✦",
+        skipType: "显示全部祝福",
+        scratchKicker: "宴会专属惊喜",
+        scratchHint: "✦ 轻划或点击刮开新年惊喜 ✦",
+        saveCard: "保存好运签卡片",
+        wishTitle: "发送祝福到共同留言墙",
+        wishPh: "写下对团队的新年祝福...",
+        wishSend: "发送祝福",
+        wishDone: "✓ 已将您的祝福发送到共同留言墙！",
+        scrollCue: "向下滑动查看 2026 回忆相册",
+        galKicker: "闪耀回忆 · FUKANG TECHNOLOGY",
+        galTitle: "FATP-PE-EMD 大家庭相册",
+        galSub: "左右滑动或点击照片查看大图",
+        heartHeading: "向 FATP-PE-EMD 大家庭送上爱心",
+        heartBtn: "❤️ 点亮爱心",
+        footerPlayer: "玩家：",
+        footerHall: "全场总点击：",
+        lbClose: "关闭 ✕",
+        zoomHint: "🔍 点击放大",
+        scoreFmt: (taps, rank) => `您的成绩：${taps} 次点击${rank ? ` · 第 #${rank} 名` : ""}`,
+        tributeFmt: (nm) => `感谢 <strong style="color:#7c121a;">${nm}</strong> 在 2026 年成为 <strong>FATP-PE-EMD</strong> 大家庭不可或缺的一员，祝 2027 新年大吉、再创辉煌！`,
+        meters: [
+          { label: "财运", notes: ["财源滚滚", "好运连连", "钱包鼓鼓"] },
+          { label: "事业", notes: ["领导赏识同事赞", "顺风顺水", "业绩翻倍"] },
+          { label: "健康", notes: ["元气满满", "福气临门", "阖家安康"] }
+        ],
+        queDefs: [
+          { title: "福签", zh: "福", sub: "福寿安康" },
+          { title: "禄签", zh: "禄", sub: "财源广进" },
+          { title: "寿签", zh: "寿", sub: "健康长寿" },
+          { title: "安签", zh: "安", sub: "平平安安" },
+          { title: "财签", zh: "财", sub: "八方来财" },
+          { title: "喜签", zh: "喜", sub: "喜气洋洋" },
+          { title: "缘签", zh: "缘", sub: "佳缘相伴" },
+          { title: "智签", zh: "智", sub: "大展宏图" }
+        ]
+      }
+    };
+
+    function setLang(lang) {
+      currentLang = lang === "zh" ? "zh" : "vi";
+      localStorage.setItem("yep2027_lang", currentLang);
+      document.getElementById("btnVi").classList.toggle("active", currentLang === "vi");
+      document.getElementById("btnCn").classList.toggle("active", currentLang === "zh");
+      const t = PLAY_I18N[currentLang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (t[key]) el.placeholder = t[key];
+      });
+      buildFortuneGrid(true);
+      updateStatusUI(raceStatus);
+      if (activeFortune && !resultFortuneArena.classList.contains("hidden")) {
+        const rankTxt = myRank ? myRank : null;
+        document.getElementById("fScoreChip").textContent = t.scoreFmt(localDisplayTaps.toLocaleString("vi-VN"), rankTxt);
+        renderFortuneMeters(activeChibiIdx);
+        if (!scratchDone && !document.getElementById("scratchCard").classList.contains("hidden")) {
+          initScratchCard();
+        }
+      }
+      if (galleryBuilt) {
+        document.getElementById("tributeClosing").innerHTML = t.tributeFmt(escapeHtml(playerName));
+        document.querySelectorAll(".polaroid-zoom-hint").forEach(el => { el.textContent = t.zoomHint; });
+      }
+    }
+
     let fortuneGridBuilt = false;
-    function buildFortuneGrid() {
-      if (fortuneGridBuilt) return;
+    function buildFortuneGrid(force = false) {
+      if (fortuneGridBuilt && !force) return;
       fortuneGridBuilt = true;
+      const defs = PLAY_I18N[currentLang].queDefs;
       const topArc = document.getElementById("fanArcTop");
       const botArc = document.getElementById("fanArcBot");
       const renderCard = (q, idx) => `
@@ -1252,8 +1437,8 @@
           <div class="que-sub">${q.sub}</div>
         </div>
       `;
-      topArc.innerHTML = QUE_DEFS.slice(0, 4).map((q, i) => renderCard(q, i)).join("");
-      botArc.innerHTML = QUE_DEFS.slice(4, 8).map((q, i) => renderCard(q, i + 4)).join("");
+      topArc.innerHTML = defs.slice(0, 4).map((q, i) => renderCard(q, i)).join("");
+      botArc.innerHTML = defs.slice(4, 8).map((q, i) => renderCard(q, i + 4)).join("");
     }
     buildFortuneGrid();
 
@@ -1366,7 +1551,7 @@
         body: JSON.stringify({ id: pid, name })
       });
       const data = await res.json();
-      if (!data.ok) { joinErr.textContent = data.error || "Không thể tham gia"; return; }
+      if (!data.ok) { joinErr.textContent = PLAY_I18N[currentLang].errJoin; return; }
       localStorage.setItem(nameKey, name);
       joined = true;
       playerName = data.player.name;
@@ -1381,7 +1566,7 @@
 
     joinBtn.addEventListener("click", () => {
       const nm = nameInput.value.trim();
-      if (!nm) { joinErr.textContent = "Vui lòng nhập tên của bạn!"; return; }
+      if (!nm) { joinErr.textContent = PLAY_I18N[currentLang].errMissing; return; }
       doJoin(nm);
     });
 
@@ -1453,21 +1638,12 @@
     }
 
     function renderFortuneMeters(fIdx) {
-      const presets = [
-        { label: "Tài Lộc", stars: "★★★★★", note: "Ting-ting rủng rỉnh" },
-        { label: "Sự Nghiệp", stars: "★★★★☆", note: "Line êm, bứt phá" },
-        { label: "Sức Khỏe", stars: "★★★★★", note: "An vui, rạng rỡ" }
-      ];
-      const altNotes = [
-        ["Lộc về đầy ví", "Chốt đơn không ngại", "Tiền vào như nước"],
-        ["Sếp quý đồng đội thương", "Ý tưởng duyệt rụp", "KPI vượt chuẩn"],
-        ["Tràn đầy năng lượng", "Duyên nở rộ xuân", "Sum vầy ấm áp"]
-      ];
+      const presets = PLAY_I18N[currentLang].meters;
       const box = document.getElementById("fortuneMeters");
       box.innerHTML = presets.map((m, k) => {
         const isFive = ((fIdx + k) % 3 !== 1);
         const stars = isFive ? "★★★★★" : "★★★★☆";
-        const note = altNotes[k][(fIdx + k) % 3];
+        const note = m.notes[(fIdx + k) % 3];
         return `
           <div class="meter-item">
             <div class="meter-label">${m.label}</div>
@@ -1510,7 +1686,7 @@
       ctx.fillStyle = "#641017";
       ctx.font = "italic 600 14.5px Lora, Georgia, serif";
       ctx.textAlign = "center";
-      ctx.fillText("✦ Vuốt nhẹ hoặc chạm để bóc lộc bí mật ✦", w / 2, h / 2 + 5);
+      ctx.fillText(PLAY_I18N[currentLang].scratchHint, w / 2, h / 2 + 5);
 
       let drawing = false;
       let moved = false;
@@ -1552,7 +1728,7 @@
         if (data && data.ok) {
           document.getElementById("wishShareForm").classList.add("hidden");
           const done = document.getElementById("wishShareDone");
-          done.textContent = "✓ Đã gửi lời chúc của bạn lên Sổ Lưu Bút Thiệp Mời chung!";
+          done.textContent = PLAY_I18N[currentLang].wishDone;
           done.classList.remove("hidden");
         }
       } catch (_) {}
@@ -1596,9 +1772,8 @@
         escapeHtml(f.action || "Chỉ thị vui: Chạm cốc cùng đồng đội chúc mừng năm mới!").replace(/\{name\}/g, `<strong>${escapeHtml(playerName)}</strong>`);
       document.getElementById("fLucky").textContent = f.lucky || "Màu hợp vía: Đỏ – Vàng Gold";
 
-      const rankTxt = myRank ? ` · Hạng #${myRank}` : "";
       document.getElementById("fScoreChip").textContent =
-        `Thành tích của bạn: ${localDisplayTaps.toLocaleString("vi-VN")} lượt nhấp${rankTxt}`;
+        PLAY_I18N[currentLang].scoreFmt(localDisplayTaps.toLocaleString("vi-VN"), myRank);
       renderFortuneMeters(cardIdx);
 
       if (animateTyping) {
@@ -1642,7 +1817,7 @@
       galleryBuilt = true;
 
       document.getElementById("tributeClosing").innerHTML =
-        `Cảm ơn <strong style="color:#7c121a;">${escapeHtml(playerName)}</strong> đã là một mảnh ghép tuyệt vời của đại gia đình <strong>FATP-PE-EMD</strong> trong năm 2026. Chúc năm mới 2027 rực rỡ &amp; bứt phá!`;
+        PLAY_I18N[currentLang].tributeFmt(escapeHtml(playerName));
 
       // 1. Build 3D Coverflow Carousel
       const wrap = document.getElementById("carouselWrap");
@@ -1685,7 +1860,7 @@
           <div class="polaroid-pin"></div>
           <div class="polaroid-img-wrap">
             <img src="${m.image}" alt="${escapeHtml(m.title)}" />
-            <span class="polaroid-zoom-hint">🔍 Chạm phóng to</span>
+            <span class="polaroid-zoom-hint">${PLAY_I18N[currentLang].zoomHint}</span>
           </div>
           <div class="polaroid-title">${escapeHtml(m.title)}</div>
           <div class="polaroid-cap">${escapeHtml(m.caption)}</div>
@@ -1929,8 +2104,8 @@
       pickFortuneArena.classList.add("hidden");
       resultFortuneArena.classList.add("hidden");
       pauseFortuneArena.classList.remove("hidden");
-      document.getElementById("pauseTitle").textContent = "Vinh Danh Top 5 Đua Dê!";
-      document.getElementById("pauseSub").textContent = "Cùng hướng mắt lên sân khấu chúc mừng Top 5... Sắp mở Vườn Lộc!";
+      document.getElementById("pauseTitle").textContent = PLAY_I18N[currentLang].finTitle;
+      document.getElementById("pauseSub").textContent = PLAY_I18N[currentLang].finSub;
       let sec = 4;
       document.getElementById("pauseRingVal").textContent = String(sec);
       if (finishPauseTimer) clearInterval(finishPauseTimer);
@@ -1952,6 +2127,7 @@
 
     function updateStatusUI(st) {
       raceStatus = st;
+      const t = PLAY_I18N[currentLang];
       if (st === "waiting") {
         if (finishPauseTimer) { clearInterval(finishPauseTimer); finishPauseTimer = null; }
         finishPauseStartedRound = null;
@@ -1962,27 +2138,27 @@
         pickFortuneArena.classList.add("hidden");
         resultFortuneArena.classList.add("hidden");
         tapBtn.classList.add("disabled");
-        statusPill.textContent = "⏳ Chờ MC bấm Bắt đầu...";
-        tapLabel.textContent = "CHỜ LỆNH";
-        tapSub.textContent = "Sẵn sàng ngón tay nhé!";
+        statusPill.textContent = t.waitPill;
+        tapLabel.textContent = t.waitLabel;
+        tapSub.textContent = t.waitSub;
       } else if (st === "countdown") {
         tapArena.classList.remove("hidden");
         pauseFortuneArena.classList.add("hidden");
         pickFortuneArena.classList.add("hidden");
         resultFortuneArena.classList.add("hidden");
         tapBtn.classList.add("disabled");
-        statusPill.textContent = "🔥 CHUẨN BỊ... 3 - 2 - 1!";
-        tapLabel.textContent = "CHUẨN BỊ";
-        tapSub.textContent = "Đợi mở khóa nút bấm!";
+        statusPill.textContent = t.cdPill;
+        tapLabel.textContent = t.cdLabel;
+        tapSub.textContent = t.cdSub;
       } else if (st === "running") {
         tapArena.classList.remove("hidden");
         pauseFortuneArena.classList.add("hidden");
         pickFortuneArena.classList.add("hidden");
         resultFortuneArena.classList.add("hidden");
         tapBtn.classList.remove("disabled");
-        statusPill.textContent = "⚡ ĐANG ĐUA! NHẤP LIÊN TỤC!";
-        tapLabel.textContent = "NHẤP NGAY!";
-        tapSub.textContent = "Cổ vũ Linh Dê hết tốc lực!";
+        statusPill.textContent = t.runPill;
+        tapLabel.textContent = t.runLabel;
+        tapSub.textContent = t.runSub;
       } else if (st === "locked") {
         const drawn = getSavedFortune();
         if (drawn) {
@@ -1995,8 +2171,8 @@
           resultFortuneArena.classList.add("hidden");
           pauseFortuneArena.classList.remove("hidden");
           document.getElementById("pauseRingVal").textContent = "🏁";
-          document.getElementById("pauseTitle").textContent = "Đã Chốt Kết Quả!";
-          document.getElementById("pauseSub").textContent = "Mời bạn hướng mắt lên sân khấu đón xem các chú dê về đích & Top 5!";
+          document.getElementById("pauseTitle").textContent = t.lockTitle;
+          document.getElementById("pauseSub").textContent = t.lockSub;
         }
       } else if (st === "finished") {
         const drawn = getSavedFortune();
@@ -2182,6 +2358,7 @@
         })();
       }
     }
+    setLang(currentLang);
   </script>
 </body>
 </html>
