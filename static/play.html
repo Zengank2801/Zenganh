@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>YEP 2027 · Cổ Vũ & Gieo Quẻ Đầu Năm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
@@ -12,8 +15,149 @@
       background: radial-gradient(circle at top, #991b1b 0%, #450a0a 58%, #1c0202 100%);
       color: #fffbeb;
       touch-action: manipulation;
-      overflow-x: hidden;
+      overflow-x: clip;
       scroll-behavior: smooth;
+      transition: background 0.9s ease, color 0.8s ease;
+    }
+    body.blush-scroll-mode {
+      background:
+        radial-gradient(circle at 18% 10%, rgba(255, 250, 240, 0.98), transparent 52%),
+        radial-gradient(circle at 86% 36%, rgba(244, 210, 210, 0.42), transparent 54%),
+        radial-gradient(circle at 22% 84%, rgba(235, 206, 160, 0.36), transparent 54%),
+        linear-gradient(180deg, #fdfaf3 0%, #f9f1e4 52%, #f4e6d2 100%);
+      color: #522429;
+    }
+    .page-silk-layer {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; opacity: 0;
+      transition: opacity 1s ease; overflow: hidden;
+    }
+    body.blush-scroll-mode .page-silk-layer { opacity: 0.24; }
+    body.blush-scroll-mode .lantern { opacity: 0; pointer-events: none; transition: opacity 0.5s ease; }
+
+    /* Soft Spring Aurora Veil */
+    .aurora-veil {
+      position: fixed; inset: -15%; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 55% 40% at 25% 28%, rgba(251, 182, 206, 0.14), transparent 68%),
+        radial-gradient(ellipse 50% 42% at 78% 62%, rgba(244, 223, 180, 0.16), transparent 68%);
+      animation: auroraDrift 14s ease-in-out infinite alternate;
+    }
+    body.blush-scroll-mode .aurora-veil {
+      background:
+        radial-gradient(ellipse 58% 42% at 24% 20%, rgba(246, 200, 205, 0.26), transparent 68%),
+        radial-gradient(ellipse 55% 44% at 78% 72%, rgba(228, 194, 134, 0.24), transparent 68%);
+    }
+    @keyframes auroraDrift {
+      0% { transform: translate3d(-2%, -2%, 0) scale(1); }
+      100% { transform: translate3d(3%, 2.5%, 0) scale(1.06); }
+    }
+
+    .header {
+      text-align: center;
+      border-bottom: 1px solid rgba(253, 224, 71, 0.28);
+      padding: 12px 16px 14px;
+      transition: border-color 0.8s ease;
+    }
+    body.blush-scroll-mode .header {
+      border-bottom-color: rgba(201, 161, 90, 0.35);
+      padding: 14px 16px 12px;
+    }
+    .brand {
+      font-size: 10.5px; letter-spacing: 1.6px; text-transform: uppercase;
+      color: #fde68a; font-weight: 700; transition: color 0.8s ease;
+      margin-bottom: 6px;
+    }
+    body.blush-scroll-mode .brand {
+      font-family: "Lora", serif; font-weight: 500;
+      color: #8b5c60; letter-spacing: 2.8px; font-size: 9.5px;
+      margin-bottom: 4px;
+    }
+    .title {
+      font-size: 20px; font-weight: 900; margin: 2px 0 0;
+      color: #fde047; text-transform: uppercase;
+      text-shadow: 0 2px 12px rgba(245, 158, 11, 0.38);
+      position: relative;
+    }
+    body.blush-scroll-mode .title {
+      font-family: "Charm", "Lora", serif; font-size: 31px; font-weight: 400;
+      text-transform: none; color: #641017; text-shadow: none; line-height: 1.12;
+    }
+
+    /* Kiểu 3: Golden star glides smoothly up to bloom 2026 -> 2027 */
+    .yr-slot {
+      position: relative; display: inline-block; min-width: 0.7em; height: 1.15em;
+      vertical-align: baseline;
+    }
+    .yr-6, .yr-7 { display: inline-block; }
+    .yr-7 {
+      position: absolute; left: 0; top: 0; opacity: 0;
+      transform: scale(0.7) rotate(-8deg);
+      color: #fef08a; text-shadow: 0 0 14px rgba(253, 224, 71, 0.85);
+    }
+    body.blush-scroll-mode .yr-7 {
+      color: #9a1822; text-shadow: 0 0 10px rgba(201, 161, 90, 0.55);
+    }
+    .yr-spark {
+      position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%) scale(0);
+      font-size: 16px; color: #fffdf8; opacity: 0; pointer-events: none;
+      text-shadow: 0 0 14px #fde047; z-index: 10;
+    }
+    body.blush-scroll-mode .yr-spark { color: #c9983f; text-shadow: 0 0 10px rgba(244, 223, 180, 0.9); }
+
+    .magic-star {
+      position: absolute; left: 50%; top: 42%; width: 15px; height: 15px;
+      pointer-events: none; opacity: 0; z-index: 12;
+      filter: drop-shadow(0 0 7px rgba(253, 224, 71, 0.85));
+    }
+    .magic-star.trail { width: 9px; height: 9px; opacity: 0; }
+
+    .header.swapping .magic-star.lead {
+      animation: magicStarCurve 6.2s cubic-bezier(0.25, 0.85, 0.35, 1) infinite;
+    }
+    .header.swapping .magic-star.trail {
+      animation: magicStarCurve 6.2s cubic-bezier(0.25, 0.85, 0.35, 1) 0.14s infinite;
+    }
+    .header.swapping .yr-6 {
+      animation: digit6SoftFade 6.2s ease infinite;
+    }
+    .header.swapping .yr-7 {
+      animation: digit7SoftBloom 6.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .header.swapping .yr-spark {
+      animation: sparkPop7 6.2s ease-out infinite;
+    }
+    body.blush-scroll-mode .chibi-hero {
+      animation: chibiGracefulWave 6.2s ease-in-out infinite;
+    }
+
+    @keyframes chibiGracefulWave {
+      0%, 100% { transform: translateY(0) rotate(-1deg) scale(1); filter: drop-shadow(0 10px 18px rgba(100, 16, 23, 0.16)); }
+      18% { transform: translateY(-5px) rotate(1.8deg) scale(1.02); filter: drop-shadow(0 12px 22px rgba(201, 161, 90, 0.35)); }
+      55% { transform: translateY(-3px) rotate(0.8deg) scale(1); }
+    }
+    @keyframes magicStarCurve {
+      0%, 4% { opacity: 0; transform: translate(-64px, 96px) scale(0.3) rotate(0deg); }
+      10% { opacity: 1; transform: translate(-48px, 68px) scale(1.1) rotate(45deg); }
+      18% { opacity: 1; transform: translate(-18px, 26px) scale(1.02) rotate(120deg); }
+      24% { opacity: 1; transform: translate(-6px, -4px) scale(0.92) rotate(180deg); }
+      30%, 100% { opacity: 0; transform: translate(-4px, -12px) scale(0.2) rotate(220deg); }
+    }
+    @keyframes digit6SoftFade {
+      0%, 18% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+      26%, 90% { opacity: 0; transform: translateY(-7px) scale(0.6) rotate(12deg); }
+      97%, 100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+    }
+    @keyframes digit7SoftBloom {
+      0%, 21% { opacity: 0; transform: scale(0.55) rotate(-10deg); }
+      29% { opacity: 1; transform: scale(1.14) rotate(0deg); }
+      36%, 88% { opacity: 1; transform: scale(1) rotate(0deg); }
+      95%, 100% { opacity: 0; transform: scale(0.75); }
+    }
+    @keyframes sparkPop7 {
+      0%, 20% { opacity: 0; transform: translate(-50%, -50%) scale(0); }
+      27% { opacity: 1; transform: translate(-50%, -50%) scale(1.35) rotate(22deg); }
+      38%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(60deg); }
     }
     #fxPetals, #fxConfetti {
       position: fixed; inset: 0; width: 100%; height: 100%;
@@ -38,22 +182,8 @@
       width: 100%; min-height: 100dvh; max-width: 460px; margin: 0 auto;
       display: flex; flex-direction: column; justify-content: space-between;
       padding: 14px 16px 26px; position: relative; z-index: 5; min-width: 0;
+      overflow-x: clip;
     }
-    .header {
-      text-align: center;
-      border-bottom: 1px solid rgba(253, 224, 71, 0.28);
-      padding: 2px 34px 10px;
-    }
-    .brand {
-      font-size: 10.5px; letter-spacing: 1.6px; text-transform: uppercase;
-      color: #fde68a; font-weight: 700;
-    }
-    .title {
-      font-size: 20px; font-weight: 900; margin: 3px 0 0;
-      background: linear-gradient(90deg, #fef9c3, #fde047, #f59e0b, #fef08a);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-
     .card {
       background: rgba(24, 4, 4, 0.78);
       border: 1px solid rgba(253, 224, 71, 0.45);
@@ -88,7 +218,8 @@
     }
     .btn-primary:active { transform: scale(0.97); }
 
-    .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+    .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; transition: all 0.5s ease; }
+    body.blush-scroll-mode .stats-row { display: none; }
     .stat-box {
       background: rgba(0, 0, 0, 0.34);
       border: 1px solid rgba(253, 224, 71, 0.25);
@@ -129,171 +260,488 @@
       100% { opacity: 0; transform: translate(-50%, -75px) scale(1.35); }
     }
 
-    /* ================= PICK 1 OF 4 QUẺ CARDS ================= */
-    .fortune-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; margin-top: 14px;
+    /* ================= 3.5s PAUSE TRANSITION (OPEN SILK) ================= */
+    .pause-card {
+      width: 100%; padding: 28px 16px;
+      text-align: center; position: relative;
+      animation: softRiseIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .pause-ring {
+      width: 82px; height: 82px; margin: 14px auto 16px; border-radius: 50%;
+      border: 1.5px solid rgba(244, 223, 180, 0.32);
+      border-top-color: #f4dfb4;
+      display: flex; align-items: center; justify-content: center;
+      font-family: "Charm", "Lora", serif; font-size: 38px; color: #fbf6ec;
+      position: relative;
+      box-shadow: 0 0 28px rgba(244, 223, 180, 0.22);
+    }
+    .pause-ring::after {
+      content: ""; position: absolute; inset: -6px; border-radius: 50%;
+      border: 1px dashed rgba(244, 223, 180, 0.36);
+      animation: spinSlow 10s linear infinite;
+    }
+    .pause-title {
+      font-family: "Charm", "Lora", serif; font-size: 29px; font-weight: 400;
+      color: #fbf6ec; margin: 6px 0 6px;
+      text-shadow: 0 2px 14px rgba(244, 223, 180, 0.35);
+    }
+    .pause-sub {
+      font-family: "Lora", Georgia, serif; font-style: italic;
+      font-size: 13.5px; line-height: 1.6; color: rgba(251, 246, 236, 0.88);
+      margin: 0 auto; max-width: 310px;
+    }
+
+    /* ================= PICK 1 OF 8 ARCHED SILK QUẺ CARDS (IVORY STATIONERY MODE) ================= */
+    .pick-open-stage {
+      width: 100%; padding: 10px 4px 18px; text-align: center;
+      position: relative;
+      animation: softRiseIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .pick-floral-top {
+      position: absolute; top: -28px; pointer-events: none; z-index: 1; opacity: 0.72;
+      filter: drop-shadow(0 4px 10px rgba(100, 16, 23, 0.12));
+    }
+    .pick-floral-top.left { left: -34px; width: 102px; transform-origin: top left; animation: flowerSwayL 6s ease-in-out infinite; }
+    .pick-floral-top.right { right: -34px; width: 96px; transform-origin: top right; animation: flowerSwayR 6.4s ease-in-out infinite; }
+    .card-silk-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 1; opacity: 0.85;
+    }
+    .card-silk-a { animation: silkWaveA 9s ease-in-out infinite; transform-origin: center; }
+    .card-silk-b { animation: silkWaveB 11s ease-in-out infinite; transform-origin: center; }
+    @keyframes silkWaveA { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(6px) rotate(0.7deg); } }
+    @keyframes silkWaveB { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-6px) rotate(-0.7deg); } }
+
+    .card-floral {
+      position: absolute; pointer-events: none; z-index: 1; opacity: 0.76;
+      filter: drop-shadow(0 4px 10px rgba(80, 10, 16, 0.12));
+    }
+    .card-floral.hero-l { top: -14px; left: -34px; width: 122px; transform-origin: top left; animation: flowerSwayL 6s ease-in-out infinite; }
+    .card-floral.hero-r { top: -10px; right: -34px; width: 116px; transform-origin: top right; animation: flowerSwayR 6.4s ease-in-out infinite; }
+    @keyframes flowerSwayL { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(2.2deg); } }
+    @keyframes flowerSwayR { 0%, 100% { transform: rotate(1.5deg); } 50% { transform: rotate(-2.2deg); } }
+
+    @keyframes softRiseIn {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .pick-kicker {
+      font-family: "Lora", serif; font-size: 9.5px; letter-spacing: 3px;
+      text-transform: uppercase; color: #8b5c60;
+    }
+    .pick-heading {
+      font-family: "Charm", "Lora", serif; font-size: 32px; font-weight: 400;
+      color: #641017; margin: 4px 0 4px;
+    }
+    .pick-sub {
+      font-family: "Lora", serif; font-style: italic; font-size: 13px;
+      color: #70393e; line-height: 1.5; margin: 0 auto; max-width: 310px;
+    }
+    .pause-card .pick-kicker { color: rgba(244, 223, 180, 0.88); }
+
+    /* Artisan Lacquer & Gold Ống Lộc Centerpiece */
+    .ong-loc-stage {
+      padding: 18px 6px 10px; text-align: center;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .ong-loc-btn {
+      background: none; border: none; padding: 8px 14px; margin: 8px auto 6px;
+      cursor: pointer; position: relative; display: inline-flex;
+      flex-direction: column; align-items: center;
+      animation: ongFloat 3.8s ease-in-out infinite;
+    }
+    .ong-loc-btn.rattling { animation: ongRattle 0.55s ease-in-out; }
+    @keyframes ongFloat { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-6px) rotate(1deg); } }
+    @keyframes ongRattle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      15% { transform: rotate(-10deg) translateY(-4px) scale(1.04); }
+      32% { transform: rotate(9deg) translateY(-6px) scale(1.05); }
+      50% { transform: rotate(-8deg) translateY(-3px) scale(1.04); }
+      68% { transform: rotate(7deg) translateY(-4px) scale(1.03); }
+      84% { transform: rotate(-3deg) scale(1.01); }
+    }
+    .ong-medallion {
+      position: relative; width: 210px; height: 210px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle, rgba(255, 253, 248, 0.94) 0%, rgba(249, 238, 218, 0.72) 62%, transparent 74%);
+      border: 1px solid rgba(201, 161, 90, 0.46);
+      box-shadow: 0 18px 42px rgba(100, 16, 23, 0.1), inset 0 0 24px rgba(201, 161, 90, 0.18);
+      margin-bottom: 16px;
+    }
+    .ong-medallion::after {
+      content: ""; position: absolute; inset: 8px; border-radius: 50%;
+      border: 1px dashed rgba(201, 161, 90, 0.45);
+      animation: spinSlow 28s linear infinite;
+    }
+    .ong-cta-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      margin-top: 4px; padding: 11px 24px; border-radius: 999px;
+      background: linear-gradient(135deg, #8d1720 0%, #630c13 100%);
+      border: 1px solid rgba(201, 161, 90, 0.72);
+      color: #fbf6ec; font-family: "Lora", serif; font-size: 13.5px; font-weight: 500;
+      letter-spacing: 0.4px;
+      box-shadow: 0 10px 24px rgba(99, 12, 19, 0.22);
+    }
+
+    /* Clean 2x4 Arched Royal Silk Envelopes On Ivory Paper */
+    .fan-deck-stage { width: 100%; margin-top: 16px; }
+    .fan-arc {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px 14px; width: 100%; margin-bottom: 13px; padding: 2px 4px;
+    }
+    .fan-arc .que-card {
+      min-height: 116px; padding: 16px 10px 14px;
+      border-radius: 64px 64px 16px 16px;
+      --fan-rot: -1.4deg; --fan-y: 0px;
+      animation: fanCardSpread 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards, queFloat 5.4s ease-in-out infinite;
+    }
+    .fan-arc .que-card:nth-child(even) { --fan-rot: 1.4deg; }
+    .fan-arc .que-card::before { border-radius: 58px 58px 11px 11px; inset: 5px; }
+    .fan-arc .que-card:nth-child(1) { animation-delay: 0.04s, 0.2s; }
+    .fan-arc .que-card:nth-child(2) { animation-delay: 0.10s, 0.7s; }
+    .fan-arc .que-card:nth-child(3) { animation-delay: 0.16s, 1.2s; }
+    .fan-arc .que-card:nth-child(4) { animation-delay: 0.22s, 1.7s; }
+    .fan-arc .que-title { font-size: 21px; }
+    .fan-arc .que-sub { font-size: 11.5px; line-height: 1.3; }
+    .fan-arc .que-seal-icon { width: 32px; height: 32px; font-size: 13px; margin-bottom: 6px; }
+    .fan-arc .que-zh-watermark { font-size: 30px; right: 11px; bottom: 5px; }
+    .fan-arc .que-twinkle { top: 18px; right: 18px; width: 10px; height: 10px; }
+    @keyframes fanCardSpread {
+      0% { opacity: 0; transform: translateY(22px) scale(0.88) rotate(0deg); }
+      100% { opacity: 1; transform: translateY(var(--fan-y)) scale(1) rotate(var(--fan-rot)); }
     }
     .que-card {
-      background: linear-gradient(160deg, #b91c1c 0%, #7f1d1d 55%, #450a0a 100%);
-      border: 2px solid #fde047; border-radius: 18px; padding: 12px 10px 14px;
+      background:
+        radial-gradient(circle at 50% 24%, rgba(244, 223, 180, 0.16), transparent 62%),
+        linear-gradient(160deg, #981822 0%, #640c14 100%);
+      border: 1px solid rgba(201, 161, 90, 0.72);
+      border-radius: 64px 64px 16px 16px; padding: 16px 10px 14px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      cursor: pointer; position: relative; overflow: hidden;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 18px rgba(245, 158, 11, 0.25);
-      animation: queFloat 2.8s ease-in-out infinite;
+      cursor: pointer; position: relative; overflow: hidden; min-height: 116px;
+      box-shadow: 0 12px 26px rgba(100, 16, 23, 0.18), inset 0 0 18px rgba(244, 223, 180, 0.1);
+      opacity: 0; transform: translateY(16px);
+      animation: queCardIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards, queFloat 5.4s ease-in-out infinite;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, box-shadow 0.45s ease;
     }
-    .que-card:nth-child(2) { animation-delay: 0.45s; }
-    .que-card:nth-child(3) { animation-delay: 0.9s; }
-    .que-card:nth-child(4) { animation-delay: 1.35s; }
-    .que-card:active { transform: scale(0.93) rotate(-2deg); }
+    .que-card::before {
+      content: ""; position: absolute; inset: 6px; border-radius: 50px 50px 13px 13px;
+      border: 1px solid rgba(244, 223, 180, 0.24); pointer-events: none;
+    }
     .que-card::after {
-      content: ""; position: absolute; top: -50%; left: -70%; width: 55%; height: 200%;
-      background: linear-gradient(90deg, transparent, rgba(254, 249, 195, 0.28), transparent);
-      transform: rotate(25deg); animation: shimmer 3.3s infinite;
+      content: ""; position: absolute; top: -60%; left: -95%; width: 55%; height: 220%;
+      background: linear-gradient(90deg, transparent, rgba(255, 252, 238, 0.22), transparent);
+      transform: rotate(24deg); animation: shimmer 5.4s ease-in-out infinite;
+      pointer-events: none;
     }
-    @keyframes queFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-    @keyframes shimmer { 0% { left: -70%; } 60%, 100% { left: 140%; } }
+    .que-card:nth-child(odd) { --tilt: -1.4deg; }
+    .que-card:nth-child(even) { --tilt: 1.4deg; }
+    .que-card:nth-child(1) { animation-delay: 0.05s, 0.2s; }
+    .que-card:nth-child(2) { animation-delay: 0.13s, 0.8s; }
+    .que-card:nth-child(3) { animation-delay: 0.21s, 1.4s; }
+    .que-card:nth-child(4) { animation-delay: 0.29s, 2.0s; }
+    .que-card:nth-child(5) { animation-delay: 0.37s, 2.6s; }
+    .que-card:nth-child(6) { animation-delay: 0.45s, 3.2s; }
+    .que-card:nth-child(7) { animation-delay: 0.53s, 3.8s; }
+    .que-card:nth-child(8) { animation-delay: 0.61s, 4.4s; }
+    .que-card:nth-child(even)::after { animation-delay: 2.2s; }
+    @keyframes queCardIn {
+      0% { opacity: 0; transform: translateY(18px) scale(0.94) rotate(0deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(var(--tilt, 0deg)); }
+    }
+    @keyframes queFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+    @keyframes shimmer { 0% { left: -95%; } 45%, 100% { left: 155%; } }
+    .que-card:active { transform: scale(0.96) rotate(0deg); }
+    .que-card.chosen {
+      transform: scale(1.07) translateY(-6px) rotate(0deg) !important;
+      border-color: #fffdf8;
+      box-shadow: 0 0 42px rgba(244, 223, 180, 0.82), 0 14px 32px rgba(0, 0, 0, 0.52);
+      z-index: 4;
+    }
+    .que-card.faded { opacity: 0 !important; transform: scale(0.9) translateY(10px); pointer-events: none; }
 
-    .que-chibi-mini {
-      width: 78px; height: 88px; object-fit: contain;
-      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.45));
-      margin-bottom: 4px;
+    .que-zh-watermark {
+      position: absolute; right: 11px; bottom: 5px;
+      font-family: "Noto Serif SC", serif; font-size: 30px; font-weight: 600;
+      color: rgba(244, 223, 180, 0.11); pointer-events: none; line-height: 1;
     }
-    .que-title { font-size: 14.5px; font-weight: 900; color: #fef08a; letter-spacing: 0.5px; }
-    .que-sub { font-size: 11px; color: #fde68a; opacity: 0.9; margin-top: 2px; }
-
-    /* ================= FORTUNE RESULT CARD ================= */
-    .fortune-scroll {
-      width: 100%;
-      background: linear-gradient(175deg, rgba(127, 29, 29, 0.94), rgba(35, 3, 3, 0.97));
-      border: 2px solid #fde047; border-radius: 24px; padding: 18px 16px 20px;
-      text-align: center; position: relative; overflow: hidden;
-      box-shadow: 0 0 48px rgba(245, 158, 11, 0.42), 0 18px 42px rgba(0, 0, 0, 0.7);
-      animation: flipReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .que-twinkle {
+      position: absolute; top: 18px; right: 18px; width: 11px; height: 11px;
+      pointer-events: none; opacity: 0.7;
+      animation: twinkleStar 3s ease-in-out infinite;
     }
-    @keyframes flipReveal {
-      0% { opacity: 0; transform: perspective(900px) rotateY(90deg) scale(0.84); }
-      100% { opacity: 1; transform: perspective(900px) rotateY(0deg) scale(1); }
+    .que-card:nth-child(odd) .que-twinkle { animation-delay: 1.3s; }
+    @keyframes twinkleStar {
+      0%, 100% { opacity: 0.25; transform: scale(0.75) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.15) rotate(22deg); }
     }
-
-    /* Sunburst behind chibi */
-    .chibi-hero-wrap {
-      position: relative; width: 158px; height: 158px; margin: 2px auto 6px;
+    .que-seal-icon {
+      width: 32px; height: 32px; border-radius: 50%; margin-bottom: 6px;
+      border: 1px solid rgba(244, 223, 180, 0.48);
+      background: radial-gradient(circle, rgba(244, 223, 180, 0.2), rgba(58, 6, 10, 0.45));
       display: flex; align-items: center; justify-content: center;
+      color: #f4dfb4; font-family: "Noto Serif SC", serif; font-size: 13px;
+    }
+    .que-title {
+      font-family: "Charm", "Lora", serif; font-size: 20px; font-weight: 400;
+      color: #fbf6ec; letter-spacing: 0.4px; line-height: 1.15;
+    }
+    .que-sub {
+      font-family: "Lora", serif; font-style: italic; font-size: 11px;
+      color: rgba(244, 223, 180, 0.85); margin-top: 3px;
+    }
+
+    /* ================= FORTUNE RESULT (SEAMLESS OPEN SILK SCROLL, ZERO BOXES!) ================= */
+    .fortune-open-scroll {
+      width: 100%; padding: 8px 4px 12px;
+      text-align: center; position: relative;
+      animation: cardBloomReveal 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes cardBloomReveal {
+      0% { opacity: 0; transform: translateY(22px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Clean Silk Knot Divider (matching invite.html stationery grammar) */
+    .silk-divider {
+      width: 176px; height: 22px; margin: 12px auto; display: block; opacity: 0.85;
+    }
+    .chibi-hero-wrap {
+      position: relative; width: 152px; height: 152px; margin: 6px auto 2px;
+      display: flex; align-items: center; justify-content: center; z-index: 4;
     }
     .sunburst {
-      position: absolute; inset: -18px; border-radius: 50%;
+      position: absolute; inset: -16px; border-radius: 50%;
       background: repeating-conic-gradient(
         from 0deg,
-        rgba(253, 224, 71, 0.22) 0deg 12deg,
+        rgba(201, 161, 90, 0.09) 0deg 12deg,
         transparent 12deg 24deg
       );
       -webkit-mask-image: radial-gradient(circle, black 35%, transparent 72%);
       mask-image: radial-gradient(circle, black 35%, transparent 72%);
-      animation: spinSlow 16s linear infinite;
+      animation: spinSlow 28s linear infinite;
     }
     @keyframes spinSlow { 100% { transform: rotate(360deg); } }
     .chibi-hero {
-      position: relative; z-index: 2; width: 146px; height: 146px; object-fit: contain;
-      filter: drop-shadow(0 10px 16px rgba(0,0,0,0.55));
-      animation: chibiBounce 2.4s ease-in-out infinite;
+      position: relative; z-index: 2; width: 138px; height: 138px; object-fit: contain;
+      filter: drop-shadow(0 10px 18px rgba(100, 16, 23, 0.16));
+      animation: chibiBounce 3.8s ease-in-out infinite;
     }
     @keyframes chibiBounce {
-      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
-      50% { transform: translateY(-6px) rotate(1.5deg); }
-    }
-
-    /* Red Seal Stamp */
-    .red-stamp {
-      position: absolute; top: 20px; right: 18px; z-index: 10;
-      border: 2px solid #f87171; color: #fecaca;
-      background: rgba(153, 27, 27, 0.85);
-      font-size: 9.5px; font-weight: 900; letter-spacing: 0.8px;
-      padding: 4px 8px; border-radius: 6px; transform: rotate(10deg);
-      box-shadow: 0 3px 10px rgba(0,0,0,0.45);
+      0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+      50% { transform: translateY(-5px) rotate(1.2deg); }
     }
 
     .seal-badge {
-      display: inline-block; padding: 4px 13px; border-radius: 999px;
-      background: rgba(245, 158, 11, 0.22); border: 1px solid #fde047;
-      color: #fef08a; font-size: 11px; font-weight: 800; letter-spacing: 1px;
+      display: inline-block; padding: 4px 16px; border-radius: 999px;
+      background: rgba(255, 253, 248, 0.88); border: 1px solid rgba(201, 161, 90, 0.58);
+      color: #8b141e; font-family: "Lora", serif; font-size: 10px; font-weight: 600; letter-spacing: 2px;
     }
     .fortune-heading {
-      font-size: 20px; font-weight: 900; margin: 8px 0 6px;
-      background: linear-gradient(135deg, #fef9c3, #fde047, #f59e0b);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-family: "Charm", "Lora", serif;
+      font-size: 31px; font-weight: 400; margin: 10px 0 4px; color: #641017;
+      line-height: 1.15;
     }
     .fortune-tag {
-      display: inline-block; font-size: 11.5px; font-weight: 800;
-      color: #450a0a; background: #fde047; padding: 3px 12px;
-      border-radius: 999px; margin-bottom: 12px;
+      display: inline-block; font-family: "Lora", serif; font-style: italic;
+      font-size: 13px; font-weight: 500; color: #8b4048; margin-bottom: 4px;
     }
-    .fortune-body {
-      font-size: 14.5px; line-height: 1.62; color: #fffbeb;
-      text-align: left; background: rgba(0, 0, 0, 0.34);
-      border: 1px solid rgba(253, 224, 71, 0.28);
-      border-radius: 16px; padding: 13px 14px;
-      user-select: text; min-height: 115px; position: relative;
+    .fortune-letter-flow {
+      font-family: "Lora", Georgia, serif;
+      font-size: 15px; line-height: 1.82; color: #522429;
+      text-align: center; padding: 4px 14px 8px;
+      user-select: text; min-height: 88px; position: relative;
     }
     .typing-cursor {
-      display: inline-block; width: 2px; height: 15px; background: #fde047;
-      vertical-align: middle; margin-left: 2px; animation: blink 0.65s infinite;
+      display: inline-block; width: 1.5px; height: 16px; background: #7c121a;
+      vertical-align: middle; margin-left: 2px; animation: blink 0.7s infinite;
     }
     @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
     .skip-type-btn {
-      display: inline-block; margin-top: 8px; padding: 4px 10px;
-      border-radius: 999px; border: 1px solid rgba(253,224,71,0.4);
-      background: rgba(255,255,255,0.08); color: #fde68a;
-      font-size: 11px; font-weight: 700; cursor: pointer;
+      display: inline-block; margin-top: 8px; padding: 4px 14px;
+      border-radius: 999px; border: 1px solid rgba(201, 161, 90, 0.56);
+      background: rgba(255, 253, 248, 0.9); color: #7c121a;
+      font-family: "Lora", serif; font-style: italic; font-size: 11.5px; cursor: pointer;
     }
     .player-hl {
-      color: #fde047; font-weight: 900;
-      text-shadow: 0 0 10px rgba(245,158,11,0.65);
-      text-decoration: underline; text-decoration-color: rgba(253,224,71,0.55);
+      color: #7c121a; font-weight: 600;
+      border-bottom: 1px dashed rgba(124, 18, 26, 0.42);
     }
-    .action-box {
-      margin-top: 10px; padding: 9px 12px; border-radius: 12px;
-      background: linear-gradient(90deg, rgba(220,38,38,0.28), rgba(245,158,11,0.2));
-      border: 1px solid rgba(253,224,71,0.45);
-      font-size: 13px; font-weight: 700; color: #fef9c3; text-align: left;
+    .score-chip {
+      margin-top: 12px; font-family: "Lora", serif; font-style: italic;
+      font-size: 12px; color: #8b5c60;
     }
-    .lucky-strip {
-      margin-top: 9px; padding: 7px 10px; border-radius: 10px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px dashed rgba(253, 224, 71, 0.42);
-      font-size: 11.5px; font-weight: 700; color: #fef08a;
+
+    /* Unified Ivory Silk Souvenir Card (3 Meters + Scratch Reveal Inside ONE Card) */
+    .blessing-silk-card {
+      margin: 14px 2px 4px; padding: 16px 14px 16px;
+      border-radius: 22px;
+      background: linear-gradient(155deg, rgba(255, 253, 248, 0.96) 0%, rgba(249, 240, 224, 0.93) 100%);
+      border: 1px solid rgba(201, 161, 90, 0.56);
+      box-shadow: 0 14px 34px rgba(100, 16, 23, 0.08);
     }
-    .score-chip { margin-top: 10px; font-size: 12px; color: #fde68a; font-weight: 700; }
+    .fortune-meters {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0; padding-bottom: 14px;
+      border-bottom: 1px solid rgba(201, 161, 90, 0.34);
+    }
+    .meter-item {
+      padding: 2px 6px; text-align: center; position: relative;
+    }
+    .meter-item + .meter-item {
+      border-left: 1px solid rgba(201, 161, 90, 0.34);
+    }
+    .meter-label {
+      font-family: "Lora", serif; font-size: 10px; font-weight: 600;
+      color: #8b4048; letter-spacing: 0.7px; text-transform: uppercase;
+    }
+    .meter-stars {
+      font-size: 12.5px; color: #c78b2a; margin: 4px 0 3px; letter-spacing: 1px;
+    }
+    .meter-note {
+      font-family: "Lora", serif; font-style: italic; font-size: 10.5px; color: #522429;
+      line-height: 1.3;
+    }
+
+    /* Lộc Bí Mật — Brushed Gold Foil Scratch Reveal Inside Blessing Card */
+    .scratch-wrap {
+      position: relative; margin: 14px 0 0; border-radius: 16px;
+      overflow: hidden; min-height: 104px;
+      background: rgba(124, 18, 26, 0.04);
+      border: 1px solid rgba(201, 161, 90, 0.45);
+    }
+    .scratch-secret {
+      padding: 14px 16px; text-align: center;
+    }
+    .scratch-kicker {
+      font-family: "Lora", serif; font-size: 10px; font-weight: 600;
+      letter-spacing: 1.8px; color: #9a1822; margin-bottom: 5px;
+    }
+    .scratch-action {
+      font-family: "Lora", serif; font-style: italic; font-size: 13.5px;
+      line-height: 1.5; color: #522429;
+    }
+    .scratch-lucky {
+      margin-top: 6px; font-family: "Lora", serif; font-size: 12px;
+      font-weight: 600; color: #7c121a;
+    }
+    #scratchCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      touch-action: none; cursor: pointer; z-index: 4;
+      transition: opacity 0.55s ease;
+    }
+    .scratch-wrap.revealed #scratchCanvas { opacity: 0; pointer-events: none; }
+
+    /* Inline Shared Guestbook Wish Form */
+    .wish-share-card {
+      margin: 16px 2px 0; padding: 14px 14px 15px; border-radius: 20px;
+      background: linear-gradient(155deg, rgba(255, 253, 248, 0.94), rgba(249, 240, 224, 0.9));
+      border: 1px solid rgba(201, 161, 90, 0.5);
+      box-shadow: 0 10px 26px rgba(100, 16, 23, 0.06);
+      text-align: center;
+    }
+    .wish-share-title {
+      font-family: "Charm", "Lora", serif; font-size: 21px; color: #641017; margin-bottom: 6px;
+    }
+    .wish-share-row { display: flex; gap: 8px; margin-top: 8px; }
+    .wish-share-input {
+      flex: 1; min-width: 0; padding: 9px 14px !important; margin: 0 !important;
+      border-radius: 999px !important; border: 1px solid rgba(201, 161, 90, 0.6) !important;
+      background: rgba(255, 255, 255, 0.92) !important; color: #522429 !important;
+      font-family: "Lora", serif !important; font-size: 13px !important;
+      font-weight: 400 !important; text-align: left !important;
+    }
+    .wish-share-input::placeholder { color: #a87b80 !important; }
+    .wish-share-btn {
+      padding: 9px 16px; border-radius: 999px; border: none;
+      background: linear-gradient(135deg, #8d1720, #630c13); color: #fbf6ec;
+      font-family: "Lora", serif; font-size: 12.5px; cursor: pointer; white-space: nowrap;
+    }
+    .wish-share-done {
+      font-family: "Lora", serif; font-style: italic; font-size: 13px; color: #7c121a;
+      margin-top: 6px;
+    }
     .save-card-btn {
-      margin-top: 12px; width: 100%; padding: 11px 14px; border-radius: 12px;
-      border: 1px solid #fef08a;
-      background: linear-gradient(135deg, #fde047, #f59e0b);
-      color: #450a0a; font-size: 14px; font-weight: 900; cursor: pointer;
-      box-shadow: 0 4px 16px rgba(245,158,11,0.38);
+      margin: 16px auto 0; padding: 12px 28px; border-radius: 999px;
+      border: 1px solid rgba(201, 161, 90, 0.72);
+      background: linear-gradient(135deg, #8d1720 0%, #630c13 100%);
+      color: #fbf6ec; font-family: "Lora", serif; font-size: 14px; font-weight: 500;
+      letter-spacing: 0.7px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 10px 24px rgba(99, 12, 19, 0.2);
+      transition: transform 0.25s ease;
     }
     .save-card-btn:active { transform: scale(0.97); }
 
-    /* ================= DAZZLING MEMORY GALLERY (3-IN-1) ================= */
+    /* ================= DAZZLING MEMORY GALLERY (HARMONIZED IVORY & GOLD) ================= */
     .scroll-cue {
-      margin: 18px 0 12px; text-align: center;
+      margin: 22px 0 12px; text-align: center;
       display: flex; flex-direction: column; align-items: center; gap: 4px;
-      color: #fde047; font-size: 13px; font-weight: 800; letter-spacing: 0.4px;
+      color: #7c121a; font-family: "Lora", serif; font-style: italic;
+      font-size: 13px; letter-spacing: 0.3px;
     }
     .scroll-arrow {
-      font-size: 20px; animation: bobDown 1.4s ease-in-out infinite;
+      font-size: 16px; color: #a16e2e; animation: bobDown 1.8s ease-in-out infinite;
     }
-    @keyframes bobDown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+    @keyframes bobDown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
 
     .gallery-section {
-      width: 100%; margin-top: 6px; padding-bottom: 18px;
+      width: 100%; max-width: 100%; margin-top: 6px; padding-bottom: 18px; overflow-x: clip;
     }
     .gallery-header {
       text-align: center; margin-bottom: 14px;
     }
     .gallery-title {
-      font-size: 20px; font-weight: 900; margin: 6px 0 4px;
-      background: linear-gradient(135deg, #fef9c3, #fde047, #f59e0b);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-family: "Charm", "Lora", serif; font-size: clamp(22px, 6.2vw, 27px); font-weight: 400; margin: 6px 0 4px;
+      color: #641017; white-space: nowrap;
     }
+    body.blush-scroll-mode .car-btn {
+      border-color: rgba(201, 161, 90, 0.6); background: rgba(124, 18, 26, 0.88); color: #fbf6ec;
+    }
+    body.blush-scroll-mode .car-dot { background: rgba(124, 18, 26, 0.22); }
+    body.blush-scroll-mode .car-dot.active { background: #7c121a; }
+    body.blush-scroll-mode .car-slide {
+      border: 1.5px solid rgba(201, 161, 90, 0.72);
+      box-shadow: 0 14px 30px rgba(100, 16, 23, 0.16);
+    }
+    body.blush-scroll-mode .car-caption-bar {
+      background: linear-gradient(to top, rgba(68, 8, 14, 0.88), transparent);
+      font-family: "Lora", serif; font-weight: 500; color: #fbf6ec;
+    }
+    body.blush-scroll-mode .carousel-glow {
+      background: radial-gradient(circle, rgba(201, 161, 90, 0.26), transparent 70%);
+    }
+    body.blush-scroll-mode .polaroid {
+      background: linear-gradient(180deg, #fffdf9 0%, #f9f0e2 100%);
+      border: 1px solid rgba(201, 161, 90, 0.64);
+      box-shadow: 0 12px 28px rgba(100, 16, 23, 0.12);
+    }
+    body.blush-scroll-mode .polaroid-pin {
+      background: radial-gradient(circle at 35% 35%, #f5e2b5, #8d1720);
+      border-color: #c9a15a;
+    }
+    body.blush-scroll-mode .polaroid-zoom-hint {
+      background: rgba(100, 16, 23, 0.82); color: #fbf6ec; border-color: rgba(201, 161, 90, 0.5);
+      font-family: "Lora", serif; font-weight: 500;
+    }
+    body.blush-scroll-mode .polaroid-title {
+      font-family: "Charm", "Lora", serif; font-size: 21px; font-weight: 400; color: #641017;
+    }
+    body.blush-scroll-mode .polaroid-cap {
+      font-family: "Lora", serif; font-style: italic; color: #70393e;
+    }
+    body.blush-scroll-mode .heart-box {
+      background: linear-gradient(155deg, rgba(255, 253, 248, 0.96), rgba(249, 240, 224, 0.92));
+      border: 1px solid rgba(201, 161, 90, 0.54);
+      color: #522429; box-shadow: 0 12px 30px rgba(100, 16, 23, 0.08);
+    }
+    body.blush-scroll-mode .heart-btn {
+      background: linear-gradient(135deg, #9a1822, #630c13);
+      border: 1px solid rgba(201, 161, 90, 0.72);
+      color: #fbf6ec; font-family: "Lora", serif; font-weight: 500; font-size: 14.5px;
+      box-shadow: 0 8px 22px rgba(99, 12, 19, 0.24);
+    }
+    body.blush-scroll-mode .footer-note { color: #8b5c60; }
+    body.blush-scroll-mode .footer-note strong { color: #641017 !important; }
 
     /* Part A: 3D Coverflow Carousel */
     .carousel-wrap {
@@ -431,6 +879,31 @@
   </style>
 </head>
 <body>
+  <div class="aurora-veil" aria-hidden="true"></div>
+  <div class="page-silk-layer" aria-hidden="true">
+    <svg class="card-silk-bg" viewBox="0 0 460 1200" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="pageSilkRose" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="rgba(182, 34, 44, 0.1)" />
+          <stop offset="50%" stop-color="rgba(222, 95, 108, 0.15)" />
+          <stop offset="100%" stop-color="rgba(142, 20, 30, 0.08)" />
+        </linearGradient>
+        <linearGradient id="pageSilkGold" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="rgba(218, 176, 98, 0.18)" />
+          <stop offset="50%" stop-color="rgba(235, 202, 135, 0.26)" />
+          <stop offset="100%" stop-color="rgba(201, 161, 90, 0.12)" />
+        </linearGradient>
+      </defs>
+      <g class="card-silk-a">
+        <path d="M-30,110 C110,200 370,290 490,450 C520,540 120,680 -30,860 L-30,790 C105,630 445,515 430,435 C325,295 95,215 -30,155 Z" fill="url(#pageSilkRose)" />
+        <path d="M-30,110 C110,200 370,290 490,450 C520,540 120,680 -30,860" fill="none" stroke="rgba(201,161,90,0.38)" stroke-width="1.2" />
+      </g>
+      <g class="card-silk-b">
+        <path d="M490,190 C330,300 65,410 -30,600 C-40,700 340,830 490,990 L490,930 C350,790 10,675 15,590 C105,425 350,320 490,235 Z" fill="url(#pageSilkGold)" />
+        <path d="M490,190 C330,300 65,410 -30,600 C-40,700 340,830 490,990" fill="none" stroke="rgba(142,20,30,0.2)" stroke-width="1" />
+      </g>
+    </svg>
+  </div>
   <canvas id="fxPetals"></canvas>
   <canvas id="fxConfetti"></canvas>
 
@@ -457,9 +930,11 @@
   </svg>
 
   <div class="wrap">
-    <div class="header">
+    <div id="pageHeader" class="header swapping" onclick="playYearSwap(true)" title="Chạm để xem lại phép màu 2026 → 2027">
       <div class="brand">FUKANG TECHNOLOGY · FATP-PE-EMD</div>
-      <div class="title">YEAR END PARTY 2027</div>
+      <div class="title">
+        Year End Party 202<span class="yr-slot" id="yrSlot"><span class="yr-6">6</span><span class="yr-7">7</span><span class="yr-spark" aria-hidden="true">✦</span><svg class="magic-star lead" viewBox="0 0 24 24" fill="#c9983f" aria-hidden="true"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg><svg class="magic-star trail" viewBox="0 0 24 24" fill="#f4dfb4" aria-hidden="true"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg></span>
+      </div>
     </div>
 
     <!-- 1. Join Screen -->
@@ -499,83 +974,165 @@
         </button>
       </div>
 
-      <!-- 2B. Pick 1 of 4 Fortunes -->
-      <div id="pickFortuneArena" class="arena hidden">
-        <div class="card" style="width: 100%; padding: 18px 14px;">
-          <div class="corner c-tl"></div><div class="corner c-tr"></div>
-          <div class="corner c-bl"></div><div class="corner c-br"></div>
-          <div class="seal-badge">HÁI LỘC ĐẦU XUÂN 2027</div>
-          <h2 style="margin: 10px 0 4px; font-size: 19px; color: #fef08a;">CHỌN 1 QUẺ MAY MẮN</h2>
-          <p style="margin: 0; font-size: 13px; color: #fde68a;">
-            Chạm vào một bé Linh Dê bên dưới để mở thông điệp năm mới dành riêng cho <strong id="pickUserName" style="color:#fff;">bạn</strong>!
+      <!-- 2A-Pause. Post-Race 3.5s Pause Screen (Open & Soft) -->
+      <div id="pauseFortuneArena" class="arena hidden">
+        <div class="pause-card">
+          <div class="pick-kicker">KẾT THÚC ĐƯỜNG ĐUA · FUKANG 2027</div>
+          <div id="pauseRingVal" class="pause-ring">4</div>
+          <h2 id="pauseTitle" class="pause-title">Đã Chốt Kết Quả!</h2>
+          <p id="pauseSub" class="pause-sub">
+            Hãy hướng mắt lên sân khấu đón xem Bục Vinh Danh Top 5...
           </p>
-          <div class="fortune-grid">
-            <div class="que-card" onclick="openFortune(0)">
-              <img class="que-chibi-mini" src="/media/chibi_0.png" alt="Phúc" />
-              <div class="que-title">QUẺ PHÚC</div>
-              <div class="que-sub">Chạm mở lộc</div>
+        </div>
+      </div>
+
+      <!-- 2B. Pick 1 of 8: Shake/Tap Ống Lộc -> Fan Out 8 Cards -->
+      <div id="pickFortuneArena" class="arena hidden">
+        <div class="pick-open-stage">
+          <img class="pick-floral-top left" src="/media/cut_pink.png" alt="" aria-hidden="true" />
+          <img class="pick-floral-top right" src="/media/cut_yellow.png" alt="" aria-hidden="true" />
+          <div class="pick-inner-content">
+            <div class="pick-kicker">HÁI LỘC ĐẦU XUÂN · 2027</div>
+            <h2 class="pick-heading">Gieo Quẻ Đầu Năm</h2>
+            <p class="pick-sub">
+              Dành riêng cho <strong id="pickUserName" style="color:#7c121a; font-weight:600;">bạn</strong>
+            </p>
+
+            <!-- Step 1: Artisan Ống Lộc Medallion -->
+            <div id="ongLocStage" class="ong-loc-stage">
+              <button id="ongLocBtn" class="ong-loc-btn" onclick="shakeAndFanCards()" aria-label="Chạm để lắc Ống Lộc">
+                <div class="ong-medallion">
+                  <svg width="136" height="164" viewBox="0 0 140 172" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="tubeLacquer" x1="0" y1="0" x2="1" y2="0.4">
+                        <stop offset="0%" stop-color="#a81d28"/>
+                        <stop offset="35%" stop-color="#87111a"/>
+                        <stop offset="78%" stop-color="#600910"/>
+                        <stop offset="100%" stop-color="#45050a"/>
+                      </linearGradient>
+                      <linearGradient id="tubeGold" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#c99b49"/>
+                        <stop offset="48%" stop-color="#faecc6"/>
+                        <stop offset="100%" stop-color="#b58130"/>
+                      </linearGradient>
+                      <linearGradient id="stickIvory" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#e9cf94"/>
+                        <stop offset="50%" stop-color="#fff9eb"/>
+                        <stop offset="100%" stop-color="#d4ad64"/>
+                      </linearGradient>
+                    </defs>
+                    <!-- Slips peeking at fanned angles -->
+                    <g transform="rotate(-15 70 62)"><rect x="52" y="16" width="7" height="58" rx="3.5" fill="url(#stickIvory)" stroke="#9e7432" stroke-width="0.7"/><circle cx="55.5" cy="22" r="1.4" fill="#9a1822"/></g>
+                    <g transform="rotate(-5 70 62)"><rect x="61" y="11" width="7" height="63" rx="3.5" fill="url(#stickIvory)" stroke="#9e7432" stroke-width="0.7"/><circle cx="64.5" cy="17" r="1.4" fill="#9a1822"/></g>
+                    <g transform="rotate(6 70 62)"><rect x="70" y="13" width="7" height="61" rx="3.5" fill="url(#stickIvory)" stroke="#9e7432" stroke-width="0.7"/><circle cx="73.5" cy="19" r="1.4" fill="#9a1822"/></g>
+                    <g transform="rotate(16 70 62)"><rect x="79" y="19" width="7" height="55" rx="3.5" fill="url(#stickIvory)" stroke="#9e7432" stroke-width="0.7"/><circle cx="82.5" cy="25" r="1.4" fill="#9a1822"/></g>
+                    <!-- Soft rim back -->
+                    <ellipse cx="70" cy="58" rx="31" ry="7.5" fill="#3a0409" stroke="url(#tubeGold)" stroke-width="1.5"/>
+                    <!-- Lacquered curved cylinder body -->
+                    <path d="M39,58 L44,142 Q70,152 96,142 L101,58 Q70,66 39,58 Z" fill="url(#tubeLacquer)" stroke="url(#tubeGold)" stroke-width="1.6"/>
+                    <!-- Specular highlight sheen -->
+                    <path d="M51,63 L53,143 Q57,145 60,145 L58,64 Z" fill="rgba(255,248,232,0.12)"/>
+                    <!-- Gold embossed collars -->
+                    <path d="M40.5,77 Q70,84 99.5,77" fill="none" stroke="url(#tubeGold)" stroke-width="2.4"/>
+                    <path d="M43.5,127 Q70,134 96.5,127" fill="none" stroke="url(#tubeGold)" stroke-width="2.2"/>
+                    <!-- Diamond medallion seal -->
+                    <rect x="55" y="88" width="30" height="30" rx="5" transform="rotate(45 70 103)" fill="rgba(255,248,232,0.1)" stroke="url(#tubeGold)" stroke-width="1.3"/>
+                    <text x="70" y="110" text-anchor="middle" fill="#faecc6" font-family="Noto Serif SC, serif" font-size="18" font-weight="600">福</text>
+                    <!-- Silk Tassel Knot Below -->
+                    <circle cx="70" cy="149" r="3.2" fill="url(#tubeGold)"/>
+                    <line x1="70" y1="152" x2="66" y2="167" stroke="#9a1822" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="70" y1="152" x2="70" y2="169" stroke="#c99b49" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="70" y1="152" x2="74" y2="167" stroke="#9a1822" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <span class="ong-cta-pill">✦ Chạm hoặc lắc nhẹ để rút quẻ ✦</span>
+              </button>
             </div>
-            <div class="que-card" onclick="openFortune(1)">
-              <img class="que-chibi-mini" src="/media/chibi_1.png" alt="Lộc" />
-              <div class="que-title">QUẺ LỘC</div>
-              <div class="que-sub">Chạm mở lộc</div>
-            </div>
-            <div class="que-card" onclick="openFortune(2)">
-              <img class="que-chibi-mini" src="/media/chibi_2.png" alt="Thọ" />
-              <div class="que-title">QUẺ THỌ</div>
-              <div class="que-sub">Chạm mở lộc</div>
-            </div>
-            <div class="que-card" onclick="openFortune(3)">
-              <img class="que-chibi-mini" src="/media/chibi_3.png" alt="An" />
-              <div class="que-title">QUẺ AN</div>
-              <div class="que-sub">Chạm mở lộc</div>
+
+            <!-- Step 2: 2 Graceful Fanned Arcs (8 Cards) -->
+            <div id="fanDeckStage" class="fan-deck-stage hidden">
+              <div id="fanArcTop" class="fan-arc"></div>
+              <div id="fanArcBot" class="fan-arc"></div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 2C. Drawn Fortune Result + Dazzling 3-in-1 Memory Gallery -->
-      <div id="resultFortuneArena" class="hidden" style="width:100%;">
-        <div class="fortune-scroll">
-          <div class="corner c-tl"></div><div class="corner c-tr"></div>
-          <div class="corner c-bl"></div><div class="corner c-br"></div>
-          <div class="red-stamp">ĐẠI CÁT<br/>2027</div>
+      <!-- 2C. Drawn Fortune Result (Cohesive Ivory Cotton Silk Invitation + Souvenir Card) -->
+      <div id="resultFortuneArena" class="hidden" style="width:100%; max-width:100%; overflow-x:clip;">
+        <div class="fortune-open-scroll">
+          <!-- Delicate Top Margin Blossoms (Never Overlapping Text or Cards) -->
+          <img class="card-floral hero-l" src="/media/cut_pink.png" alt="" aria-hidden="true" />
+          <img class="card-floral hero-r" src="/media/cut_yellow.png" alt="" aria-hidden="true" />
 
-          <div class="chibi-hero-wrap">
-            <div class="sunburst"></div>
-            <img id="fChibiImg" class="chibi-hero" src="/media/chibi_0.png" alt="Linh Dê" />
-          </div>
+          <div class="fortune-inner-content">
+            <div class="chibi-hero-wrap">
+              <div class="sunburst"></div>
+              <img id="fChibiImg" class="chibi-hero" src="/media/chibi_0.png" alt="Linh Dê" />
+            </div>
 
-          <div id="fCode" class="seal-badge">QUẺ ĐẠI CÁT</div>
-          <div id="fTitle" class="fortune-heading">THẦN TÀI GÕ CỬA</div>
-          <div id="fTag" class="fortune-tag">Tài Lộc</div>
+            <div id="fCode" class="seal-badge">QUẺ ĐẠI CÁT</div>
+            <div id="fTitle" class="fortune-heading">Thần Tài Gõ Cửa</div>
+            <div id="fTag" class="fortune-tag">Tài Lộc</div>
 
-          <div class="fortune-body">
-            <span id="fMessage"></span><span id="fCursor" class="typing-cursor"></span>
-            <div style="text-align:right;">
-              <button id="skipTypeBtn" class="skip-type-btn" onclick="finishTypewriter()">Hiện hết ngay ⏩</button>
+            <svg class="silk-divider" viewBox="0 0 180 24" aria-hidden="true">
+              <path d="M8,12 Q52,3 90,12 Q128,21 172,12" fill="none" stroke="rgba(201,161,90,0.68)" stroke-width="1.1"/>
+              <path d="M8,12 Q52,21 90,12 Q128,3 172,12" fill="none" stroke="rgba(154,24,34,0.34)" stroke-width="0.9"/>
+              <circle cx="90" cy="12" r="3" fill="#9a1822" stroke="#e9cf94" stroke-width="1"/>
+            </svg>
+
+            <div class="fortune-letter-flow">
+              <span id="fMessage"></span><span id="fCursor" class="typing-cursor"></span>
+              <div style="text-align:center;">
+                <button id="skipTypeBtn" class="skip-type-btn" onclick="finishTypewriter()">Hiện trọn lời chúc</button>
+              </div>
+            </div>
+
+            <!-- Unified Ivory Silk Souvenir Card (3 Chỉ Số Vận May + Lộc Bí Mật Scratch) -->
+            <div class="blessing-silk-card">
+              <div id="fortuneMeters" class="fortune-meters"></div>
+
+              <div id="scratchCard" class="scratch-wrap hidden">
+                <div class="scratch-secret">
+                  <div class="scratch-kicker">LỘC BÍ MẬT BÀN TIỆC</div>
+                  <div id="fAction" class="scratch-action"></div>
+                  <div id="fLucky" class="scratch-lucky"></div>
+                </div>
+                <canvas id="scratchCanvas"></canvas>
+              </div>
+            </div>
+
+            <div id="fScoreChip" class="score-chip"></div>
+
+            <button class="save-card-btn" onclick="downloadFortuneCard()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Lưu Thiệp Quẻ Về Máy</span>
+            </button>
+
+            <!-- Inline Gửi Lời Chúc Lên Thiệp Chung -->
+            <div class="wish-share-card">
+              <div class="wish-share-title">Gửi Lời Chúc Lên Sổ Lưu Bút Chung</div>
+              <div id="wishShareForm" class="wish-share-row">
+                <input id="wishShareInput" class="wish-share-input" type="text" maxlength="120" placeholder="Viết lời chúc gửi team..." />
+                <button class="wish-share-btn" onclick="submitQuickWish()">Gửi lên thiệp</button>
+              </div>
+              <div id="wishShareDone" class="wish-share-done hidden"></div>
             </div>
           </div>
-
-          <div id="fAction" class="action-box hidden"></div>
-          <div id="fLucky" class="lucky-strip hidden"></div>
-          <div id="fScoreChip" class="score-chip"></div>
-
-          <button class="save-card-btn" onclick="downloadFortuneCard()">📥 Lưu Thiệp Quẻ Về Máy</button>
         </div>
 
         <!-- Scroll Cue -->
         <div class="scroll-cue">
-          <span>Lướt xuống mở Album Kỷ Niệm FATP-PE-EMD 2026</span>
-          <span class="scroll-arrow">⬇</span>
+          <span>Lướt nhẹ xuống mở Album Kỷ Niệm 2026</span>
+          <span class="scroll-arrow">⌄</span>
         </div>
 
         <!-- 3-IN-1 MEMORY GALLERY -->
         <div class="gallery-section">
           <div class="gallery-header">
             <div class="seal-badge">KÝ ỨC RỰC RỠ · FUKANG TECHNOLOGY</div>
-            <div class="gallery-title">ALBUM GIA ĐÌNH FATP-PE-EMD</div>
-            <div style="font-size:12.5px; color:#fde68a;">Vuốt ngang hoặc chạm vào từng ảnh kỷ niệm để phóng to</div>
+            <div class="gallery-title">Album Gia Đình FATP-PE-EMD</div>
+            <div style="font-family:'Lora',serif; font-style:italic; font-size:12.5px; color:#8b5c60;">Vuốt ngang hoặc chạm vào từng ảnh kỷ niệm để phóng to</div>
           </div>
 
           <!-- 1. 3D Coverflow Carousel -->
@@ -593,14 +1150,14 @@
 
           <!-- 3. Heart Storm + Closing Tribute -->
           <div class="heart-box">
-            <div style="font-size: 15px; font-weight: 800; color: #fef08a; margin-bottom: 10px;">
-              GỬI TRÁI TIM ĐẾN ĐẠI GIA ĐÌNH FATP-PE-EMD
+            <div style="font-family:'Charm','Lora',serif; font-size: 22px; color: #641017; margin-bottom: 10px;">
+              Gửi Trái Tim Đến Đại Gia Đình FATP-PE-EMD
             </div>
             <button class="heart-btn" onclick="sendHeart(event)">
               <span>❤️ THẢ TIM KỶ NIỆM</span>
-              <span id="heartCountBadge" style="background:rgba(0,0,0,0.3); padding:2px 9px; border-radius:999px; font-size:13px;">0</span>
+              <span id="heartCountBadge" style="background:rgba(0,0,0,0.22); padding:2px 9px; border-radius:999px; font-size:13px;">0</span>
             </button>
-            <p id="tributeClosing" style="margin: 14px 0 0; font-size: 13.5px; line-height: 1.55; color: #fde68a;"></p>
+            <p id="tributeClosing" style="margin: 14px 0 0; font-family:'Lora',serif; font-style:italic; font-size: 13.5px; line-height: 1.6; color: #522429;"></p>
           </div>
         </div>
       </div>
@@ -664,8 +1221,74 @@
     const joinScreen = document.getElementById("joinScreen");
     const playScreen = document.getElementById("playScreen");
     const tapArena = document.getElementById("tapArena");
+    const pauseFortuneArena = document.getElementById("pauseFortuneArena");
     const pickFortuneArena = document.getElementById("pickFortuneArena");
     const resultFortuneArena = document.getElementById("resultFortuneArena");
+
+    const QUE_DEFS = [
+      { title: "Quẻ Phúc", zh: "福", sub: "Phúc lộc an khang" },
+      { title: "Quẻ Lộc",  zh: "禄", sub: "Tài lộc rủng rỉnh" },
+      { title: "Quẻ Thọ",  zh: "寿", sub: "Sức khỏe dồi dào" },
+      { title: "Quẻ An",   zh: "安", sub: "Bình an thư thái" },
+      { title: "Quẻ Tài",  zh: "财", sub: "Tiền vào như nước" },
+      { title: "Quẻ Hỷ",   zh: "喜", sub: "Niềm vui ngập tràn" },
+      { title: "Quẻ Duyên",zh: "缘", sub: "Gắn kết yêu thương" },
+      { title: "Quẻ Trí",  zh: "智", sub: "Sáng suốt bứt phá" }
+    ];
+    let fortuneGridBuilt = false;
+    function buildFortuneGrid() {
+      if (fortuneGridBuilt) return;
+      fortuneGridBuilt = true;
+      const topArc = document.getElementById("fanArcTop");
+      const botArc = document.getElementById("fanArcBot");
+      const renderCard = (q, idx) => `
+        <div class="que-card" data-qidx="${idx}" onclick="openFortune(${idx})">
+          <svg class="que-twinkle" viewBox="0 0 24 24" fill="#fffdf8" aria-hidden="true">
+            <path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/>
+          </svg>
+          <div class="que-zh-watermark">${q.zh}</div>
+          <div class="que-seal-icon">${q.zh}</div>
+          <div class="que-title">${q.title}</div>
+          <div class="que-sub">${q.sub}</div>
+        </div>
+      `;
+      topArc.innerHTML = QUE_DEFS.slice(0, 4).map((q, i) => renderCard(q, i)).join("");
+      botArc.innerHTML = QUE_DEFS.slice(4, 8).map((q, i) => renderCard(q, i + 4)).join("");
+    }
+    buildFortuneGrid();
+
+    let ongShaken = false;
+    function showOngLocPrompt() {
+      ongShaken = false;
+      document.body.classList.add("blush-scroll-mode");
+      document.getElementById("ongLocStage").classList.remove("hidden");
+      document.getElementById("fanDeckStage").classList.add("hidden");
+    }
+    function shakeAndFanCards() {
+      if (ongShaken) return;
+      ongShaken = true;
+      const btn = document.getElementById("ongLocBtn");
+      btn.classList.add("rattling");
+      playRattleChime();
+      burstConfetti();
+      if (navigator.vibrate) navigator.vibrate([20, 35, 25]);
+      setTimeout(() => {
+        document.getElementById("ongLocStage").classList.add("hidden");
+        document.getElementById("fanDeckStage").classList.remove("hidden");
+      }, 520);
+    }
+    // Optional real phone shake detection when on Ống Lộc stage
+    let lastShakeTs = 0;
+    window.addEventListener("devicemotion", (ev) => {
+      if (pickFortuneArena.classList.contains("hidden") || ongShaken) return;
+      const acc = ev.accelerationIncludingGravity;
+      if (!acc) return;
+      const mag = Math.abs(acc.x || 0) + Math.abs(acc.y || 0) + Math.abs(acc.z || 0);
+      if (mag > 28 && Date.now() - lastShakeTs > 1200) {
+        lastShakeTs = Date.now();
+        shakeAndFanCards();
+      }
+    });
     const nameInput = document.getElementById("nameInput");
     const joinBtn = document.getElementById("joinBtn");
     const joinErr = document.getElementById("joinErr");
@@ -685,7 +1308,7 @@
       if (cfg && Array.isArray(cfg.fortunes) && cfg.fortunes.length) fortunes = cfg.fortunes;
       if (cfg && Array.isArray(cfg.memories) && cfg.memories.length) memories = cfg.memories;
       const pv = new URLSearchParams(location.search).get("preview");
-      if (pv === "pick" || pv === "result") {
+      if (pv === "finish" || pv === "pick" || pv === "fan" || pv === "result") {
         previewMode = true;
         joined = true;
         playerName = "Minh Anh - PE";
@@ -698,10 +1321,40 @@
         hallTotalEl.textContent = "18.420";
         joinScreen.classList.add("hidden");
         playScreen.classList.remove("hidden");
-        if (pv === "pick") updateStatusUI("locked");
-        else { showFortuneResult(fortunes[0], 0, true); }
+        if (pv === "finish") {
+          updateStatusUI("locked");
+          setTimeout(() => updateStatusUI("finished"), 1600);
+        } else if (pv === "pick") {
+          tapArena.classList.add("hidden");
+          pauseFortuneArena.classList.add("hidden");
+          resultFortuneArena.classList.add("hidden");
+          pickFortuneArena.classList.remove("hidden");
+          showOngLocPrompt();
+          playYearSwap();
+        } else if (pv === "fan") {
+          document.body.classList.add("blush-scroll-mode");
+          tapArena.classList.add("hidden");
+          pauseFortuneArena.classList.add("hidden");
+          resultFortuneArena.classList.add("hidden");
+          pickFortuneArena.classList.remove("hidden");
+          ongShaken = true;
+          document.getElementById("ongLocStage").classList.add("hidden");
+          document.getElementById("fanDeckStage").classList.remove("hidden");
+          playYearSwap();
+        } else {
+          showFortuneResult(fortunes[0], 0, true);
+        }
       }
     }).catch(() => {});
+
+    function playYearSwap(force = false) {
+      const hdr = document.getElementById("pageHeader");
+      if (!hdr) return;
+      if (!force && hdr.classList.contains("swapping")) return;
+      hdr.classList.remove("swapping");
+      void hdr.offsetWidth;
+      hdr.classList.add("swapping");
+    }
 
     function escapeHtml(s) {
       return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
@@ -775,8 +1428,11 @@
       renderTypedCount(typeTotalLen);
       document.getElementById("fCursor").classList.add("hidden");
       document.getElementById("skipTypeBtn").classList.add("hidden");
-      document.getElementById("fAction").classList.remove("hidden");
-      document.getElementById("fLucky").classList.remove("hidden");
+      const sc = document.getElementById("scratchCard");
+      if (sc.classList.contains("hidden")) {
+        sc.classList.remove("hidden");
+        initScratchCard();
+      }
     }
 
     function startTypewriter(template) {
@@ -786,8 +1442,7 @@
       typePos = 0;
       document.getElementById("fCursor").classList.remove("hidden");
       document.getElementById("skipTypeBtn").classList.remove("hidden");
-      document.getElementById("fAction").classList.add("hidden");
-      document.getElementById("fLucky").classList.add("hidden");
+      document.getElementById("scratchCard").classList.add("hidden");
       renderTypedCount(0);
 
       typeTimer = setInterval(() => {
@@ -797,16 +1452,145 @@
       }, 34);
     }
 
+    function renderFortuneMeters(fIdx) {
+      const presets = [
+        { label: "Tài Lộc", stars: "★★★★★", note: "Ting-ting rủng rỉnh" },
+        { label: "Sự Nghiệp", stars: "★★★★☆", note: "Line êm, bứt phá" },
+        { label: "Sức Khỏe", stars: "★★★★★", note: "An vui, rạng rỡ" }
+      ];
+      const altNotes = [
+        ["Lộc về đầy ví", "Chốt đơn không ngại", "Tiền vào như nước"],
+        ["Sếp quý đồng đội thương", "Ý tưởng duyệt rụp", "KPI vượt chuẩn"],
+        ["Tràn đầy năng lượng", "Duyên nở rộ xuân", "Sum vầy ấm áp"]
+      ];
+      const box = document.getElementById("fortuneMeters");
+      box.innerHTML = presets.map((m, k) => {
+        const isFive = ((fIdx + k) % 3 !== 1);
+        const stars = isFive ? "★★★★★" : "★★★★☆";
+        const note = altNotes[k][(fIdx + k) % 3];
+        return `
+          <div class="meter-item">
+            <div class="meter-label">${m.label}</div>
+            <div class="meter-stars">${stars}</div>
+            <div class="meter-note">${note}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    let scratchDone = false;
+    function initScratchCard() {
+      scratchDone = false;
+      const wrap = document.getElementById("scratchCard");
+      wrap.classList.remove("revealed");
+      const cv = document.getElementById("scratchCanvas");
+      const rect = wrap.getBoundingClientRect();
+      const w = Math.max(260, Math.round(rect.width || 330));
+      const h = Math.max(112, Math.round(rect.height || 118));
+      cv.width = w; cv.height = h;
+      const ctx = cv.getContext("2d");
+
+      // Paint rich brushed champagne-gold foil
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, "#d7ab5e");
+      g.addColorStop(0.32, "#f6e3b8");
+      g.addColorStop(0.62, "#caa054");
+      g.addColorStop(1, "#e8cb8e");
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle glitter specks
+      for (let i = 0; i < 90; i++) {
+        ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.45)" : "rgba(124,18,26,0.12)";
+        ctx.beginPath();
+        ctx.arc(Math.random() * w, Math.random() * h, Math.random() * 1.6 + 0.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = "#641017";
+      ctx.font = "italic 600 14.5px Lora, Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText("✦ Vuốt nhẹ hoặc chạm để bóc lộc bí mật ✦", w / 2, h / 2 + 5);
+
+      let drawing = false;
+      let moved = false;
+      let scratchPts = 0;
+      const revealAll = () => {
+        if (scratchDone) return;
+        scratchDone = true;
+        wrap.classList.add("revealed");
+        playLuckyChime();
+        burstConfetti();
+      };
+      const scratchAt = (ev) => {
+        const r = cv.getBoundingClientRect();
+        const x = (ev.clientX - r.left) * (w / Math.max(1, r.width));
+        const y = (ev.clientY - r.top) * (h / Math.max(1, r.height));
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(x, y, 22, 0, Math.PI * 2);
+        ctx.fill();
+        scratchPts++;
+        if (scratchPts >= 14) revealAll();
+      };
+      cv.onpointerdown = (ev) => { drawing = true; moved = false; scratchAt(ev); };
+      cv.onpointermove = (ev) => { if (!drawing || scratchDone) return; moved = true; scratchAt(ev); };
+      cv.onpointerup = () => { drawing = false; if (!moved && !scratchDone) revealAll(); };
+      cv.onpointercancel = () => { drawing = false; };
+    }
+
+    async function submitQuickWish() {
+      const inp = document.getElementById("wishShareInput");
+      const txt = inp.value.trim();
+      if (!txt) return;
+      try {
+        const res = await fetch("/api/wishes", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: playerName || "Thành viên FATP-PE-EMD", attend: "yes", text: txt })
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          document.getElementById("wishShareForm").classList.add("hidden");
+          const done = document.getElementById("wishShareDone");
+          done.textContent = "✓ Đã gửi lời chúc của bạn lên Sổ Lưu Bút Thiệp Mời chung!";
+          done.classList.remove("hidden");
+        }
+      } catch (_) {}
+    }
+
+    function playRattleChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [660, 740, 880, 990, 1180].forEach((f, i) => {
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(f, ctx.currentTime + i * 0.065);
+          g.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.065);
+          g.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + i * 0.065 + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.065 + 0.18);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.065);
+          osc.stop(ctx.currentTime + i * 0.065 + 0.2);
+        });
+      } catch (_) {}
+    }
+
+    function toSoftTitleCase(s) {
+      return String(s).toLowerCase().replace(/(^|[\s,·—-]+)(\p{L})/gu, (m, sep, ch) => sep + ch.toUpperCase());
+    }
+
     function showFortuneResult(f, cardIdx = 0, animateTyping = true) {
       activeFortune = f;
       activeChibiIdx = cardIdx % 4;
+      document.body.classList.add("blush-scroll-mode");
       tapArena.classList.add("hidden");
+      pauseFortuneArena.classList.add("hidden");
       pickFortuneArena.classList.add("hidden");
       resultFortuneArena.classList.remove("hidden");
 
       document.getElementById("fChibiImg").src = `/media/chibi_${activeChibiIdx}.png`;
       document.getElementById("fCode").textContent = f.code || "QUẺ LỘC 2027";
-      document.getElementById("fTitle").textContent = f.title || "VẠN SỰ NHƯ Ý";
+      document.getElementById("fTitle").textContent = toSoftTitleCase(f.title || "Vạn Sự Như Ý");
       document.getElementById("fTag").textContent = f.tag || "May Mắn";
       document.getElementById("fAction").innerHTML =
         escapeHtml(f.action || "Chỉ thị vui: Chạm cốc cùng đồng đội chúc mừng năm mới!").replace(/\{name\}/g, `<strong>${escapeHtml(playerName)}</strong>`);
@@ -815,9 +1599,12 @@
       const rankTxt = myRank ? ` · Hạng #${myRank}` : "";
       document.getElementById("fScoreChip").textContent =
         `Thành tích của bạn: ${localDisplayTaps.toLocaleString("vi-VN")} lượt nhấp${rankTxt}`;
+      renderFortuneMeters(cardIdx);
 
-      if (animateTyping) startTypewriter(f.message || "");
-      else {
+      if (animateTyping) {
+        startTypewriter(f.message || "");
+        setTimeout(playYearSwap, 220);
+      } else {
         fullSegments = prepareSegments(f.message || "", playerName);
         typeTotalLen = fullSegments.reduce((s, x) => s + x.text.length, 0);
         finishTypewriter();
@@ -825,14 +1612,25 @@
       buildGalleryOnce();
     }
 
+    let pickingInProgress = false;
     function openFortune(cardIdx) {
+      if (pickingInProgress) return;
+      pickingInProgress = true;
+      const cards = document.querySelectorAll("#fanDeckStage .que-card");
+      cards.forEach((c) => {
+        const isChosen = Number(c.dataset.qidx) === cardIdx;
+        c.classList.add(isChosen ? "chosen" : "faded");
+      });
       const idx = Math.floor(Math.random() * fortunes.length);
       const chosen = fortunes[(idx + cardIdx) % fortunes.length];
       localStorage.setItem(fortuneKey, JSON.stringify({ roundId: currentRoundId, fortune: chosen, cardIdx }));
       playLuckyChime();
       burstConfetti();
       if (navigator.vibrate) navigator.vibrate([20, 40, 30]);
-      showFortuneResult(chosen, cardIdx, true);
+      setTimeout(() => {
+        showFortuneResult(chosen, cardIdx, true);
+        pickingInProgress = false;
+      }, 520);
     }
 
     // ================= 3-IN-1 MEMORY GALLERY =================
@@ -844,7 +1642,7 @@
       galleryBuilt = true;
 
       document.getElementById("tributeClosing").innerHTML =
-        `Cảm ơn <strong style="color:#fef08a;">${escapeHtml(playerName)}</strong> đã là một mảnh ghép tuyệt vời của đại gia đình <strong>FATP-PE-EMD</strong> trong năm 2026. Chúc năm mới 2027 rực rỡ & bứt phá!`;
+        `Cảm ơn <strong style="color:#7c121a;">${escapeHtml(playerName)}</strong> đã là một mảnh ghép tuyệt vời của đại gia đình <strong>FATP-PE-EMD</strong> trong năm 2026. Chúc năm mới 2027 rực rỡ &amp; bứt phá!`;
 
       // 1. Build 3D Coverflow Carousel
       const wrap = document.getElementById("carouselWrap");
@@ -974,75 +1772,121 @@
       }).catch(() => {});
     }
 
-    // ================= EXPORT SOUVENIR FORTUNE CARD (PNG) =================
+    // ================= EXPORT SOUVENIR FORTUNE CARD (BLUSH SILK & BLOSSOM PNG) =================
+    function loadImgSafe(src) {
+      return new Promise((resolve) => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = () => resolve(null);
+        im.src = src;
+      });
+    }
     async function downloadFortuneCard() {
       if (!activeFortune) return;
       const cv = document.createElement("canvas");
       cv.width = 1080; cv.height = 1440;
       const ctx = cv.getContext("2d");
 
-      // Rich Crimson-Gold background
+      // Warm Ivory Silk Paper Background (matching invite.html)
       const grad = ctx.createLinearGradient(0, 0, 0, 1440);
-      grad.addColorStop(0, "#881313");
-      grad.addColorStop(0.55, "#450a0a");
-      grad.addColorStop(1, "#1f0303");
+      grad.addColorStop(0, "#fdfaf3");
+      grad.addColorStop(0.55, "#f9f1e4");
+      grad.addColorStop(1, "#f4e6d2");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 1080, 1440);
 
-      // Gold border frame
-      ctx.strokeStyle = "#fde047";
-      ctx.lineWidth = 8;
-      ctx.strokeRect(38, 38, 1004, 1364);
-      ctx.strokeStyle = "rgba(253,224,71,0.45)";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(56, 56, 968, 1328);
+      // Soft Silk Ribbon Curves
+      ctx.fillStyle = "rgba(182, 34, 44, 0.10)";
+      ctx.beginPath();
+      ctx.moveTo(0, 220);
+      ctx.bezierCurveTo(320, 340, 860, 480, 1080, 680);
+      ctx.lineTo(1080, 770);
+      ctx.bezierCurveTo(820, 560, 300, 420, 0, 300);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "rgba(218, 176, 98, 0.18)";
+      ctx.beginPath();
+      ctx.moveTo(1080, 320);
+      ctx.bezierCurveTo(760, 450, 220, 620, 0, 890);
+      ctx.lineTo(0, 965);
+      ctx.bezierCurveTo(250, 700, 780, 520, 1080, 395);
+      ctx.closePath();
+      ctx.fill();
+
+      // Corner Peach & Apricot Blossom Branches
+      const [pinkIm, yellowIm] = await Promise.all([
+        loadImgSafe("/media/cut_pink.png"),
+        loadImgSafe("/media/cut_yellow.png")
+      ]);
+      if (pinkIm) {
+        ctx.drawImage(pinkIm, -20, -10, 340, 340 * (pinkIm.height / pinkIm.width));
+        ctx.save(); ctx.translate(1100, 1450); ctx.scale(-1, -1);
+        ctx.drawImage(pinkIm, 0, 0, 320, 320 * (pinkIm.height / pinkIm.width));
+        ctx.restore();
+      }
+      if (yellowIm) {
+        ctx.drawImage(yellowIm, 770, -10, 330, 330 * (yellowIm.height / yellowIm.width));
+        ctx.save(); ctx.translate(-20, 1450); ctx.scale(1, -1);
+        ctx.drawImage(yellowIm, 0, 0, 310, 310 * (yellowIm.height / yellowIm.width));
+        ctx.restore();
+      }
+
+      // Delicate Double Gold Hairline Border
+      ctx.strokeStyle = "#c9a15a";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(42, 42, 996, 1356);
+      ctx.strokeStyle = "rgba(182,34,44,0.22)";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(58, 58, 964, 1324);
 
       // Header text
-      ctx.fillStyle = "#fde68a";
-      ctx.font = "bold 26px Segoe UI, sans-serif";
+      ctx.fillStyle = "#8b5c60";
+      ctx.font = "600 22px Lora, Georgia, serif";
       ctx.textAlign = "center";
       ctx.fillText("FUKANG TECHNOLOGY · FATP-PE-EMD · YEP 2027", 540, 118);
 
       // Draw Chibi Goat
       const img = document.getElementById("fChibiImg");
       if (img && img.complete) {
-        const iw = 310, ih = 310 * (img.naturalHeight / Math.max(1, img.naturalWidth));
-        ctx.drawImage(img, 540 - iw / 2, 150, iw, ih);
+        const iw = 290, ih = 290 * (img.naturalHeight / Math.max(1, img.naturalWidth));
+        ctx.drawImage(img, 540 - iw / 2, 152, iw, ih);
       }
 
       // Code + Title
-      ctx.fillStyle = "#fde047";
-      ctx.font = "bold 28px Segoe UI, sans-serif";
-      ctx.fillText(activeFortune.code || "QUẺ LỘC 2027", 540, 520);
-      ctx.font = "900 46px Segoe UI, sans-serif";
-      ctx.fillText(activeFortune.title || "VẠN SỰ NHƯ Ý", 540, 584);
+      ctx.fillStyle = "#7c121a";
+      ctx.font = "600 24px Lora, Georgia, serif";
+      ctx.fillText(activeFortune.code || "QUẺ LỘC 2027", 540, 505);
+      ctx.fillStyle = "#641017";
+      ctx.font = "bold 46px Charm, Lora, Georgia, serif";
+      ctx.fillText(toSoftTitleCase(activeFortune.title || "Vạn Sự Như Ý"), 540, 574);
 
-      // Message box
-      ctx.fillStyle = "rgba(0,0,0,0.38)";
-      ctx.fillRect(96, 635, 888, 455);
-      ctx.strokeStyle = "rgba(253,224,71,0.45)";
-      ctx.lineWidth = 3;
-      ctx.strokeRect(96, 635, 888, 455);
+      // Translucent Blush-Cream Message Box
+      ctx.fillStyle = "rgba(255,249,244,0.68)";
+      ctx.fillRect(96, 625, 888, 460);
+      ctx.strokeStyle = "rgba(182,34,44,0.22)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(96, 625, 888, 460);
 
       const fullMsg = (activeFortune.message || "").replace(/\{name\}/g, playerName);
-      ctx.fillStyle = "#fffbeb";
-      ctx.font = "600 32px Segoe UI, sans-serif";
+      ctx.fillStyle = "#522429";
+      ctx.font = "400 31px Lora, Georgia, serif";
       ctx.textAlign = "left";
-      wrapCanvasText(ctx, fullMsg, 140, 705, 800, 48);
+      wrapCanvasText(ctx, fullMsg, 140, 695, 800, 48);
 
       // Action & Lucky & Score
       ctx.textAlign = "center";
-      ctx.fillStyle = "#fef08a";
-      ctx.font = "bold 26px Segoe UI, sans-serif";
-      wrapCanvasTextCenter(ctx, activeFortune.action || "", 540, 1155, 880, 38);
+      ctx.fillStyle = "#7c121a";
+      ctx.font = "italic 25px Lora, Georgia, serif";
+      wrapCanvasTextCenter(ctx, activeFortune.action || "", 540, 1152, 860, 38);
 
-      ctx.fillStyle = "#fde68a";
-      ctx.font = "bold 24px Segoe UI, sans-serif";
+      ctx.fillStyle = "#8b5c60";
+      ctx.font = "600 23px Lora, Georgia, serif";
       ctx.fillText(activeFortune.lucky || "", 540, 1265);
       ctx.fillText(`Thành tích: ${localDisplayTaps} lượt nhấp${myRank ? ` · Hạng #${myRank}` : ""}`, 540, 1320);
 
       const a = document.createElement("a");
-      a.download = `Que_Loc_YEP2027_${playerName.replace(/\s+/g, "_")}.png`;
+      a.download = `Thiep_Que_YEP2027_${playerName.replace(/\s+/g, "_")}.png`;
       a.href = cv.toDataURL("image/png");
       a.click();
     }
@@ -1074,10 +1918,47 @@
       if (line) ctx.fillText(line.trim(), cx, y);
     }
 
+    let finishPauseTimer = null;
+    let finishPauseStartedRound = null;
+    let finishPauseDoneRound = null;
+
+    function startFinishPause() {
+      if (finishPauseStartedRound === currentRoundId) return;
+      finishPauseStartedRound = currentRoundId;
+      tapArena.classList.add("hidden");
+      pickFortuneArena.classList.add("hidden");
+      resultFortuneArena.classList.add("hidden");
+      pauseFortuneArena.classList.remove("hidden");
+      document.getElementById("pauseTitle").textContent = "Vinh Danh Top 5 Đua Dê!";
+      document.getElementById("pauseSub").textContent = "Cùng hướng mắt lên sân khấu chúc mừng Top 5... Sắp mở Vườn Lộc!";
+      let sec = 4;
+      document.getElementById("pauseRingVal").textContent = String(sec);
+      if (finishPauseTimer) clearInterval(finishPauseTimer);
+      finishPauseTimer = setInterval(() => {
+        sec--;
+        if (sec >= 1) {
+          document.getElementById("pauseRingVal").textContent = String(sec);
+        } else {
+          clearInterval(finishPauseTimer);
+          finishPauseTimer = null;
+          finishPauseDoneRound = currentRoundId;
+          pauseFortuneArena.classList.add("hidden");
+          pickFortuneArena.classList.remove("hidden");
+          showOngLocPrompt();
+          playYearSwap();
+        }
+      }, 950);
+    }
+
     function updateStatusUI(st) {
       raceStatus = st;
       if (st === "waiting") {
+        if (finishPauseTimer) { clearInterval(finishPauseTimer); finishPauseTimer = null; }
+        finishPauseStartedRound = null;
+        finishPauseDoneRound = null;
+        document.body.classList.remove("blush-scroll-mode");
         tapArena.classList.remove("hidden");
+        pauseFortuneArena.classList.add("hidden");
         pickFortuneArena.classList.add("hidden");
         resultFortuneArena.classList.add("hidden");
         tapBtn.classList.add("disabled");
@@ -1086,6 +1967,7 @@
         tapSub.textContent = "Sẵn sàng ngón tay nhé!";
       } else if (st === "countdown") {
         tapArena.classList.remove("hidden");
+        pauseFortuneArena.classList.add("hidden");
         pickFortuneArena.classList.add("hidden");
         resultFortuneArena.classList.add("hidden");
         tapBtn.classList.add("disabled");
@@ -1094,13 +1976,14 @@
         tapSub.textContent = "Đợi mở khóa nút bấm!";
       } else if (st === "running") {
         tapArena.classList.remove("hidden");
+        pauseFortuneArena.classList.add("hidden");
         pickFortuneArena.classList.add("hidden");
         resultFortuneArena.classList.add("hidden");
         tapBtn.classList.remove("disabled");
         statusPill.textContent = "⚡ ĐANG ĐUA! NHẤP LIÊN TỤC!";
         tapLabel.textContent = "NHẤP NGAY!";
         tapSub.textContent = "Cổ vũ Linh Dê hết tốc lực!";
-      } else if (st === "locked" || st === "finished") {
+      } else if (st === "locked") {
         const drawn = getSavedFortune();
         if (drawn) {
           if (resultFortuneArena.classList.contains("hidden")) {
@@ -1108,8 +1991,26 @@
           }
         } else {
           tapArena.classList.add("hidden");
+          pickFortuneArena.classList.add("hidden");
+          resultFortuneArena.classList.add("hidden");
+          pauseFortuneArena.classList.remove("hidden");
+          document.getElementById("pauseRingVal").textContent = "🏁";
+          document.getElementById("pauseTitle").textContent = "Đã Chốt Kết Quả!";
+          document.getElementById("pauseSub").textContent = "Mời bạn hướng mắt lên sân khấu đón xem các chú dê về đích & Top 5!";
+        }
+      } else if (st === "finished") {
+        const drawn = getSavedFortune();
+        if (drawn) {
+          if (resultFortuneArena.classList.contains("hidden")) {
+            showFortuneResult(drawn.fortune, drawn.cardIdx || 0, false);
+          }
+        } else if (finishPauseDoneRound === currentRoundId) {
+          tapArena.classList.add("hidden");
+          pauseFortuneArena.classList.add("hidden");
           resultFortuneArena.classList.add("hidden");
           pickFortuneArena.classList.remove("hidden");
+        } else {
+          startFinishPause();
         }
       }
     }
@@ -1199,23 +2100,42 @@
       const c = document.getElementById("fxPetals"), ctx = c.getContext("2d");
       const resize = () => { c.width = window.innerWidth; c.height = window.innerHeight; };
       resize(); window.addEventListener("resize", resize);
-      const items = Array.from({ length: 30 }, (_, i) => ({
+      const items = Array.from({ length: 48 }, (_, i) => ({
         x: Math.random() * c.width, y: Math.random() * c.height,
-        r: Math.random() * 4 + 2.5, vy: Math.random() * 0.9 + 0.4,
-        vx: (Math.random() - 0.5) * 0.6, rot: Math.random() * Math.PI * 2, isPetal: i % 2 === 0
+        r: i % 3 === 0 ? Math.random() * 4.2 + 2.6 : Math.random() * 2.4 + 1.1,
+        vy: i % 3 === 0 ? Math.random() * 0.75 + 0.3 : Math.random() * 0.4 + 0.15,
+        vx: (Math.random() - 0.5) * 0.45,
+        rot: Math.random() * Math.PI * 2,
+        phase: Math.random() * Math.PI * 2,
+        kind: i % 3 === 0 ? "petal" : (i % 3 === 1 ? "star" : "bokeh")
       }));
+      let tick = 0;
       (function loop() {
+        tick += 0.04;
         ctx.clearRect(0, 0, c.width, c.height);
         for (const p of items) {
-          p.y += p.vy; p.x += p.vx + Math.sin(p.y * 0.02) * 0.35; p.rot += 0.02;
-          if (p.y > c.height + 12) { p.y = -12; p.x = Math.random() * c.width; }
+          p.y += p.vy; p.x += p.vx + Math.sin(p.y * 0.018) * 0.32; p.rot += 0.015;
+          if (p.y > c.height + 14) { p.y = -14; p.x = Math.random() * c.width; }
+          const isBlush = document.body.classList.contains("blush-scroll-mode");
+          const alphaScale = isBlush ? 0.34 : 1;
+          const sizeScale = isBlush ? 0.65 : 1;
+          const twinkle = (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(tick + p.phase))) * alphaScale;
           ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-          if (p.isPetal) {
-            ctx.fillStyle = "rgba(251, 182, 206, 0.58)";
-            ctx.beginPath(); ctx.ellipse(0, 0, p.r * 1.4, p.r * 0.8, 0, 0, Math.PI * 2); ctx.fill();
+          if (p.kind === "petal") {
+            ctx.fillStyle = `rgba(242, 168, 186, ${0.46 * alphaScale})`;
+            ctx.beginPath(); ctx.ellipse(0, 0, p.r * 1.3 * sizeScale, p.r * 0.72 * sizeScale, 0, 0, Math.PI * 2); ctx.fill();
+          } else if (p.kind === "star") {
+            ctx.fillStyle = `rgba(218, 182, 110, ${0.85 * twinkle})`;
+            const s = p.r * 1.5 * sizeScale;
+            ctx.beginPath();
+            ctx.moveTo(0, -s); ctx.lineTo(s * 0.25, -s * 0.25);
+            ctx.lineTo(s, 0); ctx.lineTo(s * 0.25, s * 0.25);
+            ctx.lineTo(0, s); ctx.lineTo(-s * 0.25, s * 0.25);
+            ctx.lineTo(-s, 0); ctx.lineTo(-s * 0.25, -s * 0.25);
+            ctx.closePath(); ctx.fill();
           } else {
-            ctx.fillStyle = "rgba(253, 224, 71, 0.7)";
-            ctx.beginPath(); ctx.arc(0, 0, p.r * 0.55, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = `rgba(232, 198, 134, ${0.55 * twinkle})`;
+            ctx.beginPath(); ctx.arc(0, 0, p.r * sizeScale, 0, Math.PI * 2); ctx.fill();
           }
           ctx.restore();
         }
@@ -1227,13 +2147,13 @@
     function burstConfetti() {
       const c = document.getElementById("fxConfetti");
       c.width = window.innerWidth; c.height = window.innerHeight;
-      const cols = ["#fde047", "#f59e0b", "#fda4af", "#ffffff", "#ef4444"];
-      for (let i = 0; i < 105; i++) {
+      const cols = ["#fffdf8", "#f4dfb4", "#fde047", "#f7b9c4", "#e8c783"];
+      for (let i = 0; i < 64; i++) {
         confetti.push({
-          x: c.width / 2 + (Math.random() - 0.5) * 90, y: c.height * 0.38,
-          vx: (Math.random() - 0.5) * 11, vy: (Math.random() - 0.85) * 12,
-          w: Math.random() * 8 + 4, h: Math.random() * 5 + 3,
-          rot: Math.random() * 360, col: cols[i % cols.length]
+          x: c.width / 2 + (Math.random() - 0.5) * 60, y: c.height * 0.42,
+          vx: (Math.random() - 0.5) * 7.5, vy: (Math.random() - 0.85) * 8.5,
+          r: Math.random() * 4.5 + 2.2, life: 1, decay: Math.random() * 0.012 + 0.008,
+          rot: Math.random() * 360, col: cols[i % cols.length], isPetal: i % 3 === 0
         });
       }
       if (!confRunning) {
@@ -1241,12 +2161,22 @@
         const ctx = c.getContext("2d");
         (function anim() {
           ctx.clearRect(0, 0, c.width, c.height);
-          confetti = confetti.filter(p => p.y < c.height + 30);
           for (const p of confetti) {
-            p.vy += 0.28; p.x += p.vx; p.y += p.vy; p.rot += 7;
+            p.vy += 0.14; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.rot += 3;
+            p.life -= p.decay;
+            if (p.life <= 0.02 || p.y > c.height + 24) continue;
             ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
-            ctx.fillStyle = p.col; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.fillStyle = p.col;
+            if (p.isPetal) {
+              ctx.beginPath(); ctx.ellipse(0, 0, p.r * 1.4, p.r * 0.8, 0, 0, Math.PI * 2); ctx.fill();
+            } else {
+              ctx.beginPath(); ctx.arc(0, 0, Math.max(0.2, p.r * 0.7 * p.life), 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.restore();
           }
+          ctx.globalAlpha = 1;
+          confetti = confetti.filter(p => p.life > 0.02 && p.y < c.height + 24);
           if (confetti.length) requestAnimationFrame(anim);
           else { ctx.clearRect(0, 0, c.width, c.height); confRunning = false; }
         })();

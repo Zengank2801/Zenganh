@@ -54,7 +54,7 @@
     </div>
 
     <div class="box">
-      <div class="box-title">1. Chuyển nhanh kịch bản (10 cảnh)</div>
+      <div class="box-title">1. Chuyển nhanh kịch bản (11 cảnh)</div>
       <div id="sceneBtns" class="grid-2"></div>
     </div>
 
@@ -69,22 +69,37 @@
     </div>
 
     <div class="box">
-      <div class="box-title">3. Điều khiển Game & Tiết mục đang mở</div>
+      <div class="box-title">3. Điều khiển Phát biểu, Nâng ly &amp; Minigame</div>
       <div class="grid-3" style="margin-bottom:8px;">
         <button onclick="setSpeaker(0)">👤 Phát biểu 1</button>
         <button onclick="setSpeaker(1)">👤 Phát biểu 2</button>
         <button onclick="setSpeaker(2)">👤 Phát biểu 3</button>
       </div>
+      <div class="grid-3" style="margin-bottom:8px;">
+        <button class="gold" onclick="sendRemote({ cmd: 'toast_countdown', scene_index: 4 })">🥂 Đếm ngược Nâng ly</button>
+        <button class="green" onclick="sendRemote({ cmd: 'toast_clink', scene_index: 4 })">✨ Chạm ly DÔ ngay!</button>
+        <button onclick="sendRemote({ cmd: 'toast_reset', scene_index: 4 })">↺ Reset Nâng ly</button>
+      </div>
       <div class="grid-2" style="margin-bottom:8px;">
+        <button class="gold" onclick="cmd('quiz_random')">🎲 Bốc câu ngẫu nhiên</button>
+        <button onclick="cmd('quiz_show_options')">📋 Mở / Ẩn 4 đáp án</button>
         <button onclick="cmd('toggle_hint')">💡 Bật/Tắt Gợi ý</button>
         <button class="gold" onclick="cmd('reveal_answer')">✅ Hiện Đáp án</button>
-        <button onclick="cmd('prev_item')">⬅ Câu / Bài trước</button>
-        <button onclick="cmd('next_item')">➡ Câu / Bài tiếp</button>
+        <button onclick="cmd('prev_item')">⬅ Câu trước</button>
+        <button onclick="cmd('next_item')">➡ Câu tiếp</button>
       </div>
       <div class="grid-2">
         <button class="danger" onclick="cmd('toggle_music')">⏯ Phát / Dừng Nhạc!</button>
         <button class="green" onclick="cmd('play_video')">🎬 Phát / Dừng Video</button>
       </div>
+    </div>
+
+    <div class="box" id="mcQuizBox" style="display:none; border-color: rgba(52,211,153,0.45); background: rgba(6,78,59,0.28);">
+      <div class="box-title" style="color:#6ee7b7;">Đáp án cho MC (Khán giả không thấy)</div>
+      <div id="mcQuizTitle" style="font-size:12px; color:#fde68a; margin-bottom:4px;"></div>
+      <div id="mcQuizQuestion" style="font-size:14px; font-weight:700; color:#fff; margin-bottom:6px;"></div>
+      <div id="mcQuizAnswer" style="font-size:14px; font-weight:800; color:#6ee7b7; margin-bottom:4px;"></div>
+      <div id="mcQuizExplain" style="font-size:12px; color:#d1fae5;"></div>
     </div>
 
     <div class="box">
@@ -111,12 +126,13 @@
       "2. Banner MC Mở màn",
       "3. Video Tri ân",
       "4. Phát biểu (3 người)",
-      "5. Trò 1: Đoán chữ",
-      "6. Bốc thưởng Lần 1",
-      "7. Trò 2: Đoán bài hát",
-      "8. Bốc thưởng Lần 2",
-      "9. Trò 3: Hát chuyền nhạc",
-      "10. Bốc thưởng Lần 3"
+      "5. Nâng ly Khai tiệc",
+      "6. Trò 1: Đoán chữ",
+      "7. Bốc thưởng Lần 1",
+      "8. Trò 2: Đấu trường Xuân 2027",
+      "9. Bốc thưởng Lần 2",
+      "10. Trò 3: Hát chuyền nhạc",
+      "11. Bốc thưởng Lần 3"
     ];
 
     const sceneBtns = document.getElementById("sceneBtns");
@@ -150,6 +166,9 @@
       sendRemote({ cmd: "update_qr", public_url: document.getElementById("pubUrl").value.trim() });
     }
 
+    let REMOTE_CFG = null;
+    fetch("/api/config").then(r => r.json()).then(c => { REMOTE_CFG = c; refresh(); }).catch(() => {});
+
     async function refresh() {
       try {
         const res = await fetch("/api/state");
@@ -161,6 +180,21 @@
           document.getElementById("sc_" + idx).classList.toggle("active", idx === s.scene_index);
         });
         document.getElementById("botBtn").textContent = s.bots_active ? "⏹ Dừng Bot (70)" : "⚡ Giả lập 70 người";
+
+        const mcBox = document.getElementById("mcQuizBox");
+        const qs = (REMOTE_CFG && REMOTE_CFG.quizGame && REMOTE_CFG.quizGame.questions) || [];
+        if (s.scene_index === 7 && qs.length) {
+          const idx = ((s.quiz_index || 0) % qs.length + qs.length) % qs.length;
+          const q = qs[idx];
+          const letters = ["A", "B", "C", "D"];
+          mcBox.style.display = "block";
+          document.getElementById("mcQuizTitle").textContent = `Câu ${idx + 1}/${qs.length} · ${q.badge || ""}`;
+          document.getElementById("mcQuizQuestion").textContent = `${q.emoji ? q.emoji + " — " : ""}${q.question}`;
+          document.getElementById("mcQuizAnswer").textContent = `Đáp án đúng: ${letters[q.correctIndex]}. ${(q.options || [])[q.correctIndex] || ""}`;
+          document.getElementById("mcQuizExplain").textContent = q.explain || "";
+        } else {
+          mcBox.style.display = "none";
+        }
       } catch (_) {}
     }
     refresh();

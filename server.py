@@ -96,6 +96,10 @@ class GameState:
         self.song_index = 0
         self.song_revealed = False
         self.song_hint_shown = False
+        self.quiz_index = 0
+        self.quiz_options_shown = False
+        self.quiz_revealed = False
+        self.quiz_hint_shown = False
         self.bots_active = False
         self.command_seq = 0
         self.last_command = None
@@ -138,6 +142,10 @@ class GameState:
             "song_index": self.song_index,
             "song_revealed": self.song_revealed,
             "song_hint_shown": self.song_hint_shown,
+            "quiz_index": self.quiz_index,
+            "quiz_options_shown": self.quiz_options_shown,
+            "quiz_revealed": self.quiz_revealed,
+            "quiz_hint_shown": self.quiz_hint_shown,
             "bots_active": self.bots_active,
             "command_seq": self.command_seq,
             "last_command": self.last_command,
@@ -396,6 +404,17 @@ class RemoteCommandHandler(tornado.web.RequestHandler):
             STATE.song_revealed = bool(data["song_revealed"])
         if "song_hint_shown" in data:
             STATE.song_hint_shown = bool(data["song_hint_shown"])
+        if "quiz_index" in data:
+            STATE.quiz_index = int(data["quiz_index"])
+            STATE.quiz_options_shown = bool(data.get("quiz_options_shown", False))
+            STATE.quiz_revealed = bool(data.get("quiz_revealed", False))
+            STATE.quiz_hint_shown = bool(data.get("quiz_hint_shown", False))
+        if "quiz_options_shown" in data:
+            STATE.quiz_options_shown = bool(data["quiz_options_shown"])
+        if "quiz_revealed" in data:
+            STATE.quiz_revealed = bool(data["quiz_revealed"])
+        if "quiz_hint_shown" in data:
+            STATE.quiz_hint_shown = bool(data["quiz_hint_shown"])
         if "public_url" in data:
             STATE.public_url = str(data["public_url"]).strip()
         if cmd:

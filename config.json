@@ -4,9 +4,9 @@
   "company": "Fukang Technology · Foxconn Bắc Ninh",
   "eventDate": "Bắc Ninh, ngày 03 tháng 01 năm 2027",
   "race": {
-    "videoFile": "/media/opening_goat.mp4",
-    "tapLockTimeSec": 75,
-    "freezeBannerTimeSec": 88.6,
+    "videoFile": "/media/yep.mp4",
+    "tapLockTimeSec": 71.5,
+    "freezeBannerTimeSec": 77.5,
     "topCount": 5,
     "maxTapsPerSec": 20
   },
@@ -35,6 +35,14 @@
       "topic": "Cảm xúc cuối năm & Chúc mừng năm mới"
     }
   ],
+  "toast": {
+    "badge": "NGHI THỨC KHAI TIỆC · YEAR END PARTY 2027",
+    "title": "NÂNG LY CHÚC MỪNG",
+    "zhTitle": "举杯同庆 · 新年快乐",
+    "cheerText": "1 · 2 · 3 · DÔ!!",
+    "slogan": "Cùng nâng ly tri ân hành trình 2026 — Chúc 2027 An Khang, Thịnh Vượng & Sum Vầy",
+    "zhSlogan": "祝大家 2027 新年快乐 · 身体健康 · 事业腾飞"
+  },
   "wordGame": [
     {
       "category": "Chủ đề: Công việc & Đội nhóm",
@@ -52,26 +60,350 @@
       "answer": "BỨT PHÁ"
     }
   ],
-  "guessSongGame": [
-    {
-      "title": "TẾT ĐONG ĐẦY",
-      "artist": "KHOA x Kay Trần x Nguyễn Khoa",
-      "hint": "Bài hát Tết cực sôi động: 'Tết năm nay ấm no hơn nhiều...'",
-      "audioFile": ""
-    },
-    {
-      "title": "MỘT NĂM MỚI BÌNH AN",
-      "artist": "Sơn Tùng M-TP",
-      "hint": "Giai điệu nhẹ nhàng quen thuộc mỗi dịp xuân về",
-      "audioFile": ""
-    },
-    {
-      "title": "CHUYỆN CŨ BỎ QUA",
-      "artist": "Bích Phương",
-      "hint": "Câu hát viral dịp tất niên: 'Chuyện cũ mình bỏ qua hết đi!'",
-      "audioFile": ""
-    }
-  ],
+  "quizGame": {
+    "title": "ĐẤU TRƯỜNG XUÂN 2027",
+    "zhTitle": "2027 新春大挑战",
+    "subtitle": "ĐOÁN MÒ BÍ ẨN · MỞ 4 ĐÁP ÁN · RINH LÌ XÌ NGAY",
+    "marqueeTexts": [
+      "🎊 CHÚC MỪNG NĂM MỚI 2027 · 新年快乐！ĐOÁN ĐÚNG NHẬN LÌ XÌ NGAY! · 猜对赢红包！",
+      "🔥 CHẾ ĐỘ ĐOÁN MÒ: AI ĐOÁN TRÚNG KHI CHƯA MỞ 4 ĐÁP ÁN SẼ QUÁ ĐỈNH! · 盲猜模式开启！",
+      "🐐 XUÂN ĐINH MÙI 2027 · FATP-PE-EMD ĐOÀN KẾT – BỨT PHÁ · 团结奋进，羊年大吉！",
+      "🙋 GIƠ TAY THẬT NHANH — CHỈ CẦN HÔ TO A, B, C HOẶC D! · 举手抢答只需大声喊 A / B / C / D！",
+      "🧧 CHÚC ĐẠI GIA ĐÌNH FUKANG NĂM 2027 LƯƠNG THƯỞNG BỨT PHÁ, VẠN SỰ NHƯ Ý! · 祝大家2027升职加薪，万事如意！"
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "type": "emoji",
+        "badge": "NHÌN EMOJI ĐOÁN PHIM · 看表情猜影视",
+        "emoji": "👦  👓  ⚽  🔎",
+        "question": "Đây là bộ phim / nhân vật nổi tiếng nào?",
+        "zhQuestion": "这是哪部著名影视/动漫作品？",
+        "hint": "Cậu học sinh tiểu học phá án siêu đỉnh, có đôi giày sút bóng cực mạnh!",
+        "options": [
+          "Harry Potter (哈利·波特)",
+          "Thám Tử Lừng Danh Conan (名侦探柯南)",
+          "Nobita trong Doraemon (野比大雄)",
+          "Sherlock Holmes (夏洛克·福尔摩斯)"
+        ],
+        "correctIndex": 1,
+        "explain": "Chỉ có Conan mới vừa là cậu bé đeo kính, vừa cầm kính lúp phá án, lại sút bóng hạ tội phạm! (只有柯南同时拥有眼镜、放大镜和足球绝技！)"
+      },
+      {
+        "id": 2,
+        "type": "emoji",
+        "badge": "NHÌN EMOJI ĐOÁN PHIM · 看表情猜动漫",
+        "emoji": "🐱  🔔  🚪  🥞",
+        "question": "Đây là nhân vật hoạt hình tuổi thơ nào?",
+        "zhQuestion": "这是哪个童年经典卡通角色？",
+        "hint": "Chú mèo máy đến từ tương lai, rất sợ chuột và mê bánh rán!",
+        "options": [
+          "Mèo Thần Tài (招财猫)",
+          "Tom & Jerry (猫和老鼠)",
+          "Doraemon (哆啦A梦)",
+          "Mèo Hello Kitty (凯蒂猫)"
+        ],
+        "correctIndex": 2,
+        "explain": "Có chuông vàng 🔔 nhưng phải kèm Cánh cửa thần kỳ 🚪 và Bánh rán 🥞 mới là Doraemon! (有任意门和铜锣烧才是哆啦A梦！)"
+      },
+      {
+        "id": 3,
+        "type": "emoji",
+        "badge": "NHÌN EMOJI ĐOÁN MÓN ĂN · 看表情猜美食",
+        "emoji": "🍲  🥩  🥬  🔥",
+        "question": "Món ăn khoái khẩu mỗi dịp tụ họp cuối năm này là gì?",
+        "zhQuestion": "年底聚餐最受欢迎的这道美食是什么？",
+        "hint": "Ngồi quây quần quanh nồi nước dùng sôi sùng sục, vừa nhúng thịt vừa ăn rau!",
+        "options": [
+          "Canh chua cá (酸汤鱼)",
+          "Lẩu (火锅)",
+          "Súp cua nóng (热蟹肉羹)",
+          "Bún bò cay (辣牛肉粉)"
+        ],
+        "correctIndex": 1,
+        "explain": "Nồi sôi bùng lửa 🔥 cùng thịt và rau nhúng tại bàn chính là Lẩu! (热气腾腾涮肉涮菜就是火锅！)"
+      },
+      {
+        "id": 4,
+        "type": "emoji",
+        "badge": "NHÌN EMOJI ĐOÁN CÔNG SỞ · 看表情猜职场日常",
+        "emoji": "⏰  🌙  💻  ☕",
+        "question": "Tình huống quen thuộc nào của dân công sở / nhà máy đây?",
+        "zhQuestion": "这是职场人最熟悉的哪种场景？",
+        "hint": "Trời đã tối có mặt trăng 🌙 mà vẫn ngồi ôm máy tính uống cà phê cho tỉnh!",
+        "options": [
+          "Uống cà phê sáng (喝早咖啡)",
+          "Chơi game thâu đêm (熬夜打游戏)",
+          "Tăng ca buổi tối (晚上加班)",
+          "Xem bóng đá đêm khuya (熬夜看球赛)"
+        ],
+        "correctIndex": 2,
+        "explain": "Đồng hồ muộn + trăng lên + máy tính + cà phê chống buồn ngủ = Tăng ca! (天黑了还在电脑前喝咖啡，妥妥的加班！)"
+      },
+      {
+        "id": 5,
+        "type": "emoji",
+        "badge": "NHÌN EMOJI ĐOÁN TRUYỆN · 看表情猜经典故事",
+        "emoji": "🐢  🐇  🏁  🏆",
+        "question": "Câu chuyện ngụ ngôn nổi tiếng nào được gợi ý qua 4 hình này?",
+        "zhQuestion": "这组表情对应哪则经典寓言故事？",
+        "hint": "Một bạn chạy nhanh nhưng ngủ quên, bạn chậm chạp kiên trì lại về đích trước!",
+        "options": [
+          "Vườn Bách Thú (动物园)",
+          "Rùa và Thỏ chạy đua (龟兔赛跑)",
+          "Thế Vận Hội Mùa Hè (夏季奥运会)",
+          "Đua Xe Công Thức 1 (F1赛车)"
+        ],
+        "correctIndex": 1,
+        "explain": "Rùa 🐢 + Thỏ 🐇 + Cờ vạch đích 🏁 + Cúp vô địch 🏆 = Rùa và Thỏ chạy đua! (龟兔赛跑！)"
+      },
+      {
+        "id": 6,
+        "type": "audio",
+        "badge": "NGHE NHẠC ĐOÁN BÀI · 听歌猜名",
+        "question": "Nghe giai điệu và đoán tên bài hát Tết nổi tiếng này!",
+        "zhQuestion": "听旋律，猜这首经典贺岁金曲！",
+        "hint": "Ca khúc chúc phát tài kinh điển của Lưu Đức Hoa mỗi dịp Tết!",
+        "audioFile": "",
+        "options": [
+          "Cung Hỉ Phát Tài — Lưu Đức Hoa (恭喜发财 - 刘德华)",
+          "Ánh Trăng Nói Hộ Lòng Tôi (月亮代表我的心)",
+          "Chúc Mừng Sinh Nhật (生日快乐)",
+          "Tạm Biệt (再见)"
+        ],
+        "correctIndex": 0,
+        "explain": "Giai điệu rộn ràng kinh điển mỗi dịp Xuân về: Cung Hỉ Phát Tài (恭喜发财)!"
+      },
+      {
+        "id": 7,
+        "type": "audio",
+        "badge": "NGHE NHẠC ĐOÁN BÀI · 听歌猜名",
+        "question": "Bản hit Việt Nam từng gây bão Douyin Trung Quốc & TikTok là bài nào?",
+        "zhQuestion": "这首曾爆火中越全网的越南神曲叫什么？",
+        "hint": "Câu hát viral: 'Tình tình tình tang tang tính...'",
+        "audioFile": "",
+        "options": [
+          "Nơi Này Có Anh (这里有你)",
+          "See Tình — Hoàng Thùy Linh (叮叮当当舞)",
+          "Sóng Gió (风浪)",
+          "Cắt Đôi Nỗi Sầu (斩断忧愁)"
+        ],
+        "correctIndex": 1,
+        "explain": "Siêu hit See Tình (叮叮当当舞) nổi tiếng khắp Việt Nam và Trung Quốc!"
+      },
+      {
+        "id": 8,
+        "type": "audio",
+        "badge": "NGHE NHẠC ĐOÁN BÀI · 听歌猜名",
+        "question": "Bài hát chúc mừng năm mới kinh điển toàn cầu mỗi dịp giao thừa?",
+        "zhQuestion": "全球跨年必听的经典英文新年金曲是？",
+        "hint": "Nhóm nhạc huyền thoại ABBA trình bày!",
+        "audioFile": "",
+        "options": [
+          "Yesterday Once More",
+          "My Heart Will Go On",
+          "Happy New Year — ABBA",
+          "Jingle Bells"
+        ],
+        "correctIndex": 2,
+        "explain": "Happy New Year (ABBA) — giai điệu bất hủ mỗi dịp đón năm mới!"
+      },
+      {
+        "id": 9,
+        "type": "audio",
+        "badge": "NGHE NHẠC ĐOÁN PHIM · 听旋律猜神剧",
+        "question": "Giai điệu mở đầu huyền thoại này thuộc bộ phim tuổi thơ nào?",
+        "zhQuestion": "这段经典片头曲出自哪部童年神剧？",
+        "hint": "Phim về hành trình 4 thầy trò đi thỉnh kinh!",
+        "audioFile": "",
+        "options": [
+          "Hoàn Châu Cách Cách (还珠格格)",
+          "Tây Du Ký 1986 (86版西游记)",
+          "Thần Điêu Đại Hiệp (神雕侠侣)",
+          "Thiên Long Bát Bộ (天龙八部)"
+        ],
+        "correctIndex": 1,
+        "explain": "Bản nhạc Vân Cung Tấn Âm (云宫迅音) huyền thoại của Tây Du Ký 1986!"
+      },
+      {
+        "id": 10,
+        "type": "audio",
+        "badge": "NGHE NHẠC ĐOÁN BÀI · 听歌猜名",
+        "question": "Bản hit sôi động toàn châu Á của Rosé & Bruno Mars là bài nào?",
+        "zhQuestion": "Rosé与火星哥合唱的爆火神曲是哪一首？",
+        "hint": "Tên bài hát viết tắt 3 chữ cái, điệp khúc lặp đi lặp lại cực bắt tai!",
+        "audioFile": "",
+        "options": [
+          "APT.",
+          "Gangnam Style",
+          "Despacito",
+          "Baby Shark"
+        ],
+        "correctIndex": 0,
+        "explain": "APT. — Rosé & Bruno Mars khuấy đảo mọi bảng xếp hạng!"
+      },
+      {
+        "id": 11,
+        "type": "logic",
+        "badge": "ĐỐ MẸO TƯ DUY · 脑筋急转弯",
+        "question": "Trên bàn có 3 quả táo, bạn lấy đi 2 quả. Hỏi bạn có mấy quả táo?",
+        "zhQuestion": "桌上有3个苹果，你拿走2个，你现在有几个苹果？",
+        "hint": "Đọc kỹ câu hỏi: hỏi BẠN có mấy quả chứ không hỏi trên bàn còn mấy quả nhé!",
+        "options": [
+          "1 quả (1个)",
+          "2 quả (2个)",
+          "3 quả (3个)",
+          "0 quả (0个)"
+        ],
+        "correctIndex": 1,
+        "explain": "Bạn lấy đi 2 quả thì trong tay BẠN đang có 2 quả táo! (你拿走了2个，所以你手里有2个！)"
+      },
+      {
+        "id": 12,
+        "type": "logic",
+        "badge": "ĐỐ MẸO TƯ DUY · 脑筋急转弯",
+        "question": "Trong cuộc đua chạy, bạn vừa vượt qua người đứng thứ 2. Vậy bạn đang đứng thứ mấy?",
+        "zhQuestion": "跑步比赛中，你超过了第2名，你现在是第几名？",
+        "hint": "Bạn thế chỗ của người bạn vừa vượt qua đấy!",
+        "options": [
+          "Thứ 1 (第1名)",
+          "Thứ 2 (第2名)",
+          "Thứ 3 (第3名)",
+          "Thứ 4 (第4名)"
+        ],
+        "correctIndex": 1,
+        "explain": "Vượt qua người thứ 2 thì bạn thế vào vị trí thứ 2 (chưa vượt người thứ 1 đâu nha)! (超过第2名，你就是第2名！)"
+      },
+      {
+        "id": 13,
+        "type": "logic",
+        "badge": "ĐỐ MẸO TƯ DUY · 脑筋急转弯",
+        "question": "Trong một năm dương lịch, tháng nào có 28 ngày?",
+        "zhQuestion": "在一年中，哪个月有28天？",
+        "hint": "Cẩn thận bị lừa nhé — tháng có 30 hay 31 ngày thì có chứa ngày 28 không?",
+        "options": [
+          "Chỉ tháng 2 (只有2月)",
+          "Tháng 1 (1月)",
+          "Tháng 12 (12月)",
+          "Cả 12 tháng đều có (12个月都有)"
+        ],
+        "correctIndex": 3,
+        "explain": "Tháng nào chẳng có ít nhất 28 ngày, nên cả 12 tháng đều có! (每个月至少都有28天，12个月都有！)"
+      },
+      {
+        "id": 14,
+        "type": "logic",
+        "badge": "ĐỐ MẸO TƯ DUY · 脑筋急转弯",
+        "question": "Trời càng mưa to thì thứ gì càng đi lên?",
+        "zhQuestion": "雨下得越大，什么东西越往上升？",
+        "hint": "Món đồ ai cũng giơ lên đầu khi ra đường gặp mưa!",
+        "options": [
+          "Nhiệt độ (温度)",
+          "Mặt trời (太阳)",
+          "Chiếc ô / Dù (雨伞)",
+          "Mặt đất (地面)"
+        ],
+        "correctIndex": 2,
+        "explain": "Trời mưa là mọi người bung ô giơ lên cao! (下雨大家都会把雨伞撑起来！)"
+      },
+      {
+        "id": 15,
+        "type": "logic",
+        "badge": "ĐỐ MẸO TƯ DUY · 脑筋急转弯",
+        "question": "Thứ gì thuộc về bạn, nhưng người khác lại gọi nó nhiều hơn chính bạn?",
+        "zhQuestion": "什么东西属于你，但别人叫它的次数比你自己还多？",
+        "hint": "Mỗi lần đồng nghiệp hay sếp tìm bạn đều phải gọi thứ này!",
+        "options": [
+          "Điện thoại (手机)",
+          "Tên của bạn (你的名字)",
+          "Tiền lương (工资)",
+          "Đồng hồ (手表)"
+        ],
+        "correctIndex": 1,
+        "explain": "Đó là Tên của bạn — bình thường người khác gọi tên bạn suốt, ít khi mình tự gọi tên mình! (你的名字，别人天天叫，你很少自己叫！)"
+      },
+      {
+        "id": 16,
+        "type": "fest",
+        "badge": "TẾT 2027 & FUKANG · 2027春节与公司",
+        "question": "Năm 2027 âm lịch là năm con giáp nào?",
+        "zhQuestion": "2027年农历是什么生肖年？",
+        "hint": "Nhớ lại nhân vật chính trong màn đua ở đầu chương trình nhé!",
+        "options": [
+          "Ngựa (马年)",
+          "Dê (羊年)",
+          "Khỉ (猴年)",
+          "Rồng (龙年)"
+        ],
+        "correctIndex": 1,
+        "explain": "2027 là năm Đinh Mùi — Năm Con Dê (羊年), biểu tượng của sự ôn hòa và bứt phá!"
+      },
+      {
+        "id": 17,
+        "type": "fest",
+        "badge": "TẾT 2027 & VĂN HÓA · 中越春节文化",
+        "question": "Con số nào trong văn hóa Việt – Trung tượng trưng cho “Phát tài – Phát lộc”?",
+        "zhQuestion": "在中越文化中，哪个数字象征“发财”？",
+        "hint": "Phát âm gần với chữ 'Phát' (发)!",
+        "options": [
+          "Số 4 (数字 4)",
+          "Số 5 (数字 5)",
+          "Số 7 (数字 7)",
+          "Số 8 (数字 8)"
+        ],
+        "correctIndex": 3,
+        "explain": "Số 8 (Bát / 八) đọc gần âm 'Phát' (发), tượng trưng cho Phát tài, Phát lộc!"
+      },
+      {
+        "id": 18,
+        "type": "fest",
+        "badge": "TẾT 2027 & VĂN HÓA · 中越春节文化",
+        "question": "Cây Quất / Kim Quất bày ngày Tết mang ý nghĩa tốt lành nào?",
+        "zhQuestion": "春节摆金橘树象征什么好兆头？",
+        "hint": "Chữ 'Quất/Cát' (橘/吉) gắn liền với may mắn và lợi lộc!",
+        "options": [
+          "Học giỏi (学业有成)",
+          "Đại cát đại lợi (大吉大利)",
+          "Đi du lịch (出门旅游)",
+          "Ngủ ngon (睡个好觉)"
+        ],
+        "correctIndex": 1,
+        "explain": "Quả quất vàng rực đồng âm chữ Cát (吉) — chúc cả năm Đại Cát Đại Lợi (大吉大利)!"
+      },
+      {
+        "id": 19,
+        "type": "fest",
+        "badge": "TẾT 2027 & VĂN HÓA · 中越春节文化",
+        "question": "Màu sắc may mắn chủ đạo của bao Lì xì / Hồng bao là màu gì?",
+        "zhQuestion": "红包象征好运的主色调是什么颜色？",
+        "hint": "Tên tiếng Trung gọi là 'Hồng Bao' (红包) đấy!",
+        "options": [
+          "Xanh dương (蓝色)",
+          "Đen (黑色)",
+          "Đỏ (红色)",
+          "Xám (灰色)"
+        ],
+        "correctIndex": 2,
+        "explain": "Màu Đỏ (红色) tượng trưng cho may mắn, hưng thịnh và niềm vui đầu năm!"
+      },
+      {
+        "id": 20,
+        "type": "fest",
+        "badge": "TẾT 2027 & FUKANG · 2027春节与公司",
+        "question": "Tiệc tất niên YEP 2027 hôm nay là ngày hội của bộ phận nào tại Fukang?",
+        "zhQuestion": "今天福康YEP 2027年会是哪个部门的盛会？",
+        "hint": "Nhìn lên dòng chữ trên đầu sân khấu hoặc thiệp mời nhé!",
+        "options": [
+          "Bộ phận Bảo vệ (保安部)",
+          "FATP-PE-EMD",
+          "Nhà ăn (餐厅)",
+          "Đội xe (车队)"
+        ],
+        "correctIndex": 1,
+        "explain": "Chúc đại gia đình FATP-PE-EMD năm 2027 bứt phá rực rỡ và nhận thật nhiều lì xì! (祝FATP-PE-EMD 2027年大吉大利！)"
+      }
+    ]
+  },
   "passMicGame": {
     "title": "HÁT CHUYỀN NHẠC · SÔI ĐỘNG SÂN KHẤU",
     "rule": "Nhạc chạy thì chuyền mic/gấu bông — Nhạc DỪNG ĐỘT NGỘT ở ai, người đó hát tiếp hoặc nhận thử thách!",
