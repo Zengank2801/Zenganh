@@ -320,7 +320,7 @@
       { type: "Đoán phim hoạt hình", vn: "Đây là <em>bộ phim hoạt hình</em> nào?", cn: "这是哪一部经典动画电影？", hint: "", waitText: "N...............", answer: "Na Tra: Ma Đồng Giáng Thế", sub: "哪吒之魔童降世 · Né Zhā zhī Mó Tóng Jiàng Shì" },
       { type: "Đố vui công sở · 趣味猜词", vn: "Đồng nghiệp đi làm <em>lúc nào cũng tươi cười</em> là bị gì?", cn: "同事上班时总是笑嘻嘻的，这是怎么了？（猜一个越语词）", hint: "", waitText: "H............", answer: "Hoạt bát", sub: "活泼开朗 · Huó pō kāi lǎng" },
       { type: "Đố mẹo vui", vn: "<em>Bố của Nam</em> có 5 người con: Na, Nê, Ni, No — Người con thứ 5 tên gì?", cn: "Nam（阿南）的爸爸有5个孩子：Na、Nê、Ni、No……请问第5个孩子叫什么名字？", hint: "", waitText: "N....", answer: "Nam", sub: "Bố của Nam mà! — 题目里已经写了“Nam的爸爸”哦！" },
-      { type: "Xem MV / vũ đạo Trung Quốc", vn: "Nhìn điệu nhảy trong 5 giây clip, đoán <em>điệu nhảy gây sốt</em> mạng xã hội Trung – Việt!", cn: "看5秒舞蹈片段，猜猜这首爆红全网的洗脑神曲！", hint: "", answer: "Khoa Mục Tam", sub: "科目三 · hoặc Tiểu Bình Quả 小苹果" },
+      { type: "Nhìn vũ đạo đoán bài hát · 看舞蹈猜歌名", muteVideo: true, vn: "Hãy xem điệu nhảy sau và đoán xem đây là vũ đạo của <em>bài hát nào</em>?", cn: "请看这段舞蹈动作，猜猜这是哪一首歌的经典舞蹈？", hint: "", answer: "See Tình", sub: "Hoàng Thùy Linh · 叮叮当当舞（《See Tình》）" },
       { type: "Tình huống công sở #3", vn: "Cuối năm Sếp vỗ vai hỏi: <em>“Dạo này làm có mệt không em?”</em> — Câu trả lời điểm 10 là gì?", cn: "年底老板拍拍你的肩膀问：“最近在FATP-PE-EMD工作累不累？”——满分回答是什么？",
         options: [
           { k: "A", vn: "“Mệt muốn xỉu luôn sếp ơi!”", cn: "“累死我了老板！”" },
@@ -393,6 +393,7 @@
       else if (m.kind === "video") {
         el = document.createElement("video");
         el.src = m.url; el.controls = true; el.playsInline = true; el.loop = true; el.autoplay = true;
+        if (q.muteVideo) el.muted = true;
         el.play().catch(() => { el.muted = true; el.play().catch(() => {}); });
       }
       else {
