@@ -563,27 +563,37 @@
           bgm.src = vSrc; bgm.setAttribute("data-src", vSrc);
         }
         if (started) bgm.play().catch(() => {});
-      } else if (msg.type === "race_next_stage") {
+      } else if (msg.type === "race_next_stage" || msg.type === "quiz_next_stage") {
         raceSubStep = 0; goStage((currentStage + 1) % STAGES.length);
-      } else if (msg.type === "race_prev_stage") {
+      } else if (msg.type === "race_prev_stage" || msg.type === "quiz_prev_stage") {
         raceSubStep = 0; goStage((currentStage - 1 + STAGES.length) % STAGES.length);
       }
     });
 
     function nextStage() {
       if (!started) { started = true; $("startGate").style.display = "none"; }
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
       const s = STAGES[currentStage];
       if (s && s.url && s.url.includes("/race") && raceSubStep === 1) {
         $("subFrame").contentWindow.postMessage({ type: "open_honors" }, "*");
+        return;
+      }
+      if (s && s.url && s.url.includes("/quiz")) {
+        $("subFrame").contentWindow.postMessage({ type: "quiz_next" }, "*");
         return;
       }
       goStage((currentStage + 1) % STAGES.length);
     }
     function prevStage() {
       if (!started) { started = true; $("startGate").style.display = "none"; }
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
       const s = STAGES[currentStage];
       if (s && s.url && s.url.includes("/race") && raceSubStep === 2) {
         $("subFrame").contentWindow.postMessage({ type: "close_honors" }, "*");
+        return;
+      }
+      if (s && s.url && s.url.includes("/quiz")) {
+        $("subFrame").contentWindow.postMessage({ type: "quiz_prev" }, "*");
         return;
       }
       goStage((currentStage - 1 + STAGES.length) % STAGES.length);
@@ -701,6 +711,8 @@
         e.preventDefault(); toggleGame2Music();
       } else if ((kind === "banner" || kind === "rules") && (e.key in HOTKEY_AUDIO || e.key === "0")) {
         e.preventDefault(); playHotkeyTrack(e.key);
+      } else if (STAGES[currentStage].url === "/quiz" && e.code === "Space") {
+        e.preventDefault(); $("subFrame").contentWindow.postMessage({ type: "quiz_toggle_answer" }, "*");
       } else if (bgm.src && (e.code === "Space" || e.key.toLowerCase() === "p")) {
         e.preventDefault(); toggleBgm();
       }

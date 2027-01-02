@@ -444,13 +444,31 @@
     }
 
     function go(i) { idx = (i + QUESTIONS.length) % QUESTIONS.length; render(); }
-    function nextQ() { go(idx + 1); }
-    function prevQ() { go(idx - 1); }
+    function nextQ() {
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      if (idx < QUESTIONS.length - 1) go(idx + 1);
+      else if (window.parent && window.parent !== window) window.parent.postMessage({ type: "quiz_next_stage" }, "*");
+      else go(0);
+    }
+    function prevQ() {
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      if (idx > 0) go(idx - 1);
+      else if (window.parent && window.parent !== window) window.parent.postMessage({ type: "quiz_prev_stage" }, "*");
+      else go(QUESTIONS.length - 1);
+    }
     function toggleAnswer() { $("answerSlot").classList.toggle("revealed"); }
 
+    window.addEventListener("message", (ev) => {
+      const msg = ev && ev.data;
+      if (!msg || !msg.type) return;
+      if (msg.type === "quiz_next") nextQ();
+      else if (msg.type === "quiz_prev") prevQ();
+      else if (msg.type === "quiz_toggle_answer") toggleAnswer();
+    });
+
     window.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") nextQ();
-      else if (e.key === "ArrowLeft") prevQ();
+      if (e.key === "ArrowRight" || e.key === ">" || e.key === "PageDown") { e.preventDefault(); nextQ(); }
+      else if (e.key === "ArrowLeft" || e.key === "<" || e.key === "PageUp") { e.preventDefault(); prevQ(); }
       else if (e.code === "Space") { e.preventDefault(); toggleAnswer(); }
       else if (e.key === "Escape") $("answerSlot").classList.remove("revealed");
     });
