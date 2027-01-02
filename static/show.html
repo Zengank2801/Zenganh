@@ -6,6 +6,11 @@
   <title>CHƯƠNG TRÌNH TIỆC TẤT NIÊN 2027 | FUKANG TECHNOLOGY - FATP-PE-EMD</title>
   <style>
     @font-face {
+      font-family: "Playfair Display";
+      src: url("/assets/fonts/PlayfairDisplay.ttf") format("truetype");
+      font-weight: 700; font-style: normal;
+    }
+    @font-face {
       font-family: "Be Vietnam Pro";
       src: url("/assets/fonts/BeVietnamPro-Regular.ttf") format("truetype");
       font-weight: 400; font-style: normal;
@@ -56,68 +61,116 @@
     .video-empty h2 { font-size: 28px; color: #f5cd6b; margin-bottom: 12px; }
     .video-empty p { font-size: 16px; color: #ffe6b8; margin-bottom: 18px; line-height: 1.5; }
 
-    /* Layer 4: Rules Screens (Blush Pink & White matching Quiz) */
+    /* Layer 4: Rules Screens (Luxury Blush Pink & Gold Gala Stationery) */
     #rulesStage {
       position: fixed; inset: 0; z-index: 4; display: none;
-      background: linear-gradient(135deg, #fffdfd 0%, #fdf0f3 55%, #fae5ea 100%);
+      background:
+        radial-gradient(circle at 12% 15%, rgba(255, 255, 255, 0.94), transparent 48%),
+        radial-gradient(circle at 88% 82%, rgba(244, 198, 210, 0.38), transparent 52%),
+        url("/assets/quiz_bg.jpg") center/cover no-repeat,
+        linear-gradient(135deg, #fffdfd 0%, #fdf0f3 55%, #fae5ea 100%);
       color: #33181e;
-      padding: 4vh 5vw 5vh;
-      align-items: center; justify-content: center;
+      padding: 6.5vh 5vw 4.5vh;
+      align-items: center; justify-content: center; flex-direction: column;
+    }
+    .rules-topbar {
+      position: absolute; top: 2.2vh; left: 5vw; right: 5vw;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(163, 28, 54, 0.16);
+      padding-bottom: 1vh; font-size: 13px; letter-spacing: 0.22em;
+      font-weight: 700; color: #8c5a65;
+    }
+    .rules-topbar-mid {
+      font-family: "Playfair Display", Georgia, serif;
+      color: #9b1c38; font-size: 17px; letter-spacing: 0.08em;
     }
     .rules-wrap {
-      width: 100%; max-width: 1380px; height: 100%;
-      display: flex; gap: 2.4vw; align-items: stretch;
+      width: 100%; max-width: 1360px; max-height: 82vh;
+      display: flex; gap: 2.4vw; align-items: center; justify-content: center;
     }
     .rules-card {
-      flex: 1.25; background: rgba(255, 255, 255, 0.96);
-      border: 1.5px solid rgba(217, 107, 130, 0.38);
-      border-top: 5px solid #a31c36;
-      border-radius: 16px;
-      box-shadow: 0 12px 34px rgba(163, 28, 54, 0.08);
-      padding: 3vh 2.8vw;
-      display: flex; flex-direction: column; justify-content: space-between;
+      flex: 1.3; max-width: 920px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(206, 152, 102, 0.48);
+      border-radius: 24px;
+      box-shadow: 0 20px 54px rgba(155, 28, 56, 0.12), inset 0 0 0 5px rgba(253, 244, 246, 0.9);
+      padding: 3.4vh 3vw 3vh;
+      display: flex; flex-direction: column; justify-content: center;
+      position: relative;
+    }
+    .rules-head {
+      text-align: center; padding-bottom: 2vh; margin-bottom: 2.2vh;
+      border-bottom: 1px solid rgba(206, 152, 102, 0.35);
     }
     .rules-badge {
-      display: inline-block; align-self: flex-start;
-      padding: 5px 16px; border-radius: 999px;
-      background: #fdebf0; border: 1px solid rgba(217, 107, 130, 0.45);
-      color: #a31c36; font-weight: 700; font-size: 14px; letter-spacing: 0.1em;
-      margin-bottom: 1.4vh;
+      display: inline-block;
+      padding: 5px 18px; border-radius: 999px;
+      background: linear-gradient(135deg, #fff4f6, #fde4ea);
+      border: 1px solid rgba(163, 28, 54, 0.32);
+      color: #9b1c38; font-weight: 700; font-size: 13px; letter-spacing: 0.16em;
+      margin-bottom: 1.2vh;
     }
     .rules-title {
-      font-weight: 700; font-size: clamp(24px, 3.6vh, 40px); color: #a31c36; line-height: 1.25;
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700; font-size: clamp(28px, 4.1vh, 46px);
+      color: #8f1630; line-height: 1.18;
     }
     .rules-cn-title {
       font-family: "Microsoft YaHei", sans-serif; font-weight: 600;
-      font-size: clamp(16px, 2.3vh, 25px); color: #8a646d; margin: 0.6vh 0 2vh;
+      font-size: clamp(16px, 2.2vh, 24px); color: #9c6a74; margin-top: 0.7vh;
     }
-    .rules-list { display: flex; flex-direction: column; gap: 1.5vh; flex: 1; justify-content: center; }
+    .rules-list { display: flex; flex-direction: column; gap: 1.5vh; }
     .rule-item {
-      background: #fff9fa; border: 1px solid rgba(217, 107, 130, 0.25);
-      border-radius: 10px; padding: 1.2vh 1.3vw;
+      display: flex; align-items: flex-start; gap: 16px;
+      background: linear-gradient(90deg, rgba(253, 242, 245, 0.85), rgba(255, 255, 255, 0.95));
+      border: 1px solid rgba(206, 152, 102, 0.32);
+      border-radius: 16px; padding: 1.4vh 1.4vw;
+      box-shadow: 0 4px 14px rgba(155, 28, 56, 0.04);
     }
-    .rule-vn { font-size: clamp(15px, 2.1vh, 22px); font-weight: 600; color: #2b1418; line-height: 1.35; }
-    .rule-cn { font-family: "Microsoft YaHei", sans-serif; font-size: clamp(13px, 1.75vh, 18px); color: #a31c36; margin-top: 3px; }
+    .rule-num {
+      flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(145deg, #a31c36, #720d22);
+      border: 1.5px solid #e6c178; color: #fff6dc;
+      font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(163, 28, 54, 0.25);
+      margin-top: 2px;
+    }
+    .rule-body { flex: 1; }
+    .rule-vn { font-size: clamp(15px, 2.15vh, 22px); font-weight: 600; color: #2b1418; line-height: 1.38; }
+    .rule-cn { font-family: "Microsoft YaHei", sans-serif; font-size: clamp(13.5px, 1.8vh, 18px); color: #9b1c38; margin-top: 4px; opacity: 0.9; }
+    .rules-foot {
+      display: flex; align-items: center; justify-content: flex-end; margin-top: 2.2vh;
+    }
     .rules-cta {
-      align-self: flex-end; margin-top: 1.6vh;
-      padding: 12px 28px; border-radius: 999px;
-      background: #a31c36; color: #fff; border: none;
-      font-family: inherit; font-weight: 700; font-size: 17px; cursor: pointer;
-      box-shadow: 0 6px 18px rgba(163, 28, 54, 0.28);
+      padding: 11px 28px; border-radius: 999px;
+      background: linear-gradient(135deg, #a31c36, #781024);
+      color: #fff6e0; border: 1.5px solid #e6c178;
+      font-family: inherit; font-weight: 700; font-size: 16px; cursor: pointer;
+      box-shadow: 0 8px 22px rgba(163, 28, 54, 0.25);
+      transition: transform 0.15s ease;
     }
-    .rules-cta:hover { background: #7e1127; }
+    .rules-cta:hover { transform: scale(1.03); background: linear-gradient(135deg, #b8213e, #8a132a); }
 
     .rules-media {
-      flex: 1; background: rgba(255, 255, 255, 0.96);
-      border: 1.5px solid rgba(217, 107, 130, 0.38);
-      border-radius: 16px; padding: 1.4vh;
+      flex: 0.95; background: rgba(48, 5, 13, 0.94);
+      border: 2px solid rgba(226, 178, 96, 0.72);
+      border-radius: 22px; padding: 14px;
+      box-shadow: 0 20px 50px rgba(80, 10, 24, 0.22);
       display: flex; align-items: center; justify-content: center; flex-direction: column;
-      overflow: hidden; position: relative;
+      overflow: hidden; position: relative; max-height: 76vh;
+    }
+    .rules-media-label {
+      align-self: flex-start; margin-bottom: 10px;
+      padding: 4px 12px; border-radius: 999px;
+      background: rgba(245, 205, 107, 0.16); border: 1px solid rgba(245, 205, 107, 0.5);
+      color: #ffe39a; font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
     }
     .rules-media video {
-      width: 100%; height: 100%; object-fit: contain; border-radius: 10px; background: #fbeff2;
+      width: 100%; max-height: 64vh; object-fit: contain; border-radius: 14px; background: #140205;
     }
-    .rules-media-empty { text-align: center; padding: 20px; color: #7d5961; }
+    .rules-media-empty { text-align: center; padding: 28px 20px; color: #ffe6b8; }
 
     /* Layer 5: Minimal Read-only Counter Pill for Game 2 (Zero buttons) */
     #g2Badge {
@@ -211,22 +264,30 @@
 
   <!-- Layer 4: Rules Stage (Game 1, Game 2 + muted video, Game 3 + muted video) -->
   <div id="rulesStage">
+    <div class="rules-topbar">
+      <span>FUKANG TECHNOLOGY</span>
+      <span class="rules-topbar-mid">TIỆC TẤT NIÊN 2027 · THỂ LỆ TRÒ CHƠI</span>
+      <span>FATP-PE-EMD</span>
+    </div>
     <div class="rules-wrap">
       <div class="rules-card">
-        <div>
+        <div class="rules-head">
           <div id="rBadge" class="rules-badge"></div>
           <div id="rTitle" class="rules-title"></div>
           <div id="rCnTitle" class="rules-cn-title"></div>
-          <div id="rList" class="rules-list"></div>
         </div>
-        <button class="rules-cta" onclick="nextStage()">Bắt đầu chơi ngay ›</button>
+        <div id="rList" class="rules-list"></div>
+        <div class="rules-foot">
+          <button class="rules-cta" onclick="nextStage()">Bắt đầu chơi ngay · 立即开始 ›</button>
+        </div>
       </div>
       <div id="rMediaWrap" class="rules-media" style="display:none;">
+        <div class="rules-media-label">🎬 VIDEO MINH HỌA · 玩法示范</div>
         <video id="rVideo" autoplay muted loop playsinline></video>
         <div id="rMediaEmpty" class="rules-media-empty" style="display:none;">
-          <p style="font-weight:700;color:#a31c36;margin-bottom:8px;">Chưa thấy video mẫu hướng dẫn</p>
+          <p style="font-weight:700;color:#fde68a;margin-bottom:8px;">Chưa thấy video mẫu hướng dẫn</p>
           <p id="rMediaHint" style="font-size:14px;margin-bottom:12px;"></p>
-          <button class="nav-btn" style="background:#a31c36;color:#fff;" onclick="pickCustom('ruleVideo')">+ Chọn video hướng dẫn từ máy</button>
+          <button class="rules-cta" style="font-size:14px;padding:9px 20px;" onclick="pickCustom('ruleVideo')">+ Chọn video hướng dẫn từ máy</button>
         </div>
       </div>
     </div>
@@ -249,10 +310,10 @@
       { name: "1. Banner Tết (Nhạc Tết)", kind: "banner", audioCandidates: ["nhac banner 1.mp4", "nhac banner 1.mp3"], audioLabel: "Nhạc Banner 1" },
       { name: "2. Banner 2 (Nhạc MC)", kind: "banner", audioCandidates: ["nhac mc.mp4", "nhac mc", "nhac mc.mp3", "nhac banner 2.mp4", "nhac banner 2.mp3", "nhac_banner_2.mp4"], audioLabel: "Nhạc MC" },
       { name: "3. Đua Dê Tương Tác QR", kind: "iframe", url: "/race" },
-      { name: "4. Banner Vinh Danh", kind: "banner", audioCandidates: ["nhac vinhdanh.mp4", "nhac vinhdanh.mp3"], audioLabel: "Nhạc Vinh Danh" },
-      { name: "5. Banner Chuyển Tiếp (Nhạc MC)", kind: "banner", audioCandidates: ["nhac mc.mp4", "nhac mc", "nhac mc.mp3", "nhac chuyen.mp3", "nhac chuyen.mp4"], audioLabel: "Nhạc MC" },
-      { name: "6. Video Tri Ân", kind: "video", videoCandidates: ["tri_an.mp4", "trian.mp4", "video_tri_an.mp4"] },
-      { name: "7. Banner Chuyển Tiếp (Nhạc MC Sau Tri Ân)", kind: "banner", audioCandidates: ["nhac mc.mp4", "nhac mc", "nhac mc.mp3", "nhac chuyen.mp3", "nhac chuyen.mp4"], audioLabel: "Nhạc MC" },
+      { name: "4. Banner Chuyển Tiếp (Nhạc MC)", kind: "banner", audioCandidates: ["nhac mc.mp4", "nhac mc", "nhac mc.mp3", "nhac chuyen.mp3", "nhac chuyen.mp4"], audioLabel: "Nhạc MC" },
+      { name: "5. Video Tri Ân", kind: "video", videoCandidates: ["tri_an.mp4", "trian.mp4", "video_tri_an.mp4"] },
+      { name: "6. Banner Chuyển Tiếp (Nhạc MC Sau Tri Ân)", kind: "banner", audioCandidates: ["nhac mc.mp4", "nhac mc", "nhac mc.mp3", "nhac chuyen.mp3", "nhac chuyen.mp4"], audioLabel: "Nhạc MC" },
+      { name: "7. Banner Tĩnh (Không Nhạc)", kind: "banner", staticBanner: true, audioCandidates: null, audioLabel: "Không nhạc" },
       {
         name: "8. Luật chơi Trò chơi 1", kind: "rules",
         badge: "TRÒ CHƠI 1 · 游戏一",
@@ -353,7 +414,12 @@
       // Keep banner running seamlessly across banner/game2 stages!
       if (s.kind === "banner" || s.kind === "game2") {
         banner.style.display = "block";
-        banner.play().catch(() => {});
+        if (s.staticBanner) {
+          banner.pause();
+          try { banner.currentTime = 0; } catch (_) {}
+        } else {
+          banner.play().catch(() => {});
+        }
       } else {
         banner.style.display = "none";
       }
@@ -408,10 +474,11 @@
         $("rCnTitle").textContent = s.cnTitle;
         const list = $("rList");
         list.innerHTML = "";
-        s.rules.forEach(item => {
+        s.rules.forEach((item, idx) => {
+          const cleanVn = String(item.vn || "").replace(/^\d+\.\s*/, "");
           const d = document.createElement("div");
           d.className = "rule-item";
-          d.innerHTML = `<div class="rule-vn">${item.vn}</div><div class="rule-cn">${item.cn}</div>`;
+          d.innerHTML = `<div class="rule-num">${String(idx + 1).padStart(2, "0")}</div><div class="rule-body"><div class="rule-vn">${cleanVn}</div><div class="rule-cn">${item.cn}</div></div>`;
           list.appendChild(d);
         });
 
