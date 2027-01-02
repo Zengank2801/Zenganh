@@ -338,6 +338,7 @@
     async function applyStage() {
       await refreshVideoList();
       const s = STAGES[currentStage];
+      raceSubStep = 0;
       document.body.classList.toggle("on-quiz", s.url === "/quiz");
 
       // Reset layers
@@ -456,12 +457,32 @@
       window.focus();
       applyStage();
     }
+    let raceSubStep = 0; // 0 = lobby/racing, 1 = banner waiting >, 2 = honors open
+    window.addEventListener("message", (ev) => {
+      const msg = ev && ev.data;
+      if (!msg || !msg.type) return;
+      if (msg.type === "race_banner_ready") raceSubStep = 1;
+      else if (msg.type === "race_honors_opened") raceSubStep = 2;
+      else if (msg.type === "race_next_stage") { raceSubStep = 0; goStage((currentStage + 1) % STAGES.length); }
+      else if (msg.type === "race_prev_stage") { raceSubStep = 0; goStage((currentStage - 1 + STAGES.length) % STAGES.length); }
+    });
+
     function nextStage() {
       if (!started) { started = true; $("startGate").style.display = "none"; }
+      const s = STAGES[currentStage];
+      if (s && s.url && s.url.includes("/race") && raceSubStep === 1) {
+        $("subFrame").contentWindow.postMessage({ type: "open_honors" }, "*");
+        return;
+      }
       goStage((currentStage + 1) % STAGES.length);
     }
     function prevStage() {
       if (!started) { started = true; $("startGate").style.display = "none"; }
+      const s = STAGES[currentStage];
+      if (s && s.url && s.url.includes("/race") && raceSubStep === 2) {
+        $("subFrame").contentWindow.postMessage({ type: "close_honors" }, "*");
+        return;
+      }
       goStage((currentStage - 1 + STAGES.length) % STAGES.length);
     }
 
