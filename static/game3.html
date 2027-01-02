@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trò Chơi 3: Tìm Con Số | Tiệc Tất Niên 2027</title>
+  <style>
+    @font-face {
+      font-family: "Be Vietnam Pro";
+      src: url("/assets/fonts/BeVietnamPro-Regular.ttf") format("truetype");
+      font-weight: 400; font-style: normal;
+    }
+    @font-face {
+      font-family: "Be Vietnam Pro";
+      src: url("/assets/fonts/BeVietnamPro-SemiBold.ttf") format("truetype");
+      font-weight: 600; font-style: normal;
+    }
+    @font-face {
+      font-family: "Be Vietnam Pro";
+      src: url("/assets/fonts/BeVietnamPro-Bold.ttf") format("truetype");
+      font-weight: 700; font-style: normal;
+    }
+    :root {
+      --red: #a31c36;
+      --rose: #d96b82;
+      --ink: #2b1418;
+      --muted: #7d5961;
+      --sans: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+      --cn: "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: linear-gradient(135deg, #fffdfd 0%, #fdf0f3 55%, #fae5ea 100%);
+      color: var(--ink); font-family: var(--sans); user-select: none;
+    }
+    .wrap {
+      width: 100vw; height: 100vh;
+      padding: 1.4vh 5.5vw 1.8vh;
+      display: flex; flex-direction: column; gap: 1.2vh;
+    }
+
+    /* Top Control Strip */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid rgba(217, 107, 130, 0.35);
+      border-radius: 14px; padding: 1vh 1.6vw;
+      box-shadow: 0 6px 20px rgba(163, 28, 54, 0.06);
+      flex-shrink: 0;
+    }
+    .target-box {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .target-lbl {
+      font-weight: 700; font-size: clamp(13px, 1.9vh, 19px); color: var(--muted);
+    }
+    .target-lbl span { font-family: var(--cn); color: var(--red); margin-left: 6px; }
+    .target-num {
+      min-width: 74px; height: 48px; padding: 0 14px;
+      border-radius: 10px; background: var(--red); color: #fff;
+      font-weight: 700; font-size: clamp(22px, 3.2vh, 34px);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; border: none; text-align: center;
+    }
+    .target-input {
+      width: 78px; height: 48px; border-radius: 10px;
+      border: 2px solid var(--red); text-align: center;
+      font-family: var(--sans); font-weight: 700; font-size: 26px; color: var(--red);
+    }
+
+    .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .timer {
+      font-family: Consolas, monospace; font-weight: 700;
+      font-size: clamp(18px, 2.5vh, 26px); color: var(--red);
+      background: #fdebf0; padding: 6px 14px; border-radius: 8px;
+      border: 1px solid rgba(217, 107, 130, 0.4);
+      min-width: 88px; text-align: center;
+    }
+    .btn {
+      padding: 8px 16px; border-radius: 999px;
+      background: #fff; color: var(--red);
+      border: 1.5px solid rgba(163, 28, 54, 0.35);
+      font-family: var(--sans); font-weight: 700;
+      font-size: clamp(12px, 1.65vh, 16px); cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .btn:hover { background: var(--red); color: #fff; border-color: var(--red); }
+    .btn.primary { background: var(--red); color: #fff; border-color: var(--red); }
+    .btn.primary:hover { background: #7e1127; }
+
+    /* 100 Numbers Board */
+    .board-card {
+      position: relative; flex: 1; min-height: 0;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid rgba(217, 107, 130, 0.38);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(163, 28, 54, 0.08);
+      padding: 1.4vh 1.6vw;
+      overflow: hidden;
+    }
+    .grid-100 {
+      width: 100%; height: 100%;
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      grid-template-rows: repeat(10, 1fr);
+      gap: 4px;
+      position: relative; z-index: 2;
+    }
+    .cell {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .cell:hover { background: rgba(253, 235, 240, 0.7); }
+    .cell.circled::after {
+      content: "";
+      position: absolute;
+      width: 82%; height: 86%;
+      border: 4px solid #d9142b;
+      border-radius: 50% 45% 52% 48%;
+      transform: rotate(-8deg);
+      box-shadow: 0 0 12px rgba(217, 20, 43, 0.28);
+      pointer-events: none;
+    }
+    .cell.found-match::after {
+      border-color: #0b8a42;
+      box-shadow: 0 0 16px rgba(11, 138, 66, 0.45);
+    }
+
+    /* Freehand Red Marker Canvas Layer */
+    #drawCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      z-index: 5; pointer-events: none;
+    }
+    .board-card.draw-mode #drawCanvas { pointer-events: auto; cursor: crosshair; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="target-box">
+        <div class="target-lbl">Số cần tìm <span>目标数字</span>:</div>
+        <button id="targetBtn" class="target-num" onclick="editTarget()" title="Bấm để tự nhập số 1–100">?</button>
+        <input id="targetInput" class="target-input" type="number" min="1" max="100" style="display:none" onblur="saveTarget()" onkeydown="if(event.key==='Enter')saveTarget()" />
+        <button class="btn" onclick="pickRandomTarget()">🎲 Số ngẫu nhiên</button>
+      </div>
+
+      <div class="actions">
+        <div id="timerBox" class="timer">00:00</div>
+        <button id="timerBtn" class="btn primary" onclick="toggleTimer()">▶ Bắt đầu</button>
+        <button id="modeBtn" class="btn" onclick="toggleDrawMode()">✏️ Chế độ: Bấm khoanh số</button>
+        <button class="btn" onclick="clearMarks()">🧹 Xóa khoanh</button>
+        <button class="btn" onclick="shuffleBoard()">🔀 Trộn 100 số</button>
+      </div>
+    </div>
+
+    <div id="boardCard" class="board-card">
+      <div id="grid100" class="grid-100"></div>
+      <canvas id="drawCanvas"></canvas>
+    </div>
+  </div>
+
+  <script>
+    const PALETTE = ["#2b1418", "#9c1934", "#284b7a", "#7a3b14", "#1b6345", "#5a2875", "#b54216"];
+    let targetNum = null;
+    let drawMode = false;
+    let timerId = null, seconds = 0;
+
+    function shuffleBoard() {
+      const nums = Array.from({ length: 100 }, (_, i) => i + 1);
+      for (let i = nums.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [nums[i], nums[j]] = [nums[j], nums[i]];
+      }
+      const grid = document.getElementById("grid100");
+      grid.innerHTML = "";
+      nums.forEach(n => {
+        const d = document.createElement("div");
+        d.className = "cell";
+        d.textContent = n;
+        d.dataset.num = n;
+        const rot = (Math.random() * 24 - 12).toFixed(1);
+        const scale = (0.86 + Math.random() * 0.36).toFixed(2);
+        const ox = (Math.random() * 14 - 7).toFixed(0);
+        const oy = (Math.random() * 8 - 4).toFixed(0);
+        d.style.color = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+        d.style.fontSize = `clamp(16px, ${(2.2 + Math.random() * 1.1).toFixed(2)}vh, 34px)`;
+        d.style.transform = `translate(${ox}px, ${oy}px) rotate(${rot}deg) scale(${scale})`;
+        d.onclick = () => {
+          if (drawMode) return;
+          d.classList.toggle("circled");
+          if (targetNum !== null && Number(d.dataset.num) === targetNum && d.classList.contains("circled")) {
+            d.classList.add("found-match");
+            stopTimer();
+          } else {
+            d.classList.remove("found-match");
+          }
+        };
+        grid.appendChild(d);
+      });
+      clearCanvas();
+    }
+
+    function pickRandomTarget() {
+      targetNum = 1 + Math.floor(Math.random() * 100);
+      document.getElementById("targetBtn").textContent = targetNum;
+      clearMarks();
+      resetTimer();
+    }
+    function editTarget() {
+      const btn = document.getElementById("targetBtn");
+      const inp = document.getElementById("targetInput");
+      btn.style.display = "none";
+      inp.style.display = "block";
+      inp.value = targetNum || "";
+      inp.focus(); inp.select();
+    }
+    function saveTarget() {
+      const btn = document.getElementById("targetBtn");
+      const inp = document.getElementById("targetInput");
+      const v = parseInt(inp.value, 10);
+      if (!isNaN(v) && v >= 1 && v <= 100) {
+        targetNum = v;
+        btn.textContent = v;
+      }
+      inp.style.display = "none";
+      btn.style.display = "flex";
+    }
+
+    function toggleTimer() {
+      if (timerId) { stopTimer(); }
+      else {
+        document.getElementById("timerBtn").textContent = "⏸ Tạm dừng";
+        timerId = setInterval(() => {
+          seconds++;
+          const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+          const s = String(seconds % 60).padStart(2, "0");
+          document.getElementById("timerBox").textContent = `${m}:${s}`;
+        }, 1000);
+      }
+    }
+    function stopTimer() {
+      clearInterval(timerId); timerId = null;
+      document.getElementById("timerBtn").textContent = "▶ Bắt đầu";
+    }
+    function resetTimer() {
+      stopTimer(); seconds = 0;
+      document.getElementById("timerBox").textContent = "00:00";
+    }
+
+    function toggleDrawMode() {
+      drawMode = !drawMode;
+      document.getElementById("boardCard").classList.toggle("draw-mode", drawMode);
+      document.getElementById("modeBtn").textContent = drawMode ? "✏️ Chế độ: Vẽ tay tự do" : "✏️ Chế độ: Bấm khoanh số";
+    }
+
+    function clearMarks() {
+      document.querySelectorAll(".cell.circled").forEach(c => c.classList.remove("circled", "found-match"));
+      clearCanvas();
+    }
+
+    // Freehand Red Marker Canvas
+    const cv = document.getElementById("drawCanvas"), cx = cv.getContext("2d");
+    function resizeCanvas() {
+      const r = document.getElementById("boardCard").getBoundingClientRect();
+      cv.width = r.width; cv.height = r.height;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    setTimeout(resizeCanvas, 50);
+
+    function clearCanvas() { cx.clearRect(0, 0, cv.width, cv.height); }
+
+    let drawing = false;
+    function getPos(e) {
+      const r = cv.getBoundingClientRect();
+      const pt = e.touches ? e.touches[0] : e;
+      return { x: pt.clientX - r.left, y: pt.clientY - r.top };
+    }
+    function startDraw(e) {
+      if (!drawMode) return;
+      drawing = true;
+      const p = getPos(e);
+      cx.beginPath(); cx.moveTo(p.x, p.y);
+      cx.strokeStyle = "#d9142b"; cx.lineWidth = 5; cx.lineCap = "round"; cx.lineJoin = "round";
+    }
+    function moveDraw(e) {
+      if (!drawing) return;
+      const p = getPos(e);
+      cx.lineTo(p.x, p.y); cx.stroke();
+    }
+    function endDraw() { drawing = false; }
+
+    cv.addEventListener("mousedown", startDraw);
+    cv.addEventListener("mousemove", moveDraw);
+    window.addEventListener("mouseup", endDraw);
+    cv.addEventListener("touchstart", (e) => { e.preventDefault(); startDraw(e); }, { passive: false });
+    cv.addEventListener("touchmove", (e) => { e.preventDefault(); moveDraw(e); }, { passive: false });
+    window.addEventListener("touchend", endDraw);
+
+    shuffleBoard();
+    pickRandomTarget();
+  </script>
+</body>
+</html>

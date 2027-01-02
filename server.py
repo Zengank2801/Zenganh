@@ -22,6 +22,9 @@ import tornado.websocket
 BASE_DIR = pathlib.Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
 MEDIA_DIR = BASE_DIR / "media"
+SHOW_ASSETS_DIR = BASE_DIR / "show_assets"
+QUIZ_MEDIA_DIR = BASE_DIR / "quiz_media"
+SHOW_VIDEO_DIR = BASE_DIR / "show_video"
 CONFIG_PATH = BASE_DIR / "config.json"
 WISHES_PATH = BASE_DIR / "wishes.json"
 
@@ -441,10 +444,37 @@ class FaviconHandler(tornado.web.RequestHandler):
         self.set_status(204)
 
 
+class DirListHandler(tornado.web.RequestHandler):
+    def initialize(self, directory: pathlib.Path):
+        self.directory = directory
+
+    def get(self):
+        files = sorted(f.name for f in self.directory.iterdir() if f.is_file()) if self.directory.is_dir() else []
+        self.set_header("Content-Type", "application/json; charset=utf-8")
+        self.set_header("Cache-Control", "no-store")
+        self.write(json.dumps({"files": files}, ensure_ascii=False))
+
+
+class BgInfoHandler(tornado.web.RequestHandler):
+    def get(self):
+        has_mp4 = (SHOW_ASSETS_DIR / "quiz_bg.mp4").is_file()
+        self.set_header("Content-Type", "application/json; charset=utf-8")
+        self.write(json.dumps({"video": "/assets/quiz_bg.mp4" if has_mp4 else None, "image": "/assets/quiz_bg.jpg"}))
+
+
+class CachedStaticHandler(tornado.web.StaticFileHandler):
+    def set_extra_headers(self, path):
+        self.set_header("Cache-Control", "public, max-age=86400")
+
+
 def make_app():
     return tornado.web.Application([
         (r"/favicon.ico", FaviconHandler),
-        (r"/", PageHandler, {"filename": "stage.html"}),
+        (r"/", PageHandler, {"filename": "show.html"}),
+        (r"/show", PageHandler, {"filename": "show.html"}),
+        (r"/race", PageHandler, {"filename": "stage.html"}),
+        (r"/quiz", PageHandler, {"filename": "quiz.html"}),
+        (r"/game3", PageHandler, {"filename": "game3.html"}),
         (r"/play", PageHandler, {"filename": "play.html"}),
         (r"/remote", PageHandler, {"filename": "remote.html"}),
         (r"/thiepmoi", PageHandler, {"filename": "invite.html"}),
@@ -457,12 +487,18 @@ def make_app():
         (r"/api/tap", TapHandler),
         (r"/api/heart", HeartHandler),
         (r"/api/wishes", WishesHandler),
+        (r"/api/video_list", DirListHandler, {"directory": SHOW_VIDEO_DIR}),
+        (r"/api/quiz_media", DirListHandler, {"directory": QUIZ_MEDIA_DIR}),
+        (r"/api/bg_info", BgInfoHandler),
         (r"/api/race/status", RaceActionHandler, {"action": "status"}),
         (r"/api/race/reset", RaceActionHandler, {"action": "reset"}),
         (r"/api/race/bots", RaceActionHandler, {"action": "bots"}),
         (r"/api/race/clear_bots", RaceActionHandler, {"action": "clear_bots"}),
         (r"/api/remote/command", RemoteCommandHandler),
         (r"/ws/stage", StageWebSocket),
+        (r"/assets/(.*)", CachedStaticHandler, {"path": str(SHOW_ASSETS_DIR)}),
+        (r"/quiz_media/(.*)", CachedStaticHandler, {"path": str(QUIZ_MEDIA_DIR)}),
+        (r"/video/(.*)", CachedStaticHandler, {"path": str(SHOW_VIDEO_DIR)}),
         (r"/media/(.*)", tornado.web.StaticFileHandler, {"path": str(MEDIA_DIR)}),
     ])
 

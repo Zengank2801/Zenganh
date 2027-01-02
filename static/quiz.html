@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Game | Tiệc Tất Niên 2027 | FUKANG TECHNOLOGY - FATP-PE-EMD</title>
+  <style>
+    @font-face {
+      font-family: "Playfair Display";
+      src: url("/assets/fonts/PlayfairDisplay.ttf") format("truetype");
+      font-weight: 400 900; font-style: normal;
+    }
+    @font-face {
+      font-family: "Be Vietnam Pro";
+      src: url("/assets/fonts/BeVietnamPro-Regular.ttf") format("truetype");
+      font-weight: 400; font-style: normal;
+    }
+    @font-face {
+      font-family: "Be Vietnam Pro";
+      src: url("/assets/fonts/BeVietnamPro-SemiBold.ttf") format("truetype");
+      font-weight: 600; font-style: normal;
+    }
+    @font-face {
+      font-family: "Be Vietnam Pro";
+      src: url("/assets/fonts/BeVietnamPro-Bold.ttf") format("truetype");
+      font-weight: 700; font-style: normal;
+    }
+
+    :root {
+      --bg: #fdf2f4;          /* Soft blush pink & white base */
+      --card: rgba(255, 255, 255, 0.95);
+      --linen: #fbeff2;       /* Soft blush mat for images/videos */
+      --red: #a31c36;         /* Refined berry-crimson ink */
+      --rose: #d96b82;        /* Soft rose accent */
+      --red-soft: #fdebf0;    /* Light blush hover */
+      --brass: #d49ba4;       /* Rose-gold hairline */
+      --ink: #33181e;         /* Deep plum-charcoal */
+      --muted: #8a646d;       /* Soft dusty rose-taupe */
+      --serif: "Playfair Display", "Cambria", Georgia, serif;
+      --sans: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+      --cn: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+      --side: clamp(72px, 5.6vw, 98px);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 14%, #ffffff 0%, transparent 46%),
+        radial-gradient(circle at 88% 18%, #fde3e8 0%, transparent 42%),
+        radial-gradient(circle at 80% 88%, #fad7df 0%, transparent 48%),
+        radial-gradient(circle at 18% 85%, #fff7f8 0%, transparent 46%),
+        linear-gradient(135deg, #fffdfd 0%, #fdf0f3 55%, #fae5ea 100%);
+      color: var(--ink);
+      font-family: var(--sans);
+      user-select: none;
+    }
+
+    /* Ultra-subtle calm drifting motes */
+    #calmCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+    /* Full-Screen 3-Frame Layout (No Top Header) */
+    .page {
+      position: relative; z-index: 2;
+      height: 100vh; width: 100vw;
+      padding: 2vh var(--side) 2.2vh;
+      display: flex; flex-direction: column;
+      gap: 1.6vh;
+    }
+
+    /* Shared Matte Card Style */
+    .card {
+      background: var(--card);
+      border: 1.5px solid rgba(217, 107, 130, 0.35);
+      border-radius: 14px;
+      box-shadow: 0 8px 28px rgba(163, 28, 54, 0.06);
+    }
+
+    /* KHUNG 1: CÂU HỎI (Editorial Blush-White Card with Watermark Number & Highlights) */
+    .box-question {
+      position: relative; overflow: hidden;
+      flex-shrink: 0;
+      padding: 1.8vh 4.5vw 2vh;
+      text-align: center;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(250, 214, 223, 0.45) 0%, transparent 38%),
+        radial-gradient(circle at 100% 100%, rgba(250, 214, 223, 0.45) 0%, transparent 38%),
+        linear-gradient(180deg, #ffffff 0%, #fff8fa 100%);
+      border-top: 4px solid var(--red);
+    }
+    .q-watermark {
+      position: absolute; left: 2.2vw; top: 50%; transform: translateY(-52%);
+      font-family: var(--serif); font-weight: 900; font-style: italic;
+      font-size: clamp(64px, 11vh, 128px); line-height: 1;
+      color: rgba(217, 107, 130, 0.13);
+      pointer-events: none; user-select: none;
+    }
+    .q-corner-art {
+      position: absolute; right: 1.6vw; top: 50%; transform: translateY(-50%);
+      width: clamp(56px, 8vh, 96px); height: auto;
+      opacity: 0.22; pointer-events: none;
+    }
+    .q-meta {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 0.35vh 1.2vw; border-radius: 999px;
+      background: var(--red-soft);
+      border: 1px solid rgba(217, 107, 130, 0.40);
+      font-size: clamp(12px, 1.65vh, 16px);
+      font-weight: 700; letter-spacing: 0.12em;
+      color: var(--red); text-transform: uppercase;
+      margin-bottom: 1vh;
+    }
+    .q-meta span { color: var(--muted); font-weight: 600; text-transform: none; letter-spacing: 0.02em; }
+    .q-vn {
+      font-family: var(--sans); font-weight: 700;
+      font-size: clamp(22px, 3.6vh, 41px); line-height: 1.28;
+      letter-spacing: 0; color: var(--ink);
+      position: relative; z-index: 2;
+    }
+    .q-vn em {
+      font-style: normal; color: var(--red);
+      background: linear-gradient(180deg, transparent 62%, rgba(248, 198, 210, 0.55) 62%);
+      padding: 0 4px; border-radius: 3px;
+    }
+    .q-cn {
+      font-family: var(--cn); font-weight: 600;
+      font-size: clamp(15px, 2.35vh, 26px); line-height: 1.35; color: #9c384e;
+      margin-top: 0.65vh; position: relative; z-index: 2;
+    }
+
+    /* KHUNG 2: HIỂN THỊ VIDEO / ẢNH (+ LỰA CHỌN) - Full-width, chiếm trọn không gian giữa */
+    .box-media {
+      flex: 1; min-height: 0; width: 100%;
+      padding: 1.4vh 1.5vw;
+      display: flex; gap: 1.5vw; align-items: stretch;
+    }
+    .options-col { display: none; }
+    .box-media.has-options .options-col {
+      display: grid; grid-template-columns: 1fr; gap: 1vh;
+      flex: 1.25; min-width: 0;
+    }
+    .opt {
+      text-align: left; cursor: pointer;
+      background: #fffafb;
+      border: 1.5px solid rgba(217, 107, 130, 0.35);
+      border-radius: 10px;
+      padding: 0.8vh 1.2vw;
+      font-family: var(--sans);
+      font-size: clamp(14px, 2.15vh, 23px);
+      font-weight: 500; line-height: 1.28; color: var(--ink);
+      display: flex; flex-direction: column; justify-content: center;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .opt:hover { background: var(--red-soft); border-color: var(--red); }
+    .opt.on { background: var(--red); color: #fffdfd; border-color: var(--red); }
+    .opt b { font-family: var(--serif); color: var(--red); margin-right: 9px; font-weight: 700; }
+    .opt.on b { color: #ffd9e2; }
+    .opt .cn { display: block; font-family: var(--cn); font-size: 0.85em; opacity: 0.82; margin-top: 2px; }
+
+    .media-stage {
+      flex: 1; min-width: 0; min-height: 0; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 10px;
+      border: 1.5px dashed rgba(163, 28, 54, 0.25);
+      background: var(--linen);
+      overflow: hidden;
+    }
+    .media-stage.filled {
+      border: 1px solid rgba(217, 107, 130, 0.38);
+      background: var(--linen);
+    }
+    .media-stage img, .media-stage video {
+      max-width: 100%; max-height: 100%; width: auto; height: auto;
+      object-fit: contain; display: block;
+      border-radius: 6px;
+    }
+    .media-stage video { width: 100%; height: 100%; background: #1c1412; }
+
+    .ph { text-align: center; padding: 1.2vh 2vw; max-width: 88%; }
+    .ph-title {
+      font-family: var(--serif); font-weight: 700;
+      font-size: clamp(16px, 2.4vh, 25px); color: var(--red); margin-bottom: 0.6vh;
+    }
+    .ph-hint { font-size: clamp(14px, 2.1vh, 22px); color: var(--muted); line-height: 1.45; }
+    .ph-file {
+      display: inline-block; margin-top: 1vh;
+      font-family: Consolas, monospace; font-size: clamp(12px, 1.75vh, 17px);
+      color: var(--ink); background: var(--card);
+      border: 1px solid rgba(184, 149, 90, 0.45);
+      padding: 4px 12px; border-radius: 6px;
+    }
+    .pick {
+      display: inline-block; margin-top: 1vh; margin-left: 10px;
+      padding: 5px 14px; border-radius: 6px;
+      background: var(--card); border: 1px solid rgba(142, 27, 36, 0.35);
+      color: var(--red); font-family: var(--sans); font-weight: 600;
+      font-size: clamp(12px, 1.7vh, 16px); cursor: pointer;
+    }
+    .pick:hover { background: var(--red); color: #fff; }
+    .audio-box { text-align: center; width: 70%; }
+    .audio-box .note { font-family: var(--serif); font-size: clamp(20px, 3vh, 30px); color: var(--red); font-weight: 700; margin-bottom: 1.4vh; }
+    .audio-box audio { width: 100%; }
+    .swap {
+      position: absolute; top: 8px; right: 8px; z-index: 3;
+      background: rgba(255, 253, 249, 0.9); color: var(--red);
+      border: 1px solid rgba(142, 27, 36, 0.3);
+      border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+      opacity: 0.75;
+    }
+    .swap:hover { opacity: 1; background: var(--red); color: #fff; }
+
+    /* KHUNG 3: ĐÁP ÁN (Full-width, Big & Clear) */
+    .box-answer {
+      flex-shrink: 0;
+      min-height: clamp(66px, 11.5vh, 112px);
+      padding: 1.1vh 2.6vw;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .box-answer.revealed {
+      background: linear-gradient(135deg, #c93456 0%, #a31c36 100%);
+      border-color: #a31c36;
+    }
+    .ans-wait {
+      font-size: clamp(14px, 2.05vh, 21px);
+      font-weight: 600; letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+    .ans-wait.hint-mode {
+      font-family: var(--sans); font-weight: 700;
+      font-size: clamp(20px, 3vh, 32px); letter-spacing: 0.18em;
+      color: var(--red);
+    }
+    .ans-content { display: none; width: 100%; }
+    .box-answer.revealed .ans-wait { display: none; }
+    .box-answer.revealed .ans-content { display: block; }
+    .ans-main {
+      font-family: var(--serif); font-weight: 700;
+      font-size: clamp(23px, 3.8vh, 42px); color: #ffffff; line-height: 1.2;
+    }
+    .ans-sub {
+      font-family: var(--cn); font-weight: 500;
+      font-size: clamp(15px, 2.25vh, 24px); color: #ffe3ea; margin-top: 0.3vh;
+    }
+
+    /* Simple Matte Stationery Margin Buttons */
+    .edge {
+      position: fixed; z-index: 20; cursor: pointer;
+      width: clamp(48px, 4.4vw, 64px); height: clamp(48px, 4.4vw, 64px);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--card); color: var(--red);
+      border: 1.5px solid rgba(142, 27, 36, 0.35);
+      box-shadow: 0 3px 12px rgba(60, 35, 25, 0.08);
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .edge:hover { background: var(--red); color: #fffdf9; border-color: var(--red); }
+    .edge:active { transform: scale(0.96); }
+    .edge svg { width: 42%; height: 42%; }
+
+    .arrow.prev { top: 50%; margin-top: calc(clamp(48px, 4.4vw, 64px) / -2); left: calc((var(--side) - clamp(48px, 4.4vw, 64px)) / 2); }
+    .arrow.next { top: 50%; margin-top: calc(clamp(48px, 4.4vw, 64px) / -2); right: calc((var(--side) - clamp(48px, 4.4vw, 64px)) / 2); }
+    .ans-btn {
+      bottom: 3vh; right: calc((var(--side) - clamp(48px, 4.4vw, 64px)) / 2);
+      font-family: var(--sans); font-weight: 700; font-size: clamp(10px, 1.3vh, 13px);
+      line-height: 1.2; text-align: center; letter-spacing: 0.04em;
+      background: var(--red); color: #fffdf9; border-color: var(--red);
+    }
+    .ans-btn:hover { background: #6b1118; border-color: #6b1118; }
+  </style>
+</head>
+<body>
+  <canvas id="calmCanvas"></canvas>
+
+  <button class="edge arrow prev" onclick="prevQ()" aria-label="Câu trước">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 4 7 12 15 20"/></svg>
+  </button>
+  <button class="edge arrow next" onclick="nextQ()" aria-label="Câu sau">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 4 17 12 9 20"/></svg>
+  </button>
+  <button id="ansBtn" class="edge ans-btn" onclick="toggleAnswer()">ĐÁP<br/>ÁN</button>
+
+  <div class="page">
+    <!-- KHUNG 1: CÂU HỎI -->
+    <div class="card box-question">
+      <div id="qWatermark" class="q-watermark">01</div>
+      <svg class="q-corner-art" viewBox="0 0 100 100" fill="none">
+        <path d="M90 15 C65 25, 45 45, 25 85" stroke="#a31c36" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="52" cy="40" r="8" fill="#d96b82"/>
+        <circle cx="72" cy="24" r="6" fill="#d96b82"/>
+        <circle cx="38" cy="64" r="7" fill="#d96b82"/>
+        <circle cx="66" cy="54" r="5" fill="#d49ba4"/>
+      </svg>
+      <div class="q-meta"><b id="qNo"></b> · <span id="qType"></span></div>
+      <div id="qVn" class="q-vn"></div>
+      <div id="qCn" class="q-cn"></div>
+    </div>
+
+    <!-- KHUNG 2: HIỂN THỊ VIDEO / HÌNH ẢNH -->
+    <div id="boxMedia" class="card box-media">
+      <div id="optionsCol" class="options-col"></div>
+      <div id="media" class="media-stage"></div>
+    </div>
+
+    <!-- KHUNG 3: ĐÁP ÁN -->
+    <div id="answerSlot" class="card box-answer">
+      <div class="ans-wait">ĐÁP ÁN · 答案</div>
+      <div class="ans-content">
+        <div id="aText" class="ans-main"></div>
+        <div id="aSub" class="ans-sub"></div>
+      </div>
+    </div>
+  </div>
+  <input id="filePicker" type="file" accept="image/*,video/*,audio/*" style="display:none" onchange="pickLocal(event)" />
+
+  <script>
+    const QUESTIONS = [
+      { type: "Đố mẹo vui", vn: "Cái gì <em>đàn ông có một</em>, <em>đàn bà có hai</em>, <em>con gái không có</em>?", cn: "什么东西“Đàn ông（男人）”有1个，“Đàn bà（女人）”有2个，“Con gái（女孩）”却没有？", hint: "", waitText: "D...................", answer: "Dấu huyền", sub: "Đàn ông (1) · Đàn bà (2) · Con gái (0) — 越语声调“玄声”" },
+      { type: "Tình huống công sở #1", vn: "Tự nhiên bị <em>Sếp gọi lên mắng</em> vì lỗi line / báo cáo, bạn làm gì để “sống sót” qua mùa Tết?", cn: "莫名其妙被老板训话了，怎么回答才能顺利拿到年终奖？",
+        options: [
+          { k: "A", vn: "Cãi tay đôi cho ra lẽ ngay tại chỗ", cn: "当场硬刚，讲道理" },
+          { k: "B", vn: "Cúi đầu thật sâu: “Em biết lỗi rồi sếp ơi, sếp uống ngụm trà cho hạ hỏa ạ!”", cn: "真诚认错：“老板我错了，您喝口水消消气！”" },
+          { k: "C", vn: "Đứng im bất động, giả vờ mạng lag không nghe thấy gì", cn: "原地卡顿，假装信号不好" },
+          { k: "D", vn: "Hỏi lại: “Sếp ơi, mắng xong rồi thì cuối năm vẫn có thưởng đúng không ạ?”", cn: "弱弱地问：“老板骂完了，年终奖还有吗？”" }
+        ], hint: "Gợi ý ảnh / clip: meme mèo hoặc chó mặt ngây thơ chắp tay xin lỗi.", answer: "Đáp án: B hoặc D", sub: "Bạn nào diễn lại biểu cảm hài hước nhất nhận quà!" },
+      { type: "Nghe nhạc / xem MV kinh điển", vn: "Nghe đoạn nhạc dạo (hoặc xem clip) và đoán tên <em>bộ phim / ca khúc kinh điển</em> gắn liền với tuổi thơ!", cn: "听前奏（或看视频）猜一部家喻户晓的经典影视作品 / 主题曲！", hint: "", waitText: ".....", answer: "Tây Du Ký", sub: "西游记 · Xī Yóu Jì" },
+      { type: "Đoán phim hoạt hình", vn: "Đây là <em>bộ phim hoạt hình</em> nào?", cn: "这是哪一部经典动画电影？", hint: "", waitText: "N...............", answer: "Na Tra: Ma Đồng Giáng Thế", sub: "哪吒之魔童降世 · Né Zhā zhī Mó Tóng Jiàng Shì" },
+      { type: "Tình huống công sở #2", vn: "11 giờ đêm sắp ngủ thì Sếp nhắn: <em>“Em ơi, ngủ chưa?”</em> — Bạn trả lời thế nào?", cn: "晚上11点正准备睡觉，突然收到老板微信：“睡了吗？”——你会怎么回？",
+        options: [
+          { k: "A", vn: "Nhắm mắt đi ngủ luôn, sáng mai bảo “Hôm qua điện thoại hết pin ạ!”", cn: "直接装死，明早说手机没电了" },
+          { k: "B", vn: "Nhắn ngay: “Dạ em vẫn đang thức tăng ca tinh thần vì FUKANG TECHNOLOGY ạ!”", cn: "秒回：“还没睡，正在心系公司加班呢！”" },
+          { k: "C", vn: "Đọc xong nhưng không rep, để chế độ “đã xem” đầy bí ẩn", cn: "已读不回，保持神秘" },
+          { k: "D", vn: "Hỏi thẳng: “Sếp định lì xì chuyển khoản cho em à?”", cn: "直接反问：“老板是要发红包吗？”" }
+        ], hint: "Gợi ý ảnh: ảnh chụp màn hình tin nhắn WeChat / Zalo có dòng “Ngủ chưa? / 睡了吗？”.", answer: "Mời Sếp chấm điểm!", sub: "Câu trả lời dũng cảm nhất thắng" },
+      { type: "Đố mẹo vui", vn: "<em>Bố của Nam</em> có 5 người con: Na, Nê, Ni, No — Người con thứ 5 tên gì?", cn: "Nam（阿南）的爸爸有5个孩子：Na、Nê、Ni、No……请问第5个孩子叫什么名字？", hint: "", waitText: "N....", answer: "Nam", sub: "Bố của Nam mà! — 题目里已经写了“Nam的爸爸”哦！" },
+      { type: "Xem MV / vũ đạo Trung Quốc", vn: "Nhìn điệu nhảy trong 5 giây clip, đoán <em>điệu nhảy gây sốt</em> mạng xã hội Trung – Việt!", cn: "看5秒舞蹈片段，猜猜这首爆红全网的洗脑神曲！", hint: "", answer: "Khoa Mục Tam", sub: "科目三 · hoặc Tiểu Bình Quả 小苹果" },
+      { type: "Tình huống công sở #3", vn: "Cuối năm Sếp vỗ vai hỏi: <em>“Dạo này làm có mệt không em?”</em> — Câu trả lời điểm 10 là gì?", cn: "年底老板拍拍你的肩膀问：“最近在FATP-PE-EMD工作累不累？”——满分回答是什么？",
+        options: [
+          { k: "A", vn: "“Mệt muốn xỉu luôn sếp ơi!”", cn: "“累死我了老板！”" },
+          { k: "B", vn: "“Không mệt, cứ thấy Sếp cười là em tự sạc đầy 100% pin!”", cn: "“一点都不累，看到老板我就满血复活！”" },
+          { k: "C", vn: "“Có việc là vui rồi, chỉ hơi đói bụng thôi sếp!”", cn: "“不累，就是有点饿，老板请喝奶茶吗？”" },
+          { k: "D", vn: "“Mệt hay không tùy độ dày phong bao lì xì tối nay ạ!”", cn: "“累不累全看今晚红包厚不厚！”" }
+        ], hint: "Gợi ý ảnh: meme nhân viên mắt long lanh nhìn sếp / cầm ly trà sữa.", answer: "B, C hoặc D", sub: "Ai diễn xuất tự nhiên nhất nhận quà!" },
+      { type: "Thử thách đồng đội", vn: "Đọc to tên đầy đủ <em>Công ty & Bộ phận</em> của chúng ta hôm nay! (1 Việt + 1 Trung cùng hô!)", cn: "今天晚会我们的公司和部门全称是什么？（请一位越籍和一位中籍同事一起大声喊出来！）", hint: "Gợi ý ảnh: banner FUKANG TECHNOLOGY – FATP-PE-EMD (che mờ chữ).", answer: "FUKANG TECHNOLOGY", sub: "FATP-PE-EMD" },
+      { type: "Nghe nhạc đoán bài", vn: "Nghe đoạn nhạc kinh điển về <em>tình bạn & đồng đội</em> và đoán tên bài hát!", cn: "听音乐猜歌名——关于友情与团结的经典歌曲！", hint: "", answer: "Bằng Hữu", sub: "朋友 · Châu Hoa Kiện" },
+      { type: "Nhìn video đoán thành ngữ", vn: "Xem video và đoán <em>câu tục ngữ quen thuộc</em> (6 chữ)!", cn: "看视频猜一句经典越南俗语（6个字）！", hint: "", waitText: "C.......... M.........", answer: "Có tiền mua tiên cũng được", sub: "有钱能使鬼推磨（字面意：有钱连神仙都能买到）" },
+      { type: "Tình huống công sở #4", vn: "Đang họp buồn ngủ gật gù, bỗng Sếp gọi: <em>“Ý kiến của bạn thế nào?”</em> — Xử lý sao cho ngầu?", cn: "下午开会不小心打瞌睡，突然老板点名：“你有什么看法？”——怎么化解尴尬？",
+        options: [
+          { k: "A", vn: "Giật mình đứng bật dậy: “Dạ nhất trí 100% với ý kiến tuyệt vời của Sếp!”", cn: "猛地站起来：“完全同意老板的英明决定！”" },
+          { k: "B", vn: "Tỉnh bơ: “Em đang nhắm mắt suy nghĩ sâu sắc về phương án tối ưu cho bộ phận ạ!”", cn: "淡定地说：“我刚才在闭目深思部门的优化方案！”" },
+          { k: "C", vn: "Cúi xuống giả vờ nhặt cây bút rơi dưới gầm bàn", cn: "低头假装在捡掉地上的笔" },
+          { k: "D", vn: "Thú nhận: “Dạ em mơ thấy năm 2027 bộ phận mình đạt KPI gấp đôi!”", cn: "“我刚刚梦到2027年咱们部门业绩翻倍了！”" }
+        ], hint: "Gợi ý ảnh / clip: meme gật gù ngủ gật rồi giật mình tỉnh dậy.", answer: "Khán giả vỗ tay to nhất", sub: "Đáp án nào được vỗ tay nhiều nhất thì thắng" },
+      { type: "Xem MV Tết Việt Nam", vn: "Đoán tên <em>bài hát Tết cực vui</em> của Việt Nam qua đoạn MV sau!", cn: "看MV猜一首非常欢快的越南新年歌曲！", hint: "", answer: "Đi Về Nhà", sub: "hoặc Tết Đong Đầy" },
+      { type: "Đoán đồ vật xưởng / văn phòng", vn: "Nhìn ảnh zoom 10 lần, đoán đây là <em>thiết bị / đồ vật gì</em> của team mình?", cn: "看10倍放大局部图，猜猜这是我们部门常用的什么物品/设备？", hint: "Gợi ý ảnh: cận cảnh bảng mạch, đồng hồ đo, thẻ nhân viên hoặc găng tay chống tĩnh điện.", answer: "Theo ảnh thực tế", sub: "Bộ phận FATP-PE-EMD" },
+      { type: "Nhìn hình đoán thành ngữ", vn: "Nhìn hình đoán <em>câu chúc năm mới sung túc, dư dả (4 chữ)</em>!", cn: "看图猜新年吉祥话（4个字）！", hint: "Gợi ý ảnh: hai con cá chép vàng bơi quanh thỏi vàng / đồng tiền.", answer: "Niên niên hữu dư", sub: "年年有余 · Nián nián yǒu yú" },
+      { type: "Tình huống công sở #5", vn: "Sếp tới bàn nâng ly chúc Tết nhưng <em>tửu lượng bạn hơi yếu</em> — bạn xử lý thế nào?", cn: "今晚年会上，老板端着酒杯过来敬酒，但你酒量不太好——你会怎么办？",
+        options: [
+          { k: "A", vn: "Nhờ “cao thủ” ngồi cạnh uống đỡ một ly vì tinh thần đồng đội", cn: "立刻启动“队友代喝”模式" },
+          { k: "B", vn: "Cười tươi: “Em xin uống hết mình chúc Sếp sức khỏe, lát nữa đồng nghiệp dìu em về!”", cn: "笑着说：“为了祝老板身体健康，我干了，待会儿同事抬我回去！”" },
+          { k: "C", vn: "Đổi nhanh sang ly nước ngọt / trà đá giống màu bia rồi hô “Cạn ly!”", cn: "悄悄换上颜色一样的茶水大喊“干杯！”" },
+          { k: "D", vn: "Mời Sếp cùng uống trà sữa cho trẻ trung năng động", cn: "邀请老板一起干杯奶茶" }
+        ], hint: "Gợi ý ảnh: ảnh nâng ly vui nhộn / meme né rượu.", answer: "Cả bàn cùng nâng ly", sub: "Đứng lên chúc mừng cùng Sếp ngay tại chỗ" },
+      { type: "Nghe nhạc đoán bài", vn: "Bài hát này có cả bản <em>tiếng Trung và tiếng Việt</em> cực nổi tiếng — tên bài là gì?", cn: "这首歌的中越版本都非常经典，请问歌名是什么？", hint: "", answer: "Ánh Trăng Nói Hộ Lòng Tôi", sub: "月亮代表我的心" },
+      { type: "Xem MV đoán bài", vn: "Xem 5 giây MV và đoán <em>ca khúc remix khuấy động</em> bữa tiệc!", cn: "看5秒MV猜一首派对超燃神曲！", hint: "", answer: "Cắt Đôi Nỗi Sầu", sub: "Tăng Duy Tân · 斩断忧愁" },
+      { type: "Nhìn hình đoán hoạt động", vn: "Nhìn hình đoán phần ai cũng <em>hồi hộp nhất đêm Tất Niên</em> hôm nay!", cn: "看图猜今晚年会大家最期待的环节！", hint: "Gợi ý ảnh: thùng phiếu bốc thăm + phần thưởng lớn / phong bao đỏ.", answer: "Bốc thăm trúng thưởng", sub: "幸运抽奖 · Xìng yùn chōu jiǎng" },
+      { type: "Nâng ly", vn: "Cả hội trường cùng hô thật to <em>khẩu hiệu nâng ly</em> chào năm mới 2027!", cn: "看最后这段画面，全场FATP-PE-EMD家人们一起举杯高喊：“1-2-3，干杯！”", hint: "", answer: "1 – 2 – 3, ZÔ!", sub: "干杯 · Gān bēi · CHÚC MỪNG NĂM MỚI 2027" }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const EXT = { video: ["mp4","webm","mov","m4v"], audio: ["mp3","wav","m4a","ogg"], image: ["jpg","jpeg","png","webp","gif"] };
+    const localMedia = {};
+    let idx = 0, token = 0;
+
+    function kindOf(name) {
+      const e = name.split(".").pop().toLowerCase();
+      for (const k in EXT) if (EXT[k].includes(e)) return k;
+      return null;
+    }
+    const pad = (n) => String(n).padStart(2, "0");
+
+    async function findMedia(n) {
+      try {
+        const r = await fetch("/api/quiz_media", { cache: "no-store" });
+        const { files } = await r.json();
+        const base = "q" + pad(n), base2 = "q" + n;
+        const f = files.find(x => { const b = x.replace(/\.[^.]+$/, "").toLowerCase(); return (b === base || b === base2) && kindOf(x); });
+        return f ? { url: "/quiz_media/" + encodeURIComponent(f) + "?v=" + Date.now(), kind: kindOf(f), name: f } : null;
+      } catch (e) { return null; }
+    }
+
+    function drawMedia(m, q) {
+      const box = $("media");
+      box.innerHTML = "";
+      if (!m) {
+        box.classList.remove("filled");
+        const ph = document.createElement("div");
+        ph.className = "ph";
+        ph.innerHTML = `<div class="ph-title">Khung hiển thị video / hình ảnh</div>${q.hint ? `<div class="ph-hint">${q.hint}</div>` : ""}<div><span class="ph-file">quiz_media\\q${pad(idx + 1)}.jpg / .mp4 / .mp3</span><button class="pick" onclick="$('filePicker').click()">+ Chọn file từ máy</button></div>`;
+        box.appendChild(ph);
+        return;
+      }
+      box.classList.add("filled");
+      let el;
+      if (m.kind === "image") { el = document.createElement("img"); el.src = m.url; }
+      else if (m.kind === "video") {
+        el = document.createElement("video");
+        el.src = m.url; el.controls = true; el.playsInline = true; el.loop = true; el.autoplay = true;
+        el.play().catch(() => { el.muted = true; el.play().catch(() => {}); });
+      }
+      else {
+        el = document.createElement("div"); el.className = "audio-box";
+        el.innerHTML = `<div class="note">Nghe nhạc và đoán tên bài hát</div><audio controls src="${m.url}"></audio>`;
+      }
+      box.appendChild(el);
+      if (m.local) {
+        const b = document.createElement("button");
+        b.className = "swap"; b.textContent = "Đổi file";
+        b.onclick = () => { delete localMedia[idx]; render(); };
+        box.appendChild(b);
+      }
+    }
+
+    async function render() {
+      const my = ++token;
+      const q = QUESTIONS[idx];
+      $("qWatermark").textContent = pad(idx + 1);
+      $("qNo").textContent = `CÂU ${pad(idx + 1)} / ${QUESTIONS.length}`;
+      $("qType").textContent = q.type;
+      $("qVn").innerHTML = q.vn;
+      $("qCn").textContent = q.cn;
+      $("aText").textContent = q.answer;
+      $("aSub").textContent = q.sub || "";
+      const waitEl = document.querySelector(".ans-wait");
+      waitEl.textContent = q.waitText || "ĐÁP ÁN · 答案";
+      waitEl.classList.toggle("hint-mode", Boolean(q.waitText));
+      $("answerSlot").classList.remove("revealed");
+
+      const wrap = $("boxMedia");
+      const opts = $("optionsCol");
+      if (q.options) {
+        wrap.classList.add("has-options");
+        opts.innerHTML = "";
+        q.options.forEach(o => {
+          const b = document.createElement("button");
+          b.className = "opt";
+          b.innerHTML = `<b>${o.k}.</b>${o.vn}<span class="cn">${o.cn}</span>`;
+          b.onclick = () => b.classList.toggle("on");
+          opts.appendChild(b);
+        });
+      } else {
+        wrap.classList.remove("has-options");
+        opts.innerHTML = "";
+      }
+
+      drawMedia(localMedia[idx] || null, q);
+      if (!localMedia[idx]) {
+        const m = await findMedia(idx + 1);
+        if (my === token) drawMedia(m, q);
+      }
+    }
+
+    function pickLocal(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const kind = f.type.startsWith("video/") ? "video" : f.type.startsWith("audio/") ? "audio" : "image";
+      localMedia[idx] = { url: URL.createObjectURL(f), kind, local: true };
+      e.target.value = ""; render();
+    }
+
+    function go(i) { idx = (i + QUESTIONS.length) % QUESTIONS.length; render(); }
+    function nextQ() { go(idx + 1); }
+    function prevQ() { go(idx - 1); }
+    function toggleAnswer() { $("answerSlot").classList.toggle("revealed"); }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") nextQ();
+      else if (e.key === "ArrowLeft") prevQ();
+      else if (e.code === "Space") { e.preventDefault(); toggleAnswer(); }
+      else if (e.key === "Escape") $("answerSlot").classList.remove("revealed");
+    });
+
+    // Gentle drifting stationery petals (minimal & calm)
+    const cv = $("calmCanvas"), cx = cv.getContext("2d");
+    let W = 0, H = 0;
+    function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+    addEventListener("resize", size); size();
+
+    const petals = Array.from({ length: 16 }, (_, i) => ({
+      x: Math.random(), y: Math.random(),
+      vx: 0.00012 + Math.random() * 0.0002, vy: 0.00022 + Math.random() * 0.0003,
+      r: 4 + Math.random() * 4.5, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.012,
+      warm: i % 2 === 0, ph: Math.random() * 6.28
+    }));
+    function loop(now) {
+      const t = now / 1000;
+      cx.clearRect(0, 0, W, H);
+      for (const p of petals) {
+        p.x = (p.x + p.vx) % 1; p.y = (p.y + p.vy) % 1; p.rot += p.vr;
+        cx.save(); cx.translate(p.x * W + Math.sin(t * 0.9 + p.ph) * 10, p.y * H); cx.rotate(p.rot);
+        cx.fillStyle = p.warm ? "rgba(232, 138, 160, 0.28)" : "rgba(255, 255, 255, 0.55)";
+        cx.beginPath(); cx.ellipse(0, 0, p.r, p.r * 0.52, 0, 0, 6.28); cx.fill();
+        cx.restore();
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+
+    const qs = new URLSearchParams(location.search);
+    if (qs.get("q")) idx = Math.max(0, Math.min(QUESTIONS.length - 1, parseInt(qs.get("q"), 10) - 1 || 0));
+    render().then(() => { if (qs.get("ans") === "1") { $("answerSlot").style.transition = "none"; $("answerSlot").classList.add("revealed"); } });
+  </script>
+</body>
+</html>

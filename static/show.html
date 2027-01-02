@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHƯƠNG TRÌNH TIỆC TẤT NIÊN 2027 | FUKANG TECHNOLOGY - FATP-PE-EMD</title>
+  <style>
+    @font-face {
+      font-family: "Be Vietnam Pro";
+      src: url("/assets/fonts/BeVietnamPro-Regular.ttf") format("truetype");
+      font-weight: 400; font-style: normal;
+    }
+    @font-face {
+      font-family: "Be Vietnam Pro";
+      src: url("/assets/fonts/BeVietnamPro-SemiBold.ttf") format("truetype");
+      font-weight: 600; font-style: normal;
+    }
+    @font-face {
+      font-family: "Be Vietnam Pro";
+      src: url("/assets/fonts/BeVietnamPro-Bold.ttf") format("truetype");
+      font-weight: 700; font-style: normal;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #1a0204; color: #fff;
+      font-family: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+      user-select: none;
+    }
+
+    /* Layer 1: Shared Seamless Banner Video */
+    #bannerPlayer {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      object-fit: fill; background: #5a0308; z-index: 1; display: none;
+    }
+
+    /* Layer 2: Embedded Sub-apps (Goat Race, Quiz 20, Game 3) */
+    #subFrame {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      border: none; z-index: 2; display: none;
+    }
+
+    /* Layer 3: Fullscreen Video Player (Tri Ân) */
+    #videoStage {
+      position: fixed; inset: 0; z-index: 3; display: none;
+      background: #0d0102; align-items: center; justify-content: center; flex-direction: column;
+    }
+    #featureVideo {
+      width: 100%; height: 100%; object-fit: contain; display: none;
+    }
+    .video-empty {
+      text-align: center; padding: 32px; max-width: 620px;
+      border: 2px dashed rgba(245, 205, 107, 0.5); border-radius: 20px;
+      background: rgba(66, 4, 9, 0.7);
+    }
+    .video-empty h2 { font-size: 28px; color: #f5cd6b; margin-bottom: 12px; }
+    .video-empty p { font-size: 16px; color: #ffe6b8; margin-bottom: 18px; line-height: 1.5; }
+
+    /* Layer 4: Rules Screens (Blush Pink & White matching Quiz) */
+    #rulesStage {
+      position: fixed; inset: 0; z-index: 4; display: none;
+      background: linear-gradient(135deg, #fffdfd 0%, #fdf0f3 55%, #fae5ea 100%);
+      color: #33181e;
+      padding: 4vh 5vw 5vh;
+      align-items: center; justify-content: center;
+    }
+    .rules-wrap {
+      width: 100%; max-width: 1380px; height: 100%;
+      display: flex; gap: 2.4vw; align-items: stretch;
+    }
+    .rules-card {
+      flex: 1.25; background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid rgba(217, 107, 130, 0.38);
+      border-top: 5px solid #a31c36;
+      border-radius: 16px;
+      box-shadow: 0 12px 34px rgba(163, 28, 54, 0.08);
+      padding: 3vh 2.8vw;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .rules-badge {
+      display: inline-block; align-self: flex-start;
+      padding: 5px 16px; border-radius: 999px;
+      background: #fdebf0; border: 1px solid rgba(217, 107, 130, 0.45);
+      color: #a31c36; font-weight: 700; font-size: 14px; letter-spacing: 0.1em;
+      margin-bottom: 1.4vh;
+    }
+    .rules-title {
+      font-weight: 700; font-size: clamp(24px, 3.6vh, 40px); color: #a31c36; line-height: 1.25;
+    }
+    .rules-cn-title {
+      font-family: "Microsoft YaHei", sans-serif; font-weight: 600;
+      font-size: clamp(16px, 2.3vh, 25px); color: #8a646d; margin: 0.6vh 0 2vh;
+    }
+    .rules-list { display: flex; flex-direction: column; gap: 1.5vh; flex: 1; justify-content: center; }
+    .rule-item {
+      background: #fff9fa; border: 1px solid rgba(217, 107, 130, 0.25);
+      border-radius: 10px; padding: 1.2vh 1.3vw;
+    }
+    .rule-vn { font-size: clamp(15px, 2.1vh, 22px); font-weight: 600; color: #2b1418; line-height: 1.35; }
+    .rule-cn { font-family: "Microsoft YaHei", sans-serif; font-size: clamp(13px, 1.75vh, 18px); color: #a31c36; margin-top: 3px; }
+    .rules-cta {
+      align-self: flex-end; margin-top: 1.6vh;
+      padding: 12px 28px; border-radius: 999px;
+      background: #a31c36; color: #fff; border: none;
+      font-family: inherit; font-weight: 700; font-size: 17px; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(163, 28, 54, 0.28);
+    }
+    .rules-cta:hover { background: #7e1127; }
+
+    .rules-media {
+      flex: 1; background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid rgba(217, 107, 130, 0.38);
+      border-radius: 16px; padding: 1.4vh;
+      display: flex; align-items: center; justify-content: center; flex-direction: column;
+      overflow: hidden; position: relative;
+    }
+    .rules-media video {
+      width: 100%; height: 100%; object-fit: contain; border-radius: 10px; background: #fbeff2;
+    }
+    .rules-media-empty { text-align: center; padding: 20px; color: #7d5961; }
+
+    /* Layer 5: Minimal Read-only Counter Pill for Game 2 (Zero buttons) */
+    #g2Badge {
+      position: fixed; top: 12px; left: 16px; z-index: 20;
+      display: none; pointer-events: none;
+      background: rgba(34, 3, 6, 0.55); color: #ffe7a8;
+      border: 1px solid rgba(245, 205, 107, 0.45); border-radius: 999px;
+      padding: 4px 12px; font-size: 13px; font-weight: 700;
+      opacity: 0.55;
+    }
+
+    /* Minimal < and > Stage Navigation */
+    .edge-nav {
+      position: fixed; top: 50%; transform: translateY(-50%);
+      z-index: 45; width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(34, 3, 6, 0.55); color: #ffe7a8;
+      border: 1.5px solid rgba(245, 205, 107, 0.65);
+      font-size: 24px; line-height: 1; font-weight: 700; cursor: pointer;
+      opacity: 0.25; transition: opacity 0.22s ease, transform 0.15s ease, background 0.15s ease;
+      backdrop-filter: blur(6px);
+      user-select: none;
+    }
+    .edge-nav:hover {
+      opacity: 0.96; background: #f5cd6b; color: #460206;
+      transform: translateY(-50%) scale(1.06);
+    }
+    #prevStageBtn { left: 12px; }
+    #nextStageBtn { right: 12px; }
+    body.on-quiz .edge-nav {
+      top: 14px; transform: none;
+      background: rgba(155, 28, 56, 0.18); color: #9b1c38;
+      border-color: rgba(155, 28, 56, 0.45);
+    }
+    body.on-quiz .edge-nav:hover {
+      background: #9b1c38; color: #fff;
+      transform: scale(1.06);
+    }
+
+    /* First-Click Start Curtain so Audio Autoplay Works Smoothly */
+    #startGate {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(30, 2, 5, 0.88);
+      backdrop-filter: blur(8px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      padding: 24px;
+    }
+    #startGate h1 { font-size: clamp(28px, 4vw, 48px); color: #f5cd6b; margin-bottom: 10px; }
+    #startGate p { font-size: 18px; color: #ffe8c2; margin-bottom: 26px; }
+    .start-btn {
+      padding: 16px 42px; border-radius: 999px;
+      background: linear-gradient(135deg, #fce28c, #d49422);
+      color: #460206; border: 2px solid #fff6d9;
+      font-family: inherit; font-weight: 700; font-size: 20px; cursor: pointer;
+      box-shadow: 0 0 35px rgba(245, 205, 107, 0.55);
+    }
+    .start-btn:hover { transform: scale(1.04); }
+  </style>
+</head>
+<body>
+  <!-- Shared Audio Element for Banner / Game Music -->
+  <audio id="bgm" loop></audio>
+  <input id="customMediaPicker" type="file" accept="audio/*,video/*" style="display:none" onchange="handleCustomMedia(event)" />
+
+  <!-- Start Gate -->
+  <div id="startGate">
+    <h1>TIỆC TẤT NIÊN 2027 • FUKANG TECHNOLOGY</h1>
+    <p>FATP-PE-EMD · Bấm nút bên dưới để mở khóa âm thanh và bắt đầu trình chiếu từ Chặng 1</p>
+    <button class="start-btn" onclick="beginShow()">▶ BẮT ĐẦU CHƯƠNG TRÌNH (F11 Toàn Màn Hình)</button>
+  </div>
+
+  <!-- Minimal < and > Stage Navigation -->
+  <button id="prevStageBtn" class="edge-nav" onclick="prevStage()" title="Chặng trước">‹</button>
+  <button id="nextStageBtn" class="edge-nav" onclick="nextStage()" title="Chặng sau">›</button>
+
+  <!-- Layer 1: Banner Video (Seamless Circular Loop) -->
+  <video id="bannerPlayer" src="/assets/banner_loop.mp4" preload="auto" autoplay muted loop playsinline></video>
+
+  <!-- Layer 2: Embedded Iframe (Goat Race / Quiz 20 / Game 3) -->
+  <iframe id="subFrame" allow="autoplay"></iframe>
+
+  <!-- Layer 3: Feature Video (Video Tri Ân) -->
+  <div id="videoStage">
+    <video id="featureVideo" controls playsinline></video>
+    <div id="videoEmpty" class="video-empty" style="display:none;">
+      <h2>🎬 CHỜ VIDEO TRI ÂN</h2>
+      <p>Chép file <strong>tri_an.mp4</strong> (hoặc <strong>trian.mp4</strong>) vào thư mục <code>Desktop\video</code>, hoặc chọn nhanh file từ máy:</p>
+      <button class="start-btn" style="padding:10px 24px;font-size:16px;" onclick="pickCustom('featureVideo')">+ Chọn Video Tri Ân từ máy</button>
+    </div>
+  </div>
+
+  <!-- Layer 4: Rules Stage (Game 1, Game 2 + muted video, Game 3 + muted video) -->
+  <div id="rulesStage">
+    <div class="rules-wrap">
+      <div class="rules-card">
+        <div>
+          <div id="rBadge" class="rules-badge"></div>
+          <div id="rTitle" class="rules-title"></div>
+          <div id="rCnTitle" class="rules-cn-title"></div>
+          <div id="rList" class="rules-list"></div>
+        </div>
+        <button class="rules-cta" onclick="nextStage()">Bắt đầu chơi ngay ›</button>
+      </div>
+      <div id="rMediaWrap" class="rules-media" style="display:none;">
+        <video id="rVideo" autoplay muted loop playsinline></video>
+        <div id="rMediaEmpty" class="rules-media-empty" style="display:none;">
+          <p style="font-weight:700;color:#a31c36;margin-bottom:8px;">Chưa thấy video mẫu hướng dẫn</p>
+          <p id="rMediaHint" style="font-size:14px;margin-bottom:12px;"></p>
+          <button class="nav-btn" style="background:#a31c36;color:#fff;" onclick="pickCustom('ruleVideo')">+ Chọn video hướng dẫn từ máy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Layer 5: Minimal Read-only Counter Pill for Game 2 -->
+  <div id="g2Badge">♪ 0 / 7</div>
+
+
+
+  <script>
+    const GAME2_TRACKS = [
+      { label: "Bài 1", src: "/video/game2.1.mp4" },
+      { label: "Bài 2", src: "/video/game2.2.mp4" },
+      { label: "Bài 3", src: "/video/game2.3.mp4" },
+      { label: "Bài 4", src: "/video/game2.4.mp4" }
+    ];
+
+    const STAGES = [
+      { name: "1. Banner Tết (Nhạc Tết)", kind: "banner", audioCandidates: ["nhac banner 1.mp4", "nhac banner 1.mp3"], audioLabel: "Nhạc Banner 1" },
+      { name: "2. Banner 2 (Nhạc MC)", kind: "banner", audioCandidates: ["nhac mc.mp4", "nhac mc", "nhac mc.mp3", "nhac banner 2.mp4", "nhac banner 2.mp3", "nhac_banner_2.mp4"], audioLabel: "Nhạc MC" },
+      { name: "3. Đua Dê Tương Tác QR", kind: "iframe", url: "/race" },
+      { name: "4. Banner Vinh Danh", kind: "banner", audioCandidates: ["nhac vinhdanh.mp4", "nhac vinhdanh.mp3"], audioLabel: "Nhạc Vinh Danh" },
+      { name: "5. Banner Chuyển Tiếp (Nhạc MC)", kind: "banner", audioCandidates: ["nhac mc.mp4", "nhac mc", "nhac mc.mp3", "nhac chuyen.mp3", "nhac chuyen.mp4"], audioLabel: "Nhạc MC" },
+      { name: "6. Video Tri Ân", kind: "video", videoCandidates: ["tri_an.mp4", "trian.mp4", "video_tri_an.mp4"] },
+      { name: "7. Banner Chuyển Tiếp (Nhạc MC Sau Tri Ân)", kind: "banner", audioCandidates: ["nhac mc.mp4", "nhac mc", "nhac mc.mp3", "nhac chuyen.mp3", "nhac chuyen.mp4"], audioLabel: "Nhạc MC" },
+      {
+        name: "8. Luật chơi Trò chơi 1", kind: "rules",
+        badge: "TRÒ CHƠI 1 · 游戏一",
+        title: "Thử Thách Bất Ngờ — 20 Câu Hỏi",
+        cnTitle: "趣味问答大挑战（20道越中双语题）",
+        rules: [
+          { vn: "1. Gồm 20 câu hỏi kết hợp: Đố mẹo, Nhìn hình/Video, Nghe nhạc đoán bài & Tình huống công sở.", cn: "共20道题：趣味脑筋急转弯、看图/视频猜词、听歌猜名及职场情景题。" },
+          { vn: "2. MC đọc xong câu hỏi hoặc hết đoạn nhạc/clip, người giơ tay nhanh nhất giành quyền trả lời.", cn: "主持人读完题或播放完片段后，举手最快者获得答题权。" },
+          { vn: "3. Trả lời đúng nhận ngay quà/lì xì may mắn; câu tình huống do Sếp và tiếng vỗ tay chấm điểm!", cn: "答对即领幸运礼品/红包；职场情景题由老板与全场掌声决定胜者！" },
+          { vn: "4. Không tra điện thoại — khuyến khích đồng nghiệp Việt & Trung hỗ trợ nhau cùng thắng!", cn: "禁止使用手机搜索——鼓励越中同事组队互助赢大奖！" }
+        ]
+      },
+      { name: "9. Trò chơi 1: 20 Câu Hỏi", kind: "iframe", url: "/quiz" },
+      { name: "10. Banner Tết (Nhạc Xổ Số 1)", kind: "banner", audioCandidates: ["nhac xoso.mp4", "nhac xoso.mp3"], audioLabel: "Nhạc Xổ Số" },
+      {
+        name: "11. Luật chơi Trò chơi 2 (Kèm clip mẫu)", kind: "rules",
+        badge: "TRÒ CHƠI 2 · 游戏二",
+        title: "Trao Quà Theo Nhạc",
+        cnTitle: "音乐传宝夺好礼（听音乐传礼物）",
+        videoCandidates: ["game2.mp4"],
+        videoHint: "Đang tìm file Desktop\\video\\game2.mp4",
+        rules: [
+          { vn: "1. Người chơi đứng thành hàng trên sân khấu, vừa nhún nhảy theo nhạc vừa chuyền hộp quà cho nhau.", cn: "参赛者上台排成一排，随音乐节拍舞动并依次传递礼盒。" },
+          { vn: "2. Khi nhạc bất ngờ TẠM DỪNG, người đang giữ hộp quà trên tay sẽ nhận quà / thực hiện thử thách!", cn: "音乐突然暂停时，手中拿着礼盒的人即获得奖励或完成小挑战！" },
+          { vn: "3. Mỗi lượt chơi sẽ có tổng cộng 7 lần dừng nhạc liên tiếp — tập trung hết cỡ khi nhạc chuẩn bị tắt!", cn: "每轮游戏共暂停7次音乐——音乐随时可能停止，请高度集中！" }
+        ]
+      },
+      { name: "12. Trò chơi 2: Banner + 4 List Nhạc", kind: "game2" },
+      { name: "13. Banner Tết (Nhạc Xổ Số 2)", kind: "banner", audioCandidates: ["nhac xoso.mp4", "nhac xoso.mp3"], audioLabel: "Nhạc Xổ Số" },
+      {
+        name: "14. Luật chơi Trò chơi 3 (Kèm clip mẫu)", kind: "rules",
+        badge: "TRÒ CHƠI 3 · 游戏三",
+        title: "Tìm Con Số Bí Ẩn (1 – 100)",
+        cnTitle: "眼疾手快找数字（100个随机数字）",
+        videoCandidates: ["game3.mp4"],
+        videoHint: "Chép file game3.mp4 vào Desktop\\video hoặc chọn file từ máy.",
+        rules: [
+          { vn: "1. Trên màn hình hiển thị 100 con số (từ 1 đến 100) được sắp xếp hoàn toàn ngẫu nhiên.", cn: "大屏幕上将随机打乱显示1到100共100个数字。" },
+          { vn: "2. MC công bố con số cần tìm — người chơi nhanh mắt tìm đúng số đó và KHOANH TRÒN lại trên màn hình!", cn: "主持人公布目标数字后，玩家需快速找到并用红圈圈出该数字！" },
+          { vn: "3. Ai tìm và khoanh chính xác nhanh nhất theo đồng hồ bấm giờ sẽ giành chiến thắng!", cn: "在最短时间内准确圈出目标数字的选手获胜！" }
+        ]
+      },
+      { name: "15. Trò chơi 3: Bảng 100 Số Ngẫu Nhiên", kind: "iframe", url: "/game3", audioCandidates: ["nhac game3.mp4", "nhac game3.mp3", "nhac_game3.mp3"], audioLabel: "Nhạc Game 3" },
+      { name: "16. Banner Tết (Nhạc Xổ Số Cuối)", kind: "banner", audioCandidates: ["nhac xoso.mp4", "nhac xoso.mp3"], audioLabel: "Nhạc Xổ Số" }
+    ];
+
+    let availableVideos = [];
+    let currentStage = 0;
+    let started = false;
+    let pickTarget = null;
+    const customMedia = {}; // stageIdx -> objectURL
+    let g2TrackIdx = 0;
+    let g2Pauses = 0;
+
+    const $ = (id) => document.getElementById(id);
+    const bgm = $("bgm");
+    const banner = $("bannerPlayer");
+
+
+
+    async function refreshVideoList() {
+      try {
+        const r = await fetch("/api/video_list", { cache: "no-store" });
+        const d = await r.json();
+        availableVideos = d.files || [];
+      } catch (e) {}
+    }
+
+    function matchCandidate(candidates) {
+      if (!candidates) return null;
+      for (const c of candidates) {
+        const found = availableVideos.find(f => f.toLowerCase() === c.toLowerCase());
+        if (found) return "/video/" + encodeURIComponent(found);
+      }
+      return null;
+    }
+
+    function stopAllAudio() {
+      bgm.pause();
+      bgm.removeAttribute("src");
+    }
+
+    async function applyStage() {
+      await refreshVideoList();
+      const s = STAGES[currentStage];
+      document.body.classList.toggle("on-quiz", s.url === "/quiz");
+
+      // Reset layers
+      $("subFrame").style.display = "none";
+      $("subFrame").src = "about:blank";
+      $("videoStage").style.display = "none";
+      $("featureVideo").pause();
+      $("rulesStage").style.display = "none";
+      $("rVideo").pause();
+      $("g2Badge").style.display = "none";
+
+      // Keep banner running seamlessly across banner/game2 stages!
+      if (s.kind === "banner" || s.kind === "game2") {
+        banner.style.display = "block";
+        banner.play().catch(() => {});
+      } else {
+        banner.style.display = "none";
+      }
+
+      if (s.kind === "banner") {
+        bgm.loop = true;
+        const src = customMedia[currentStage] || matchCandidate(s.audioCandidates);
+        if (src) {
+          if (bgm.getAttribute("data-src") !== src) {
+            bgm.src = src; bgm.setAttribute("data-src", src);
+          }
+          if (started) bgm.play().catch(() => {});
+        } else {
+          bgm.pause(); bgm.removeAttribute("data-src");
+        }
+      } else if (s.kind === "iframe") {
+        stopAllAudio();
+        $("subFrame").style.display = "block";
+        if (s.localUrl) {
+          fetch("/api/local_yep")
+            .then(r => r.json())
+            .then(d => { $("subFrame").src = d.ready ? s.localUrl : s.url; })
+            .catch(() => { $("subFrame").src = s.url; });
+        } else {
+          $("subFrame").src = s.url;
+        }
+        if (s.audioCandidates) {
+          const src = customMedia[currentStage] || matchCandidate(s.audioCandidates);
+          if (src) {
+            bgm.src = src; bgm.setAttribute("data-src", src);
+            if (started) bgm.play().catch(() => {});
+          }
+        }
+      } else if (s.kind === "video") {
+        stopAllAudio();
+        $("videoStage").style.display = "flex";
+        const src = customMedia[currentStage] || matchCandidate(s.videoCandidates);
+        if (src) {
+          $("featureVideo").src = src;
+          $("featureVideo").style.display = "block";
+          $("videoEmpty").style.display = "none";
+          if (started) $("featureVideo").play().catch(() => {});
+        } else {
+          $("featureVideo").style.display = "none";
+          $("videoEmpty").style.display = "block";
+        }
+      } else if (s.kind === "rules") {
+        stopAllAudio();
+        $("rulesStage").style.display = "flex";
+        $("rBadge").textContent = s.badge;
+        $("rTitle").textContent = s.title;
+        $("rCnTitle").textContent = s.cnTitle;
+        const list = $("rList");
+        list.innerHTML = "";
+        s.rules.forEach(item => {
+          const d = document.createElement("div");
+          d.className = "rule-item";
+          d.innerHTML = `<div class="rule-vn">${item.vn}</div><div class="rule-cn">${item.cn}</div>`;
+          list.appendChild(d);
+        });
+
+        if (s.videoCandidates) {
+          $("rMediaWrap").style.display = "flex";
+          const vsrc = customMedia[currentStage] || matchCandidate(s.videoCandidates);
+          if (vsrc) {
+            $("rVideo").src = vsrc;
+            $("rVideo").muted = true; // Never play audio from instruction video!
+            $("rVideo").style.display = "block";
+            $("rMediaEmpty").style.display = "none";
+            $("rVideo").play().catch(() => {});
+          } else {
+            $("rVideo").style.display = "none";
+            $("rMediaEmpty").style.display = "block";
+            $("rMediaHint").textContent = s.videoHint || "";
+          }
+        } else {
+          $("rMediaWrap").style.display = "none";
+        }
+      } else if (s.kind === "game2") {
+        g2Pauses = 0;
+        g2HasPlayed = false;
+        bgm.loop = false;
+        $("g2Badge").style.display = "block";
+        $("g2Badge").textContent = "♪ Dừng: 0 / 7";
+        const startIdx = Math.floor(Math.random() * GAME2_TRACKS.length);
+        selectGame2Track(startIdx, false);
+      }
+    }
+
+    function beginShow() {
+      started = true;
+      $("startGate").style.display = "none";
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      window.focus();
+      applyStage();
+    }
+
+    function goStage(idx) {
+      currentStage = Math.max(0, Math.min(STAGES.length - 1, idx));
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      window.focus();
+      applyStage();
+    }
+    function nextStage() {
+      if (!started) { started = true; $("startGate").style.display = "none"; }
+      goStage((currentStage + 1) % STAGES.length);
+    }
+    function prevStage() {
+      if (!started) { started = true; $("startGate").style.display = "none"; }
+      goStage((currentStage - 1 + STAGES.length) % STAGES.length);
+    }
+
+    function toggleBgm() {
+      if (!bgm.src) return;
+      if (bgm.paused) bgm.play().catch(() => {});
+      else bgm.pause();
+    }
+
+    // Game 2 Controls (Auto-pick tracks + Space pause/play + lock after 7 stops)
+    let g2HasPlayed = false;
+
+    bgm.addEventListener("ended", () => {
+      if (STAGES[currentStage] && STAGES[currentStage].kind === "game2" && g2Pauses < 7) {
+        selectGame2Track((g2TrackIdx + 1) % GAME2_TRACKS.length, false);
+      }
+    });
+
+    function selectGame2Track(i, keepPaused = false) {
+      g2TrackIdx = ((i % GAME2_TRACKS.length) + GAME2_TRACKS.length) % GAME2_TRACKS.length;
+      const src = GAME2_TRACKS[g2TrackIdx].src;
+      bgm.src = src; bgm.setAttribute("data-src", src);
+      if (!keepPaused && started && g2Pauses < 7) {
+        bgm.play().then(() => { g2HasPlayed = true; }).catch(() => {});
+      } else {
+        bgm.pause();
+      }
+    }
+
+    function toggleGame2Music() {
+      if (g2Pauses >= 7) {
+        bgm.pause();
+        return;
+      }
+      if (!started) {
+        started = true;
+        $("startGate").style.display = "none";
+      }
+      if (!bgm.src) selectGame2Track(Math.floor(Math.random() * GAME2_TRACKS.length), true);
+      if (bgm.paused) {
+        if (g2HasPlayed) {
+          // Auto-switch to next track for the next turn
+          selectGame2Track((g2TrackIdx + 1) % GAME2_TRACKS.length, false);
+        } else {
+          bgm.play().then(() => { g2HasPlayed = true; }).catch(() => {});
+        }
+      } else {
+        bgm.pause();
+        g2Pauses++;
+        $("g2Badge").textContent = g2Pauses >= 7 ? "♪ Đủ 7 / 7 lần (Đã khóa)" : `♪ Dừng: ${g2Pauses} / 7`;
+      }
+    }
+
+    function pickCustom(target) {
+      pickTarget = target;
+      $("customMediaPicker").click();
+    }
+    function handleCustomMedia(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const url = URL.createObjectURL(f);
+      customMedia[currentStage] = url;
+      e.target.value = "";
+      applyStage();
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === ">" || e.key === "PageDown") { e.preventDefault(); nextStage(); }
+      else if (e.key === "ArrowLeft" || e.key === "<" || e.key === "PageUp") { e.preventDefault(); prevStage(); }
+      else if (STAGES[currentStage].kind === "game2" && (e.code === "Space" || e.key.toLowerCase() === "p")) {
+        e.preventDefault(); toggleGame2Music();
+      } else if (STAGES[currentStage].kind === "game2" && ["1", "2", "3", "4"].includes(e.key)) {
+        e.preventDefault(); selectGame2Track(Number(e.key) - 1, false);
+      } else if (bgm.src && (e.code === "Space" || e.key.toLowerCase() === "p")) {
+        e.preventDefault(); toggleBgm();
+      }
+    });
+
+    const sp = new URLSearchParams(location.search);
+    if (sp.get("stage")) {
+      $("startGate").style.display = "none";
+      goStage(Math.max(0, Math.min(STAGES.length - 1, (parseInt(sp.get("stage"), 10) || 1) - 1)));
+    }
+  </script>
+</body>
+</html>
