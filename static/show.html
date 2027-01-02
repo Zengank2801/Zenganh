@@ -297,7 +297,7 @@
         </div>
         <div id="rList" class="rules-list"></div>
         <div class="rules-foot">
-          <button class="rules-cta" onclick="nextStage()">Bắt đầu chơi ngay · 立即开始 ›</button>
+          <button id="rCta" class="rules-cta" onclick="nextStage()">Bắt đầu chơi ngay · 立即开始 ›</button>
         </div>
       </div>
       <div id="rMediaWrap" class="rules-media" style="display:none;">
@@ -355,7 +355,7 @@
         ]
       },
       { name: "7. Trò chơi 1: 20 Câu Hỏi", kind: "iframe", url: "/quiz" },
-      { name: "8. Banner Nghỉ / Xổ Số 1", kind: "banner", audioCandidates: ["nhac xoso.mp4", "nhac xoso.mp3"], audioLabel: "Nhạc Xổ Số" },
+      { name: "8. Banner Vinh Danh (Sau Game 1)", kind: "banner", audioCandidates: ["nhac vinhdanh.mp4", "nhac vinhdanh.mp3"], audioLabel: "Nhạc Vinh Danh" },
       {
         name: "9. Luật chơi Trò chơi 2 (Kèm clip mẫu)", kind: "rules",
         badge: "TRÒ CHƠI 2 · 游戏二",
@@ -370,22 +370,20 @@
         ]
       },
       { name: "10. Trò chơi 2: Trao Quà Theo Nhạc", kind: "game2" },
-      { name: "11. Banner Nghỉ / Xổ Số 2", kind: "banner", audioCandidates: ["nhac xoso.mp4", "nhac xoso.mp3"], audioLabel: "Nhạc Xổ Số" },
+      { name: "11. Banner Vinh Danh (Sau Game 2)", kind: "banner", audioCandidates: ["nhac vinhdanh.mp4", "nhac vinhdanh.mp3"], audioLabel: "Nhạc Vinh Danh" },
       {
-        name: "12. Luật chơi Trò chơi 3 (Kèm clip mẫu)", kind: "rules",
+        name: "12. Luật chơi Trò chơi 3", kind: "rules",
         badge: "TRÒ CHƠI 3 · 游戏三",
         title: "Tìm Con Số Bí Ẩn (1 – 100)",
         cnTitle: "眼疾手快找数字（100个随机数字）",
-        videoCandidates: ["game3.mp4"],
-        videoHint: "Chép file game3.mp4 vào Desktop\\video hoặc chọn file từ máy.",
+        ctaText: "Sang Banner (Nhạc Tết) · 继续下一环节 ›",
         rules: [
-          { vn: "1. Trên màn hình hiển thị 100 con số (từ 1 đến 100) được sắp xếp hoàn toàn ngẫu nhiên.", cn: "大屏幕上将随机打乱显示1到100共100个数字。" },
-          { vn: "2. MC công bố con số cần tìm — người chơi nhanh mắt tìm đúng số đó và KHOANH TRÒN lại trên màn hình!", cn: "主持人公布目标数字后，玩家需快速找到并用红圈圈出该数字！" },
-          { vn: "3. Ai tìm và khoanh chính xác nhanh nhất theo đồng hồ bấm giờ sẽ giành chiến thắng!", cn: "在最短时间内准确圈出目标数字的选手获胜！" }
+          { vn: "1. Bảng gồm 100 con số (từ 1 đến 100) được sắp xếp hoàn toàn ngẫu nhiên trên bảng chơi thực tế.", cn: "现场游戏板上随机排列1到100共100个数字。" },
+          { vn: "2. MC công bố con số cần tìm — người chơi nhanh mắt tìm đúng số đó và KHOANH TRÒN lại!", cn: "主持人公布目标数字后，玩家需快速找到并圈出该数字！" },
+          { vn: "3. Ai tìm và khoanh chính xác nhanh nhất theo hiệu lệnh của MC sẽ giành chiến thắng!", cn: "在规定时间内最快准确圈出目标数字的选手获胜！" }
         ]
       },
-      { name: "13. Trò chơi 3: Bảng 100 Số Ngẫu Nhiên", kind: "iframe", url: "/game3", audioCandidates: ["nhac game3.mp4", "nhac game3.mp3", "nhac_game3.mp3"], audioLabel: "Nhạc Game 3" },
-      { name: "14. Banner Kết Chương Trình / Xổ Số Cuối", kind: "banner", audioCandidates: ["nhac xoso.mp4", "nhac xoso.mp3"], audioLabel: "Nhạc Xổ Số" }
+      { name: "13. Banner Nhạc Tết / Kết Chương Trình", kind: "banner", audioCandidates: ["nhac banner 1.mp4", "nhac banner 1.mp3"], audioLabel: "Nhạc Tết" }
     ];
 
     let availableVideos = [];
@@ -500,6 +498,7 @@
         $("rBadge").textContent = s.badge;
         $("rTitle").textContent = s.title;
         $("rCnTitle").textContent = s.cnTitle;
+        if ($("rCta")) $("rCta").textContent = s.ctaText || "Bắt đầu chơi ngay · 立即开始 ›";
         const list = $("rList");
         list.innerHTML = "";
         s.rules.forEach((item, idx) => {
