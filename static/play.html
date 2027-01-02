@@ -468,18 +468,23 @@
       animation: softRiseIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .pause-ring {
-      width: 82px; height: 82px; margin: 14px auto 16px; border-radius: 50%;
-      border: 1.5px solid rgba(244, 223, 180, 0.32);
-      border-top-color: #f4dfb4;
+      width: 92px; height: 92px; margin: 14px auto 16px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      font-family: "Charm", "Lora", serif; font-size: 38px; color: #fbf6ec;
+      font-family: "Charm", "Lora", serif; font-size: 40px; color: #fbf6ec;
       position: relative;
-      box-shadow: 0 0 28px rgba(244, 223, 180, 0.22);
+      box-shadow: 0 0 28px rgba(244, 223, 180, 0.24);
+    }
+    .pause-ring::before {
+      content: ""; position: absolute; inset: 0; border-radius: 50%;
+      border: 3px solid rgba(244, 223, 180, 0.2);
+      border-top-color: #fde047;
+      border-right-color: #f4dfb4;
+      animation: spinSlow 5s linear infinite;
     }
     .pause-ring::after {
-      content: ""; position: absolute; inset: -6px; border-radius: 50%;
-      border: 1px dashed rgba(244, 223, 180, 0.36);
-      animation: spinSlow 10s linear infinite;
+      content: ""; position: absolute; inset: -7px; border-radius: 50%;
+      border: 1.5px dashed rgba(244, 223, 180, 0.36);
+      animation: spinSlow 10s linear infinite reverse;
     }
     .pause-title {
       font-family: "Charm", "Lora", serif; font-size: 29px; font-weight: 400;
@@ -1494,8 +1499,8 @@
         runSub: "Cổ vũ Linh Dê hết tốc lực!",
         lockTitle: "Đã Chốt Kết Quả!",
         lockSub: "Mời bạn hướng mắt lên sân khấu đón xem các chú dê về đích & Top 5!",
-        finTitle: "Vinh Danh Top 5 Đua Dê!",
-        finSub: "Cùng hướng mắt lên sân khấu chúc mừng Top 5... Sắp mở Vườn Lộc!",
+        finTitle: "Đã Hoàn Thành Đường Đua!",
+        finSub: "Chờ quay chậm 5 giây để chuẩn bị Gieo Quẻ Đầu Năm... Hãy hướng mắt lên sân khấu chúc mừng Top 5!",
         pauseKicker: "KẾT THÚC ĐƯỜNG ĐUA · FUKANG 2027",
         pickKicker: "HÁI LỘC ĐẦU XUÂN · 2027",
         pickHeading: "Gieo Quẻ Đầu Năm",
@@ -1561,8 +1566,8 @@
         runSub: "全力助力灵羊冲刺！",
         lockTitle: "成绩已锁定！",
         lockSub: "请抬头看大屏幕，共同见证灵羊冲线与前五名诞生！",
-        finTitle: "荣耀揭晓前五名！",
-        finSub: "请看向主舞台祝贺前五名... 即将开启新年抽签！",
+        finTitle: "灵羊冲线成功！",
+        finSub: "请稍候 5 秒准备抽取新年好运签... 同时抬头祝贺大屏幕前五强！",
         pauseKicker: "冲刺结束 · FUKANG 2027",
         pickKicker: "2027 新春求签祈福",
         pickHeading: "抽取新年上上签",
@@ -2325,7 +2330,7 @@
       pauseFortuneArena.classList.remove("hidden");
       document.getElementById("pauseTitle").textContent = PLAY_I18N[currentLang].finTitle;
       document.getElementById("pauseSub").textContent = PLAY_I18N[currentLang].finSub;
-      let sec = 4;
+      let sec = 5;
       document.getElementById("pauseRingVal").textContent = String(sec);
       if (finishPauseTimer) clearInterval(finishPauseTimer);
       finishPauseTimer = setInterval(() => {
@@ -2341,7 +2346,7 @@
           showOngLocPrompt();
           playYearSwap();
         }
-      }, 950);
+      }, 1000);
     }
 
     function updateStatusUI(st) {
@@ -2349,6 +2354,7 @@
       const t = PLAY_I18N[currentLang];
       const tapStageEl = document.getElementById("tapStage");
       if (st === "waiting") {
+        localStorage.removeItem(fortuneKey);
         if (tapStageEl) tapStageEl.classList.remove("active");
         if (finishPauseTimer) { clearInterval(finishPauseTimer); finishPauseTimer = null; }
         finishPauseStartedRound = null;
@@ -2363,6 +2369,7 @@
         tapLabel.textContent = t.waitLabel;
         tapSub.textContent = t.waitSub;
       } else if (st === "countdown") {
+        localStorage.removeItem(fortuneKey);
         if (tapStageEl) tapStageEl.classList.remove("active");
         tapArena.classList.remove("hidden");
         pauseFortuneArena.classList.add("hidden");
@@ -2373,6 +2380,7 @@
         tapLabel.textContent = t.cdLabel;
         tapSub.textContent = t.cdSub;
       } else if (st === "running") {
+        localStorage.removeItem(fortuneKey);
         if (tapStageEl) tapStageEl.classList.add("active");
         tapArena.classList.remove("hidden");
         pauseFortuneArena.classList.add("hidden");
