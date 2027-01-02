@@ -627,6 +627,44 @@
     .agenda-title { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 3px; }
     .agenda-desc { font-size: 12.6px; line-height: 1.7; color: var(--ink-body); margin: 0; }
 
+    /* -------- SECTION 3A: BANQUET MENU (PARCHMENT SILK CARD) -------- */
+    .menu-section { position: relative; padding: 6px 24px 8px; text-align: center; }
+    .menu-card {
+      max-width: 344px; margin: 12px auto 4px; padding: 14px 12px 14px;
+      border: 1px solid rgba(201, 161, 90, 0.56); border-radius: 14px;
+      background: linear-gradient(180deg, rgba(255, 253, 249, 0.94), rgba(251, 245, 234, 0.9));
+      box-shadow: inset 0 0 0 3px rgba(201, 161, 90, 0.1), 0 8px 20px rgba(90, 14, 22, 0.06);
+      text-align: center;
+    }
+    .menu-group-lbl {
+      font-size: 10.5px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase;
+      color: var(--crimson); margin: 4px 0 9px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .menu-group-lbl::before, .menu-group-lbl::after {
+      content: ""; flex: 1; height: 1px; background: rgba(201, 161, 90, 0.35);
+    }
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
+      margin-bottom: 12px;
+    }
+    .menu-item {
+      padding: 7px 6px; border-radius: 9px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(201, 161, 90, 0.28);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .menu-item.featured {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(142, 20, 30, 0.06), rgba(201, 161, 90, 0.14));
+      border-color: rgba(201, 161, 90, 0.55);
+    }
+    .menu-vn { font-size: 12.2px; font-weight: 600; color: var(--ink); line-height: 1.25; }
+    .menu-zh { font-size: 11px; color: var(--crimson); margin-top: 2px; font-family: "Noto Serif SC", serif; }
+    .menu-drinks {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px;
+    }
+
     /* -------- SECTION 3B: COMPACT SPOTLIGHT WISHES + POP-UP MODAL -------- */
     .wishes-section { position: relative; padding: 6px 24px 8px; text-align: center; }
     .wish-spotlight {
@@ -1166,6 +1204,42 @@
         <circle cx="90" cy="13" r="3" fill="#7c121a" />
       </svg>
 
+      <!-- Section 3A: Thực Đơn Tiệc Tất Niên -->
+      <section class="menu-section reveal">
+        <div class="sec-kicker" data-i18n="menuKicker">ẨM THỰC KHAI XUÂN</div>
+        <h2 class="sec-title" data-i18n="menuHeading">Thực Đơn Tiệc Tất Niên</h2>
+
+        <div class="menu-card">
+          <div class="menu-group-lbl" data-i18n="menuFoodLabel">Món Ăn · 精选佳肴</div>
+          <div class="menu-grid">
+            <div class="menu-item featured"><div class="menu-vn">🍲 Lẩu thập cẩm</div><div class="menu-zh">火鍋</div></div>
+            <div class="menu-item"><div class="menu-vn">Cơm rang thập cẩm</div><div class="menu-zh">炒飯</div></div>
+            <div class="menu-item"><div class="menu-vn">Tôm chiên xù</div><div class="menu-zh">蝦</div></div>
+            <div class="menu-item"><div class="menu-vn">Thịt ba chỉ nướng</div><div class="menu-zh">脆皮五花肉</div></div>
+            <div class="menu-item"><div class="menu-vn">Thịt bò súp vang + bánh bao</div><div class="menu-zh">牛肉+饅頭</div></div>
+            <div class="menu-item"><div class="menu-vn">Bò xào măng trúc</div><div class="menu-zh">竹笋炒牛肉</div></div>
+            <div class="menu-item"><div class="menu-vn">Vịt cháy tỏi</div><div class="menu-zh">鸭肉</div></div>
+            <div class="menu-item"><div class="menu-vn">Ngô chiên</div><div class="menu-zh">玉米</div></div>
+            <div class="menu-item"><div class="menu-vn">Khoai lệ phố</div><div class="menu-zh">炸芋頭</div></div>
+            <div class="menu-item"><div class="menu-vn">Dưa chuột</div><div class="menu-zh">黃瓜</div></div>
+            <div class="menu-item"><div class="menu-vn">Lạc luộc</div><div class="menu-zh">煮花生</div></div>
+          </div>
+
+          <div class="menu-group-lbl" data-i18n="menuDrinkLabel">Đồ Uống · 精选饮品</div>
+          <div class="menu-drinks">
+            <div class="menu-item"><div class="menu-vn">Coca</div><div class="menu-zh">可樂</div></div>
+            <div class="menu-item"><div class="menu-vn">Nước lọc</div><div class="menu-zh">白水</div></div>
+            <div class="menu-item"><div class="menu-vn">Rượu</div><div class="menu-zh">酒</div></div>
+          </div>
+        </div>
+      </section>
+
+      <svg class="silk-divider reveal" viewBox="0 0 180 26" aria-hidden="true">
+        <path d="M8,13 Q48,2 90,13 Q132,24 172,13" fill="none" stroke="rgba(142,20,30,0.42)" stroke-width="1.3" />
+        <path d="M8,13 Q48,24 90,13 Q132,2 172,13" fill="none" stroke="rgba(201,161,90,0.65)" stroke-width="1.1" />
+        <circle cx="90" cy="13" r="3" fill="#7c121a" />
+      </svg>
+
       <!-- Section 3B: Compact Rotating Wishes + Pop-up RSVP Modal -->
       <section id="wishesSection" class="wishes-section reveal">
         <div class="sec-kicker" data-i18n="wishKicker">XÁC NHẬN &amp; LỜI CHÚC</div>
@@ -1308,6 +1382,10 @@
         p3Desc: "Đoán Chữ, Đoán Bài Hát và Hát Chuyền Nhạc rộn ràng cùng loạt quà nóng.",
         p4Title: "3 Màn Bốc Thưởng May Mắn",
         p4Desc: "3 lượt rút thăm tay minh bạch săn loạt quà giá trị & Giải Đặc Biệt 2027.",
+        menuKicker: "ẨM THỰC KHAI XUÂN",
+        menuHeading: "Thực Đơn Tiệc Tất Niên",
+        menuFoodLabel: "Món Ăn · 精选佳肴",
+        menuDrinkLabel: "Đồ Uống · 精选饮品",
         wishKicker: "XÁC NHẬN & LỜI CHÚC",
         wishHeading: "Lời Chúc Từ Đồng Đội",
         openWishBtn: "✍️ Gửi lời chúc & Xác nhận",
@@ -1381,6 +1459,10 @@
         p3Desc: "猜词挑战、听歌识曲与音乐传唱接龙轮番上阵赢好礼。",
         p4Title: "三轮现场幸运大抽奖",
         p4Desc: "穿插三轮公开手抽大奖——惊喜好礼与特等奖等您带回家！",
+        menuKicker: "晚宴美馔",
+        menuHeading: "精选晚宴菜单",
+        menuFoodLabel: "精选佳肴 · Món Ăn",
+        menuDrinkLabel: "精选饮品 · Đồ Uống",
         wishKicker: "出席回复 & 新春祝福",
         wishHeading: "同仁新春寄语",
         openWishBtn: "✍️ 确认出席并送祝福",
