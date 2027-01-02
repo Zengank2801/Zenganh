@@ -173,15 +173,17 @@
     }
     .rules-media-empty { text-align: center; padding: 28px 20px; color: #ffe6b8; }
 
-    /* Layer 5: Minimal Read-only Counter Pill for Game 2 (Zero buttons) */
-    #g2Badge {
+    /* Layer 5: Minimal Read-only Counter Pill for Game 2 & Auto-fading Audio Toast */
+    #g2Badge, #bgmToast {
       position: fixed; top: 12px; left: 16px; z-index: 20;
       display: none; pointer-events: none;
-      background: rgba(34, 3, 6, 0.55); color: #ffe7a8;
-      border: 1px solid rgba(245, 205, 107, 0.45); border-radius: 999px;
-      padding: 4px 12px; font-size: 13px; font-weight: 700;
-      opacity: 0.55;
+      background: rgba(34, 3, 6, 0.62); color: #ffe7a8;
+      border: 1px solid rgba(245, 205, 107, 0.5); border-radius: 999px;
+      padding: 5px 14px; font-size: 13px; font-weight: 700;
+      opacity: 0.65; transition: opacity 0.35s ease;
     }
+    #bgmToast { display: block; opacity: 0; }
+    #bgmToast.show { opacity: 0.85; }
 
     /* Minimal < and > Stage Navigation */
     .edge-nav {
@@ -294,8 +296,9 @@
     </div>
   </div>
 
-  <!-- Layer 5: Minimal Read-only Counter Pill for Game 2 -->
+  <!-- Layer 5: Minimal Read-only Counter Pill & Hotkey Audio Toast -->
   <div id="g2Badge">♪ 0 / 7</div>
+  <div id="bgmToast">♪ Nhạc MC</div>
 
 
 
@@ -307,16 +310,21 @@
       { label: "Bài 4", src: "/video/game2.4.mp4" }
     ];
 
+    const HOTKEY_AUDIO = {
+      "1": { label: "Nhạc MC", candidates: ["nhac mc.mp4", "nhac mc", "nhac mc.mp3", "nhac banner 2.mp4"], fallback: "/video/nhac%20mc.mp4" },
+      "2": { label: "Nhạc Xổ Số", candidates: ["nhac xoso.mp4", "nhac xoso.mp3"], fallback: "/video/nhac%20xoso.mp4" },
+      "3": { label: "Nhạc Vinh Danh", candidates: ["nhac vinhdanh.mp4", "nhac vinhdanh.mp3"], fallback: "/video/nhac%20vinhdanh.mp4" },
+      "4": { label: "Nhạc Tết", candidates: ["nhac banner 1.mp4", "nhac banner 1.mp3"], fallback: "/video/nhac%20banner%201.mp4" }
+    };
+
     const STAGES = [
-      { name: "1. Banner Tết (Nhạc Tết)", kind: "banner", audioCandidates: ["nhac banner 1.mp4", "nhac banner 1.mp3"], audioLabel: "Nhạc Banner 1" },
-      { name: "2. Banner 2 (Nhạc MC)", kind: "banner", audioCandidates: ["nhac mc.mp4", "nhac mc", "nhac mc.mp3", "nhac banner 2.mp4", "nhac banner 2.mp3", "nhac_banner_2.mp4"], audioLabel: "Nhạc MC" },
-      { name: "3. Đua Dê Tương Tác QR", kind: "iframe", url: "/race" },
-      { name: "4. Banner Chuyển Tiếp (Nhạc MC)", kind: "banner", audioCandidates: ["nhac mc.mp4", "nhac mc", "nhac mc.mp3", "nhac chuyen.mp3", "nhac chuyen.mp4"], audioLabel: "Nhạc MC" },
-      { name: "5. Video Tri Ân", kind: "video", videoCandidates: ["tri_an.mp4", "trian.mp4", "video_tri_an.mp4"] },
-      { name: "6. Banner Chuyển Tiếp (Nhạc MC Sau Tri Ân)", kind: "banner", audioCandidates: ["nhac mc.mp4", "nhac mc", "nhac mc.mp3", "nhac chuyen.mp3", "nhac chuyen.mp4"], audioLabel: "Nhạc MC" },
-      { name: "7. Banner Tĩnh (Không Nhạc)", kind: "banner", staticBanner: true, audioCandidates: null, audioLabel: "Không nhạc" },
+      { name: "1. Banner Mở Màn (Phím 1 MC · 2 Xổ Số · 3 Vinh Danh · 4 Nhạc Tết · 0 Tắt)", kind: "banner", audioCandidates: ["nhac banner 1.mp4", "nhac banner 1.mp3"], audioLabel: "Nhạc Tết" },
+      { name: "2. Đua Dê Tương Tác QR", kind: "iframe", url: "/race" },
+      { name: "3. Banner Nghỉ (Sau Trao Thưởng)", kind: "banner", audioCandidates: ["nhac mc.mp4", "nhac mc", "nhac mc.mp3", "nhac chuyen.mp3", "nhac chuyen.mp4"], audioLabel: "Nhạc MC" },
+      { name: "4. Video Tri Ân", kind: "video", videoCandidates: ["tri_an.mp4", "trian.mp4", "video_tri_an.mp4"] },
+      { name: "5. Banner Chờ Trước Game 1", kind: "banner", audioCandidates: ["nhac mc.mp4", "nhac mc", "nhac mc.mp3", "nhac chuyen.mp3", "nhac chuyen.mp4"], audioLabel: "Nhạc MC" },
       {
-        name: "8. Luật chơi Trò chơi 1", kind: "rules",
+        name: "6. Luật chơi Trò chơi 1", kind: "rules",
         badge: "TRÒ CHƠI 1 · 游戏一",
         title: "Thử Thách Bất Ngờ — 20 Câu Hỏi",
         cnTitle: "趣味问答大挑战（20道越中双语题）",
@@ -327,10 +335,10 @@
           { vn: "4. Không tra điện thoại — khuyến khích đồng nghiệp Việt & Trung hỗ trợ nhau cùng thắng!", cn: "禁止使用手机搜索——鼓励越中同事组队互助赢大奖！" }
         ]
       },
-      { name: "9. Trò chơi 1: 20 Câu Hỏi", kind: "iframe", url: "/quiz" },
-      { name: "10. Banner Tết (Nhạc Xổ Số 1)", kind: "banner", audioCandidates: ["nhac xoso.mp4", "nhac xoso.mp3"], audioLabel: "Nhạc Xổ Số" },
+      { name: "7. Trò chơi 1: 20 Câu Hỏi", kind: "iframe", url: "/quiz" },
+      { name: "8. Banner Nghỉ / Xổ Số 1", kind: "banner", audioCandidates: ["nhac xoso.mp4", "nhac xoso.mp3"], audioLabel: "Nhạc Xổ Số" },
       {
-        name: "11. Luật chơi Trò chơi 2 (Kèm clip mẫu)", kind: "rules",
+        name: "9. Luật chơi Trò chơi 2 (Kèm clip mẫu)", kind: "rules",
         badge: "TRÒ CHƠI 2 · 游戏二",
         title: "Trao Quà Theo Nhạc",
         cnTitle: "音乐传宝夺好礼（听音乐传礼物）",
@@ -342,10 +350,10 @@
           { vn: "3. Mỗi lượt chơi sẽ có tổng cộng 7 lần dừng nhạc liên tiếp — tập trung hết cỡ khi nhạc chuẩn bị tắt!", cn: "每轮游戏共暂停7次音乐——音乐随时可能停止，请高度集中！" }
         ]
       },
-      { name: "12. Trò chơi 2: Banner + 4 List Nhạc", kind: "game2" },
-      { name: "13. Banner Tết (Nhạc Xổ Số 2)", kind: "banner", audioCandidates: ["nhac xoso.mp4", "nhac xoso.mp3"], audioLabel: "Nhạc Xổ Số" },
+      { name: "10. Trò chơi 2: Trao Quà Theo Nhạc", kind: "game2" },
+      { name: "11. Banner Nghỉ / Xổ Số 2", kind: "banner", audioCandidates: ["nhac xoso.mp4", "nhac xoso.mp3"], audioLabel: "Nhạc Xổ Số" },
       {
-        name: "14. Luật chơi Trò chơi 3 (Kèm clip mẫu)", kind: "rules",
+        name: "12. Luật chơi Trò chơi 3 (Kèm clip mẫu)", kind: "rules",
         badge: "TRÒ CHƠI 3 · 游戏三",
         title: "Tìm Con Số Bí Ẩn (1 – 100)",
         cnTitle: "眼疾手快找数字（100个随机数字）",
@@ -357,8 +365,8 @@
           { vn: "3. Ai tìm và khoanh chính xác nhanh nhất theo đồng hồ bấm giờ sẽ giành chiến thắng!", cn: "在最短时间内准确圈出目标数字的选手获胜！" }
         ]
       },
-      { name: "15. Trò chơi 3: Bảng 100 Số Ngẫu Nhiên", kind: "iframe", url: "/game3", audioCandidates: ["nhac game3.mp4", "nhac game3.mp3", "nhac_game3.mp3"], audioLabel: "Nhạc Game 3" },
-      { name: "16. Banner Tết (Nhạc Xổ Số Cuối)", kind: "banner", audioCandidates: ["nhac xoso.mp4", "nhac xoso.mp3"], audioLabel: "Nhạc Xổ Số" }
+      { name: "13. Trò chơi 3: Bảng 100 Số Ngẫu Nhiên", kind: "iframe", url: "/game3", audioCandidates: ["nhac game3.mp4", "nhac game3.mp3", "nhac_game3.mp3"], audioLabel: "Nhạc Game 3" },
+      { name: "14. Banner Kết Chương Trình / Xổ Số Cuối", kind: "banner", audioCandidates: ["nhac xoso.mp4", "nhac xoso.mp3"], audioLabel: "Nhạc Xổ Số" }
     ];
 
     let availableVideos = [];
@@ -628,13 +636,44 @@
       applyStage();
     }
 
+    let bgmToastTimer = null;
+    function showBgmToast(txt) {
+      const el = $("bgmToast");
+      if (!el) return;
+      el.textContent = txt;
+      el.classList.add("show");
+      if (bgmToastTimer) clearTimeout(bgmToastTimer);
+      bgmToastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function playHotkeyTrack(key) {
+      if (!started) { started = true; $("startGate").style.display = "none"; }
+      if (key === "0") {
+        stopAllAudio();
+        showBgmToast("🔇 Đã tắt nhạc");
+        return;
+      }
+      const spec = HOTKEY_AUDIO[key];
+      if (!spec) return;
+      const src = matchCandidate(spec.candidates) || spec.fallback;
+      bgm.loop = true;
+      if (bgm.getAttribute("data-src") !== src) {
+        bgm.src = src; bgm.setAttribute("data-src", src);
+      } else {
+        bgm.currentTime = 0;
+      }
+      bgm.play().catch(() => {});
+      showBgmToast(`♪ ${spec.label}`);
+    }
+
     window.addEventListener("keydown", (e) => {
+      const kind = STAGES[currentStage].kind;
       if (e.key === "ArrowRight" || e.key === ">" || e.key === "PageDown") { e.preventDefault(); nextStage(); }
       else if (e.key === "ArrowLeft" || e.key === "<" || e.key === "PageUp") { e.preventDefault(); prevStage(); }
-      else if (STAGES[currentStage].kind === "game2" && (e.code === "Space" || e.key.toLowerCase() === "p")) {
+      else if (kind === "game2" && (e.code === "Space" || e.key.toLowerCase() === "p")) {
         e.preventDefault(); toggleGame2Music();
-      } else if (STAGES[currentStage].kind === "game2" && ["1", "2", "3", "4"].includes(e.key)) {
-        e.preventDefault(); selectGame2Track(Number(e.key) - 1, false);
+      } else if ((kind === "banner" || kind === "rules") && (e.key in HOTKEY_AUDIO || e.key === "0")) {
+        e.preventDefault(); playHotkeyTrack(e.key);
       } else if (bgm.src && (e.code === "Space" || e.key.toLowerCase() === "p")) {
         e.preventDefault(); toggleBgm();
       }
