@@ -5,8 +5,8 @@
   "eventDate": "Bắc Ninh, ngày 03 tháng 01 năm 2027",
   "race": {
     "videoFile": "/media/yep.mp4",
-    "tapLockTimeSec": 71.5,
-    "freezeBannerTimeSec": 77.5,
+    "tapLockTimeSec": 55.5,
+    "freezeBannerTimeSec": 62.5,
     "topCount": 5,
     "maxTapsPerSec": 20
   },
