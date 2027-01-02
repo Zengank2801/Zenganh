@@ -173,16 +173,32 @@
     }
     .rules-media-empty { text-align: center; padding: 28px 20px; color: #ffe6b8; }
 
-    /* Layer 5: Minimal Read-only Counter Pill for Game 2 & Auto-fading Audio Toast */
-    #g2Badge, #bgmToast {
-      position: fixed; top: 12px; left: 16px; z-index: 20;
-      display: none; pointer-events: none;
-      background: rgba(34, 3, 6, 0.62); color: #ffe7a8;
-      border: 1px solid rgba(245, 205, 107, 0.5); border-radius: 999px;
-      padding: 5px 14px; font-size: 13px; font-weight: 700;
-      opacity: 0.65; transition: opacity 0.35s ease;
+    /* Layer 5: Minimal Corner Counter & Next-Track Button for Game 2 + Audio Toast */
+    #g2Controls {
+      position: fixed; top: 12px; left: 16px; z-index: 25;
+      display: none; align-items: center; gap: 8px;
     }
-    #bgmToast { display: block; opacity: 0; }
+    #g2Badge, #bgmToast {
+      background: rgba(34, 3, 6, 0.72); color: #ffe7a8;
+      border: 1px solid rgba(245, 205, 107, 0.52); border-radius: 999px;
+      padding: 5px 14px; font-size: 13px; font-weight: 700;
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+    #g2NextBtn {
+      background: rgba(68, 7, 14, 0.78); color: #ffe7a8;
+      border: 1px solid rgba(245, 205, 107, 0.65); border-radius: 999px;
+      padding: 5px 12px; font-size: 12px; font-weight: 700;
+      cursor: pointer; backdrop-filter: blur(6px);
+      opacity: 0.72; transition: opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    #g2NextBtn:hover {
+      opacity: 1; background: #f5cd6b; color: #460206;
+    }
+    #bgmToast {
+      position: fixed; top: 12px; left: 16px; z-index: 20;
+      display: block; opacity: 0; transition: opacity 0.35s ease;
+    }
     #bgmToast.show { opacity: 0.85; }
 
     /* Minimal < and > Stage Navigation */
@@ -296,8 +312,11 @@
     </div>
   </div>
 
-  <!-- Layer 5: Minimal Read-only Counter Pill & Hotkey Audio Toast -->
-  <div id="g2Badge">♪ 0 / 7</div>
+  <!-- Layer 5: Minimal Corner Counter & Next-Track Button for Game 2 + Hotkey Audio Toast -->
+  <div id="g2Controls">
+    <div id="g2Badge">♪ Bài 1 - 0 / 7</div>
+    <button id="g2NextBtn" type="button" onclick="nextGame2Track(event)" title="Chuyển sang bài tiếp theo cho lượt chơi mới">⏭ Chuyển bài</button>
+  </div>
   <div id="bgmToast">♪ Nhạc MC</div>
 
 
@@ -418,7 +437,7 @@
       $("featureVideo").pause();
       $("rulesStage").style.display = "none";
       $("rVideo").pause();
-      $("g2Badge").style.display = "none";
+      $("g2Controls").style.display = "none";
 
       // Keep banner running seamlessly across banner/game2 stages!
       if (s.kind === "banner" || s.kind === "game2") {
@@ -510,12 +529,9 @@
         }
       } else if (s.kind === "game2") {
         g2Pauses = 0;
-        g2HasPlayed = false;
-        bgm.loop = false;
-        $("g2Badge").style.display = "block";
-        $("g2Badge").textContent = "♪ Dừng: 0 / 7";
-        const startIdx = Math.floor(Math.random() * GAME2_TRACKS.length);
-        selectGame2Track(startIdx, false);
+        bgm.loop = true;
+        $("g2Controls").style.display = "flex";
+        selectGame2Track(0, false);
       }
     }
 
@@ -580,24 +596,41 @@
       else bgm.pause();
     }
 
-    // Game 2 Controls (Auto-pick tracks + Space pause/play + lock after 7 stops)
-    let g2HasPlayed = false;
-
-    bgm.addEventListener("ended", () => {
-      if (STAGES[currentStage] && STAGES[currentStage].kind === "game2" && g2Pauses < 7) {
-        selectGame2Track((g2TrackIdx + 1) % GAME2_TRACKS.length, false);
-      }
-    });
+    // Game 2 Controls (Single track per turn + Space pause/resume + lock after 7 stops + corner Next Track button)
+    function updateGame2Badge() {
+      const label = GAME2_TRACKS[g2TrackIdx].label;
+      $("g2Badge").textContent = g2Pauses >= 7
+        ? `♪ ${label} - Đủ 7 / 7 (Đã dừng)`
+        : `♪ ${label} - ${g2Pauses} / 7`;
+    }
 
     function selectGame2Track(i, keepPaused = false) {
       g2TrackIdx = ((i % GAME2_TRACKS.length) + GAME2_TRACKS.length) % GAME2_TRACKS.length;
       const src = GAME2_TRACKS[g2TrackIdx].src;
-      bgm.src = src; bgm.setAttribute("data-src", src);
+      bgm.loop = true;
+      if (bgm.getAttribute("data-src") !== src) {
+        bgm.src = src; bgm.setAttribute("data-src", src);
+      } else {
+        bgm.currentTime = 0;
+      }
+      updateGame2Badge();
       if (!keepPaused && started && g2Pauses < 7) {
-        bgm.play().then(() => { g2HasPlayed = true; }).catch(() => {});
+        bgm.play().catch(() => {});
       } else {
         bgm.pause();
       }
+    }
+
+    function nextGame2Track(e) {
+      if (e) e.stopPropagation();
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      window.focus();
+      if (!started) {
+        started = true;
+        $("startGate").style.display = "none";
+      }
+      g2Pauses = 0;
+      selectGame2Track(g2TrackIdx + 1, false);
     }
 
     function toggleGame2Music() {
@@ -609,18 +642,13 @@
         started = true;
         $("startGate").style.display = "none";
       }
-      if (!bgm.src) selectGame2Track(Math.floor(Math.random() * GAME2_TRACKS.length), true);
+      if (!bgm.getAttribute("data-src")) selectGame2Track(g2TrackIdx, true);
       if (bgm.paused) {
-        if (g2HasPlayed) {
-          // Auto-switch to next track for the next turn
-          selectGame2Track((g2TrackIdx + 1) % GAME2_TRACKS.length, false);
-        } else {
-          bgm.play().then(() => { g2HasPlayed = true; }).catch(() => {});
-        }
+        bgm.play().catch(() => {});
       } else {
         bgm.pause();
         g2Pauses++;
-        $("g2Badge").textContent = g2Pauses >= 7 ? "♪ Đủ 7 / 7 lần (Đã khóa)" : `♪ Dừng: ${g2Pauses} / 7`;
+        updateGame2Badge();
       }
     }
 
