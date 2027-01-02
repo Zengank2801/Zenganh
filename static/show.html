@@ -461,10 +461,22 @@
     window.addEventListener("message", (ev) => {
       const msg = ev && ev.data;
       if (!msg || !msg.type) return;
-      if (msg.type === "race_banner_ready") raceSubStep = 1;
-      else if (msg.type === "race_honors_opened") raceSubStep = 2;
-      else if (msg.type === "race_next_stage") { raceSubStep = 0; goStage((currentStage + 1) % STAGES.length); }
-      else if (msg.type === "race_prev_stage") { raceSubStep = 0; goStage((currentStage - 1 + STAGES.length) % STAGES.length); }
+      if (msg.type === "race_banner_ready") {
+        raceSubStep = 1;
+        stopAllAudio();
+      } else if (msg.type === "race_honors_opened") {
+        raceSubStep = 2;
+        bgm.loop = true;
+        const vSrc = matchCandidate(["nhac vinhdanh.mp4", "nhac vinhdanh.mp3"]) || "/video/nhac%20vinhdanh.mp4";
+        if (bgm.getAttribute("data-src") !== vSrc) {
+          bgm.src = vSrc; bgm.setAttribute("data-src", vSrc);
+        }
+        if (started) bgm.play().catch(() => {});
+      } else if (msg.type === "race_next_stage") {
+        raceSubStep = 0; goStage((currentStage + 1) % STAGES.length);
+      } else if (msg.type === "race_prev_stage") {
+        raceSubStep = 0; goStage((currentStage - 1 + STAGES.length) % STAGES.length);
+      }
     });
 
     function nextStage() {

@@ -1679,7 +1679,16 @@
       const totalSteps = 24 + targetSlot; // 3 full clockwise laps + land on targetSlot (~3.2s)
       let step = 0;
 
-      function nextHop() {
+      // Request server-dealt unique fortune immediately while spinning so 70 players never duplicate
+      const drawPromise = previewMode
+        ? Promise.resolve(null)
+        : fetch("/api/fortune/draw", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ pid, slot: targetSlot })
+          }).then(r => r.ok ? r.json() : null).catch(() => null);
+
+      async function nextHop() {
         const curSlot = step % 8;
         tiles.forEach(el => el.classList.remove("lit"));
         const curTile = tileByIdx[curSlot];
@@ -1688,8 +1697,9 @@
 
         if (step >= totalSteps) {
           if (curTile) curTile.classList.add("winner");
-          const idx = Math.floor(Math.random() * fortunes.length);
-          const chosen = fortunes[(idx + targetSlot) % fortunes.length];
+          const serverRes = await drawPromise;
+          const idxFallback = Math.floor(Math.random() * fortunes.length);
+          const chosen = (serverRes && serverRes.fortune) ? serverRes.fortune : fortunes[(idxFallback + targetSlot) % fortunes.length];
           localStorage.setItem(fortuneKey, JSON.stringify({ roundId: currentRoundId, fortune: chosen, cardIdx: targetSlot }));
           playLuckyChime();
           burstConfetti();

@@ -1680,6 +1680,7 @@
       launchConfetti();
     }
 
+    let standaloneHonorsAudio = null;
     async function openHonorsPage() {
       try {
         const res = await fetch("/api/state");
@@ -1687,13 +1688,22 @@
         renderPodium(st);
       } catch (_) {}
       racePodium.classList.remove("hidden");
-      if (window.parent !== window) window.parent.postMessage({ type: "race_honors_opened" }, "*");
+      if (window.parent !== window) {
+        window.parent.postMessage({ type: "race_honors_opened" }, "*");
+      } else {
+        if (!standaloneHonorsAudio) {
+          standaloneHonorsAudio = new Audio("/video/nhac%20vinhdanh.mp4");
+          standaloneHonorsAudio.loop = true;
+        }
+        standaloneHonorsAudio.play().catch(() => {});
+      }
       sfxWin();
       launchConfetti();
     }
 
     function closeHonorsPage() {
       racePodium.classList.add("hidden");
+      if (standaloneHonorsAudio) standaloneHonorsAudio.pause();
       if (window.parent !== window) window.parent.postMessage({ type: "race_banner_ready" }, "*");
     }
 

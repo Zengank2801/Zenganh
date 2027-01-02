@@ -107,6 +107,32 @@ class GameState:
         self.command_seq = 0
         self.last_command = None
         self.ws_clients: set[tornado.websocket.WebSocketHandler] = set()
+        self.fortune_pool: list[int] = []
+        self.drawn_fortunes: dict[str, int] = {}
+        self._reset_fortune_deck()
+
+    def _reset_fortune_deck(self):
+        total = len(load_config().get("fortunes", []))
+        self.fortune_pool = list(range(total))
+        random.shuffle(self.fortune_pool)
+        self.drawn_fortunes.clear()
+
+    def draw_unique_fortune(self, pid: str, slot: int = 0) -> dict:
+        fortunes = load_config().get("fortunes", [])
+        if not fortunes:
+            return {"index": 0, "fortune": None}
+        if pid and pid in self.drawn_fortunes:
+            idx = self.drawn_fortunes[pid] % len(fortunes)
+            return {"index": idx, "fortune": fortunes[idx]}
+        if not self.fortune_pool:
+            self.fortune_pool = list(range(len(fortunes)))
+            random.shuffle(self.fortune_pool)
+        # Prefer an unused fortune matching the wheel's landing category (idx % 8 == slot % 8)
+        match_pos = next((i for i, v in enumerate(self.fortune_pool) if v % 8 == slot % 8), None)
+        idx = self.fortune_pool.pop(match_pos) if match_pos is not None else self.fortune_pool.pop()
+        if pid:
+            self.drawn_fortunes[pid] = idx
+        return {"index": idx, "fortune": fortunes[idx]}
 
     def play_url(self, request_host: str = "", request_proto: str = "http") -> str:
         if self.public_url.strip():
@@ -364,6 +390,7 @@ class RaceActionHandler(tornado.web.RequestHandler):
             STATE.round_id += 1
             STATE.bots_active = False
             STATE.total_taps = 0
+            STATE._reset_fortune_deck()
             if data.get("clear_players", False):
                 STATE.players.clear()
             else:
@@ -467,6 +494,17 @@ class CachedStaticHandler(tornado.web.StaticFileHandler):
         self.set_header("Cache-Control", "public, max-age=86400")
 
 
+class FortuneDrawHandler(tornado.web.RequestHandler):
+    def post(self):
+        data = json.loads(self.request.body or "{}")
+        pid = str(data.get("pid", "")).strip()[:40]
+        slot = int(data.get("slot", 0))
+        res = STATE.draw_unique_fortune(pid, slot)
+        self.set_header("Content-Type", "application/json; charset=utf-8")
+        self.set_header("Cache-Control", "no-store")
+        self.write(json.dumps({"ok": True, **res}, ensure_ascii=False))
+
+
 def make_app():
     return tornado.web.Application([
         (r"/favicon.ico", FaviconHandler),
@@ -487,6 +525,7 @@ def make_app():
         (r"/api/tap", TapHandler),
         (r"/api/heart", HeartHandler),
         (r"/api/wishes", WishesHandler),
+        (r"/api/fortune/draw", FortuneDrawHandler),
         (r"/api/video_list", DirListHandler, {"directory": SHOW_VIDEO_DIR}),
         (r"/api/quiz_media", DirListHandler, {"directory": QUIZ_MEDIA_DIR}),
         (r"/api/bg_info", BgInfoHandler),
